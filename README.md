@@ -12,6 +12,8 @@ Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre re
 4. Mesurer le resultat avec [EVALUATION.md](EVALUATION.md).
 5. Pour noter les equipes, suivre [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md).
 6. Completer [SUBMISSION.md](SUBMISSION.md) avant la soutenance.
+7. Pour le workflow des branches et les acces directs, suivre [COLLABORATION.md](COLLABORATION.md).
+8. Pour les resultats et metriques a fournir, suivre [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
 
 ## Travail demande aux equipes
 
