@@ -41,18 +41,7 @@ Les images ne sont pas incluses dans GitHub en raison de leur taille ; chaque eq
 
 Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de contrat et resultats attendus pour tester le flux complet : [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md).
 
-## Perimetre recommande
 
-Le niveau intermediaire est le meilleur compromis pour un hackathon :
-
-- sinistre automobile ;
-- deux modalites minimum, par exemple formulaire + photo ou formulaire + PDF ;
-- EvidenceStore structure et valide ;
-- recherche dans le contrat avec citations ;
-- score de fraude explicable ;
-- decision automatique ou orientation vers une revue humaine.
-
-Une solution plus petite mais mesurable est preferable a une chaine multimodale incomplete.
 
 ## Principes non negociables
 

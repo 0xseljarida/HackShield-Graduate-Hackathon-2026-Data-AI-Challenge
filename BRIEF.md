@@ -33,11 +33,3 @@ Chaine multimodale, orchestration parallele, arbitre aveugle aux pieces brutes, 
 ## Ce qui sera demontre
 
 Chaque equipe doit pouvoir montrer un dossier normal et un dossier ambigu ou suspect. La demonstration doit afficher les preuves utilisees, la decision, le score de fraude et les limites connues.
-
-## Questions utiles
-
-- Que se passe-t-il si une photo est floue ou contradictoire ?
-- Que se passe-t-il si un document ne peut pas etre lu ?
-- La decision peut-elle etre expliquee par des preuves verifiables ?
-- Le systeme sait-il dire qu'il ne sait pas ?
-- Les erreurs sont-elles mesurees par modalite et par type de dossier ?
