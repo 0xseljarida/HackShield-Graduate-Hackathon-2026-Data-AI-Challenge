@@ -1,7 +1,7 @@
 ## Decision branch plan
 
 0. understand the Porject needs. **done**
-1. Load CLM-SYN-001.json and read two values: the €1,850 estimate and €300 deductible.
+1. Load CLM-SYN-001.json and read two values: the €1,850 estimate and €300 deductible. **done**
 2. Check the collision coverage and policy dates. Return covered, €1,550, and citations for C-01 and C-05. Write one test for that result.
 3. Add 002: a missing estimate goes to human review.
 4. Add 003: conflicting dates and amounts go to fraud review.
