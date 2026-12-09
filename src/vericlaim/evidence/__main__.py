@@ -9,6 +9,7 @@ Default paths are relative to the current directory (run it from the repository 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -29,6 +30,8 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--policies", type=Path, default=None)
     build.add_argument("--contract", type=Path, default=None)
     build.add_argument("--schema", type=Path, default=Path("contracts") / "evidence-store.schema.json")
+    build.add_argument("--reference-date", type=dt.date.fromisoformat, default=None,
+                       help="date used to flag incidents in the future (default: today), YYYY-MM-DD")
     build.add_argument("--out", type=Path, default=Path("results") / "evidence")
     args = parser.parse_args(argv)
 
@@ -46,11 +49,14 @@ def main(argv: list[str] | None = None) -> int:
 
     args.out.mkdir(parents=True, exist_ok=True)
     for claim_id in claim_ids:
-        store = build_evidence_store(claim_id, claims, policies, contract, args.schema, data_root)
+        store = build_evidence_store(claim_id, claims, policies, contract, args.schema, data_root, args.reference_date)
         out = args.out / f"{claim_id}.json"
         out.write_text(json.dumps(store, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         n = len(store.get("evidences", []))
-        issues = ", ".join(i["code"] for i in store.get("issues", [])) or "-"
+        found = [i["code"] for i in store.get("issues", [])]
+        found += [w["code"] for w in store["validation"]["warnings"] if w["code"] not in found]
+        found += [e["code"] for e in store["validation"]["errors"]]
+        issues = ", ".join(found) or "-"
         print(f"{claim_id}: {store['processing_status']:<17} {n:>2} evidences  issues: {issues}  -> {out.as_posix()}")
     return 0
 

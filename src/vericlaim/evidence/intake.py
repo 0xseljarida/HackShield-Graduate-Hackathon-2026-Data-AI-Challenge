@@ -12,9 +12,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from pydantic import ValidationError
-
-from .models import ClaimForm, ClaimPackage, Document, ErrorCode, EvidenceError, Policy
+from .models import ClaimPackage, Document, ErrorCode, EvidenceError
 
 MAX_FILE_BYTES = 5 * 1024 * 1024
 
@@ -108,12 +106,6 @@ def inspect_attachment(raw_ref: str, claims_dir: Path, data_root: Path) -> Docum
     )
 
 
-def _validation_message(exc: ValidationError) -> str:
-    first = exc.errors()[0]
-    where = ".".join(str(p) for p in first["loc"])
-    return f"{where}: {first['msg']}"
-
-
 def load_claim_ids(claims_path: Path, data_root: Path) -> list[str]:
     raw = _load_json(claims_path, data_root)
     if not isinstance(raw, list):
@@ -122,37 +114,14 @@ def load_claim_ids(claims_path: Path, data_root: Path) -> list[str]:
 
 
 def receive_claim(claim_id: str, claims_path: Path, policies_path: Path, data_root: Path) -> ClaimPackage:
-    """Build a validated ClaimPackage for one claim, or raise EvidenceError."""
-    raw_claims = _load_json(claims_path, data_root)
-    raw_policies = _load_json(policies_path, data_root)
-    if not isinstance(raw_claims, list) or not isinstance(raw_policies, list):
-        raise EvidenceError(ErrorCode.INVALID_INPUT, "claims.json and policies.json must be lists")
+    """Build a validated ClaimPackage for one claim, or raise EvidenceError on the first blocking error.
 
-    matches = [c for c in raw_claims if isinstance(c, dict) and c.get("claim_id") == claim_id]
-    if not matches:
-        raise EvidenceError(ErrorCode.INVALID_INPUT, f"unknown claim: {claim_id}")
-    if len(matches) > 1:
-        raise EvidenceError(ErrorCode.INVALID_INPUT, f"duplicate claim_id: {claim_id}")
-    try:
-        claim = ClaimForm.model_validate(matches[0])
-    except ValidationError as exc:
-        raise EvidenceError(ErrorCode.INVALID_INPUT, f"{claim_id} form: {_validation_message(exc)}") from exc
+    See validation.validate_claim for the full report with every finding.
+    """
+    from .validation import validate_claim
 
-    policy_matches = [p for p in raw_policies if isinstance(p, dict) and p.get("policy_id") == claim.policy_id]
-    if not policy_matches:
-        raise EvidenceError(ErrorCode.INVALID_INPUT, f"unknown policy: {claim.policy_id}")
-    try:
-        policy = Policy.model_validate(policy_matches[0])
-    except ValidationError as exc:
-        raise EvidenceError(ErrorCode.INVALID_INPUT, f"{claim.policy_id}: {_validation_message(exc)}") from exc
-
-    claims_dir = claims_path.resolve().parent
-    documents = [inspect_attachment(ref, claims_dir, data_root) for ref in claim.attachments]
-
-    return ClaimPackage(
-        claim=claim,
-        policy=policy,
-        claims_ref=rel_ref(claims_path, data_root),
-        policies_ref=rel_ref(policies_path, data_root),
-        documents=documents,
-    )
+    report, package = validate_claim(claim_id, claims_path, policies_path, data_root)
+    if package is None:
+        first = report.errors[0]
+        raise EvidenceError(ErrorCode(first.error_state), first.message, first.document)
+    return package
