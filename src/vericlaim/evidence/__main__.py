@@ -4,6 +4,7 @@
     python -m vericlaim.evidence build CLM-SYN-001   # one claim
     python -m vericlaim.evidence build --split perturb   # data/test-sets/perturb -> results/evidence/perturb/
     python -m vericlaim.evidence generate-sets        # regenerate data/test-sets/ (deterministic)
+    python -m vericlaim.evidence bench-estimates      # PDF/OCR field exact match and latency
 
 Default paths are relative to the current directory (run it from the repository root).
 """
@@ -36,11 +37,23 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--split", choices=["validation", "test", "perturb"], default=None,
                        help="build a generated split from data/test-sets/<split>/")
     build.add_argument("--out", type=Path, default=None, help="default: results/evidence[/<split>]")
+    bench = sub.add_parser("bench-estimates", help="measure PDF/OCR extraction on generated estimates")
+    bench.add_argument("--runs", type=int, default=3)
+    bench.add_argument("--out", type=Path, default=Path("results") / "evidence" / "estimate-bench.json")
     gen = sub.add_parser("generate-sets", help="write the validation, test and perturb splits")
     gen.add_argument("--data-root", type=Path, default=Path("data"))
     gen.add_argument("--out", type=Path, default=None, help="default: <data-root>/test-sets")
     args = parser.parse_args(argv)
 
+    if args.command == "bench-estimates":
+        from .estimate_fixtures import benchmark
+
+        report = benchmark(args.runs)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps(report["summary"], indent=2))
+        print(f"wrote {args.out}")
+        return 0
     data_root: Path = args.data_root
     if args.command == "generate-sets":
         from .testsets import generate
