@@ -3,35 +3,64 @@
 from typing import Any
 
 from .collision import covered_collision
-from .fraud import FraudSignal, collision_conflicts
+from .fraud import FraudSignal
+from .handoff import CompletedEvidence, complete_evidence_store
 
 
 _NON_BREAKDOWN_COVERAGES = ("collision_damage", "third_party_liability", "theft", "glass")
 
 
-def decide_claim(store: dict[str, Any]) -> dict[str, Any] | None:
-    """Decide from a completed EvidenceStore when an implemented rule applies."""
-    if store.get("processing_status", "completed") != "completed":
+def decide_claim(handoff: dict[str, Any]) -> dict[str, Any] | None:
+    """Complete an evidence handoff and return a decision with valid citations."""
+    completed = complete_evidence_store(handoff)
+    if completed is None:
         return None
 
-    items = store["evidences"]
-    by_id = {item["evidence_id"]: item for item in items}
-    if len(by_id) != len(items):
+    decision = _adjudicate(completed)
+    if decision is None:
+        return None
+    by_id = completed.by_id
+    if not decision["citations"] or any(evidence_id not in by_id for evidence_id in decision["citations"]):
+        return None
+    cited_items = [by_id[evidence_id] for evidence_id in decision["citations"]]
+    cited_clauses = set()
+    for item in cited_items:
+        clause_id = item.get("attributes", {}).get("clause_id")
+        if item["source_type"] == "contract" and isinstance(clause_id, str):
+            cited_clauses.add(clause_id)
+    if cited_clauses != set(decision["clause_ids"]):
         return None
 
+    decision["confidence"] = min(item["confidence"] for item in cited_items)
+    decision["needs_human_review"] = decision["route"] != "automatic"
+    return decision
+
+
+def _adjudicate(completed: CompletedEvidence) -> dict[str, Any] | None:
+    store = completed.store
+    by_id = completed.by_id
     incident = by_id.get("ev-form-incident-type", {}).get("attributes", {})
     if incident.get("incident_type") == "mechanical_failure":
         return _mechanical_exclusion(store["claim_id"], by_id)
 
-    estimate_status = by_id.get("ev-estimate-status", {}).get("attributes", {})
-    if estimate_status.get("status") != "missing":
-        signals = collision_conflicts(by_id)
-        if signals:
-            return _fraud_review(store["claim_id"], by_id, signals)
-        return covered_collision(store)
+    if completed.estimate_review_reason is None:
+        if completed.conflicts:
+            return _fraud_review(store, by_id, completed.conflicts)
+        covered = covered_collision(store)
+        if covered is not None:
+            fraud = store["fraud"]
+            covered.update(
+                fraud_risk="low",
+                fraud_score=fraud["score"],
+                fraud_signals=list(fraud["signals"]),
+                explanation="The active policy covers the collision. The repair estimate is reduced by the deductible.",
+            )
+        return covered
 
     clause = by_id.get("ev-clause-c-03", {}).get("attributes", {})
-    if clause.get("clause_id") != "C-03" or "ev-estimate-amount" in by_id:
+    if clause.get("clause_id") != "C-03":
+        return None
+    if completed.estimate_status == "missing" and "ev-estimate-amount" in by_id:
         return None
 
     fraud = store["fraud"]
@@ -45,7 +74,7 @@ def decide_claim(store: dict[str, Any]) -> dict[str, Any] | None:
         "fraud_signals": list(fraud["signals"]),
         "citations": ["ev-estimate-status", "ev-clause-c-03"],
         "clause_ids": ["C-03"],
-        "explanation": "The repair estimate is missing. Clause C-03 requires human review.",
+        "explanation": f"{completed.estimate_review_reason} Clause C-03 requires human review.",
     }
 
 
@@ -79,7 +108,7 @@ def _mechanical_exclusion(claim_id: str, by_id: dict[str, dict[str, Any]]) -> di
 
 
 def _fraud_review(
-    claim_id: str, by_id: dict[str, dict[str, Any]], signals: list[FraudSignal]
+    store: dict[str, Any], by_id: dict[str, dict[str, Any]], signals: list[FraudSignal]
 ) -> dict[str, Any] | None:
     clause_ids = ["C-01", "C-04"]
     clause_evidence_ids = ["ev-clause-c-01", "ev-clause-c-04"]
@@ -92,16 +121,16 @@ def _fraud_review(
     for signal in signals:
         citations.extend(signal.evidence_ids)
 
-    # One material conflict scores 0.5. Two reach the maximum of 1.0.
-    score = min(1.0, 0.5 * len(signals))
+    fraud = store["fraud"]
+    score = fraud["score"]
     return {
-        "claim_id": claim_id,
+        "claim_id": store["claim_id"],
         "coverage_decision": "undetermined",
         "route": "fraud_review",
         "eligible_amount_eur": None,
         "fraud_risk": "high" if score == 1.0 else "medium",
         "fraud_score": score,
-        "fraud_signals": [signal.reason for signal in signals],
+        "fraud_signals": list(fraud["signals"]),
         "citations": citations,
         "clause_ids": clause_ids,
         "explanation": "Material contradictions require fraud review under clause C-04.",

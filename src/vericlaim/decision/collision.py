@@ -31,19 +31,24 @@ def covered_collision(store: dict[str, Any]) -> dict[str, Any] | None:
     if any(evidence_id not in by_id for evidence_id in citations):
         return None
 
-    facts = {evidence_id: by_id[evidence_id]["attributes"] for evidence_id in citations}
+    facts = {evidence_id: by_id[evidence_id].get("attributes", {}) for evidence_id in citations}
     period = facts["ev-policy-period"]
     coverage = facts["ev-policy-coverage"]
     policy_deductible = facts["ev-policy-deductible"]
-    clause_ids = [facts[key]["clause_id"] for key in clause_evidence_ids]
+    clause_ids = [facts[key].get("clause_id") for key in clause_evidence_ids]
 
-    if facts["ev-form-incident-type"]["incident_type"] != "collision":
+    if facts["ev-form-incident-type"].get("incident_type") != "collision":
         return None
-    if "collision_damage" not in coverage["coverage"] or clause_ids != ["C-01", "C-05"]:
+    coverages = coverage.get("coverage")
+    if (
+        not isinstance(coverages, list)
+        or "collision_damage" not in coverages
+        or clause_ids != ["C-01", "C-05"]
+    ):
         return None
 
-    policy_id = facts["ev-form-policy-id"]["policy_id"]
-    if any(fact["policy_id"] != policy_id for fact in (period, coverage, policy_deductible)):
+    policy_id = facts["ev-form-policy-id"].get("policy_id")
+    if not policy_id or any(fact.get("policy_id") != policy_id for fact in (period, coverage, policy_deductible)):
         return None
 
     try:
@@ -52,7 +57,7 @@ def covered_collision(store: dict[str, Any]) -> dict[str, Any] | None:
         ends = date.fromisoformat(period["effective_to"])
         estimate = Decimal(str(facts["ev-estimate-amount"]["amount_eur"]))
         deductible = Decimal(str(policy_deductible["deductible_eur"]))
-    except (ValueError, InvalidOperation):
+    except (KeyError, TypeError, ValueError, InvalidOperation):
         return None
 
     if not starts <= incident <= ends:
