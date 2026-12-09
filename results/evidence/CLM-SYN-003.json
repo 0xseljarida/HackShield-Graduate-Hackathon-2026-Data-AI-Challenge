@@ -353,6 +353,21 @@
   ],
   "processing_status": "completed",
   "issues": [],
+  "validation": {
+    "claim_id": "CLM-SYN-003",
+    "status": "valid",
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "documents": {
+        "repair_estimate": 1,
+        "image": 1
+      },
+      "incident_within_policy_period": true,
+      "incident_in_future": false
+    },
+    "reference_date": "2026-12-09"
+  },
   "documents": [
     {
       "ref": "sample-claim/damage-left-side.svg",

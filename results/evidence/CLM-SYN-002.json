@@ -284,6 +284,30 @@
       "evidence_id": "ev-estimate-status"
     }
   ],
+  "validation": {
+    "claim_id": "CLM-SYN-002",
+    "status": "valid",
+    "errors": [],
+    "warnings": [
+      {
+        "code": "missing_document",
+        "severity": "warning",
+        "message": "no repair estimate attached (C-03: human review, not fraud)",
+        "field": "attachments",
+        "document": "repair_estimate",
+        "error_state": null
+      }
+    ],
+    "checks": {
+      "documents": {
+        "repair_estimate": 0,
+        "image": 1
+      },
+      "incident_within_policy_period": true,
+      "incident_in_future": false
+    },
+    "reference_date": "2026-12-09"
+  },
   "documents": [
     {
       "ref": "sample-claim/damage-front-bumper.svg",

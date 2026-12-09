@@ -11,7 +11,7 @@ py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m pip install -e .
 .venv\Scripts\python -m unittest discover -s tests
-.venv\Scripts\python -m vericlaim.evidence build
+.venv\Scripts\python -m vericlaim.evidence build --reference-date 2026-12-09
 ```
 
 `requirements.txt` holds the evidence dependencies (pinned). `pyproject.toml` belongs to the shared skeleton and does not list them yet.
@@ -24,6 +24,7 @@ Tests live in `tests/evidence/` (unittest; pytest also runs them).
 
 | File | Role |
 | --- | --- |
+| `validation.py` | EF-01/02: `validate_claim()` returns a `ValidationReport` with every finding (errors that block the claim, warnings for the decision module, `checks` facts) |
 | `intake.py` | EF-01/02: load and validate `claims.json` and `policies.json`; resolve attachments inside `data/` only; detect the real file type; SHA-256 per file |
 | `form_agent.py` | EF-03: form facts (`ev-form-*`) and policy facts (`ev-policy-*`) |
 | `estimate_agent.py` | EF-04: repair estimate facts (`ev-estimate-*`) from text or PDF; `ev-estimate-status` records `extracted`, `partial`, `missing` or `unreadable` |
@@ -51,6 +52,18 @@ A completed claim:
 A claim that cannot be read has no `evidences`: `processing_status` and `error_code` are `invalid_input`, `low_quality` or `extraction_failed`, and `error_message` names the file at fault.
 
 `issues` lists non-blocking problems, such as `missing_document` for `CLM-SYN-002`. A missing document is never a fraud signal (clause C-03).
+
+## Validation report
+
+Every output has a `validation` key (`ValidationReport`, importable with `from vericlaim.evidence.validation import ValidationReport, validate_claim`):
+
+- `status`: `valid`, `invalid_input` or `low_quality`;
+- `errors` (block the claim, no evidence is extracted): `unreadable_file`, `invalid_structure`, `unknown_claim`, `duplicate_claim`, `missing_field`, `invalid_field`, `unknown_policy`, `invalid_attachment` (path outside `data/`, missing, too large, unsupported or mislabelled type), `empty_file` (`low_quality`);
+- `warnings` (never block, never a fraud signal): `missing_document` (no repair estimate; no photo except for `mechanical_failure`), `duplicate_attachment`, `duplicate_content`, `incident_in_future`, `incident_before_policy_start`, `incident_after_policy_end`, `unknown_incident_type`, `description_too_short`;
+- `checks`: `documents` (count of estimates and images), `incident_within_policy_period`, `incident_in_future`;
+- `reference_date`: the date used for `incident_in_future` (today by default; `--reference-date YYYY-MM-DD` on the CLI for reproducible outputs).
+
+Each finding has `code`, `severity`, `message`, and when relevant `field`, `document` and `error_state`. Coverage is decided by the decision module: an incident outside the policy period is a warning and a fact here, not an error.
 
 ## Evidence IDs
 
