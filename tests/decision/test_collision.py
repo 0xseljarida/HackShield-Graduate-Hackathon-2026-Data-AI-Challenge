@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from unittest import TestCase
 
+from vericlaim.decision.adjudicate import decide_claim
 from vericlaim.decision.collision import covered_collision
 
 
@@ -20,7 +21,7 @@ class CoveredCollisionTest(TestCase):
         for deductible, eligible in ((300, 1550), (500, 1350)):
             with self.subTest(deductible=deductible):
                 deductible_fact["deductible_eur"] = deductible
-                decision = covered_collision(self.store)
+                decision = decide_claim(self.store)
 
                 self.assertIsNotNone(decision)
                 self.assertEqual(decision["claim_id"], "CLM-SYN-001")
