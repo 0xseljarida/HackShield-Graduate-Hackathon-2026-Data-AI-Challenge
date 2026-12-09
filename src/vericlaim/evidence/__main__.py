@@ -41,6 +41,9 @@ def main(argv: list[str] | None = None) -> int:
     bench = sub.add_parser("bench-estimates", help="measure PDF/OCR extraction on generated estimates")
     bench.add_argument("--runs", type=int, default=3)
     bench.add_argument("--out", type=Path, default=Path("results") / "evidence" / "estimate-bench.json")
+    reuse = sub.add_parser("bench-reuse", help="measure duplicate-photo matching on VehiDE test photos")
+    reuse.add_argument("--images", type=Path, default=Path("data") / "vehide" / "yolo" / "images" / "test")
+    reuse.add_argument("--out", type=Path, default=Path("results") / "evidence" / "reuse-bench.json")
     gen = sub.add_parser("generate-sets", help="write the validation, test and perturb splits")
     gen.add_argument("--data-root", type=Path, default=Path("data"))
     gen.add_argument("--out", type=Path, default=None, help="default: <data-root>/test-sets")
@@ -77,6 +80,17 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(vehide.save_examples(args.weights, root, args.out / "examples"), indent=1))
         return 0
 
+    if args.command == "bench-reuse":
+        from .reuse import bench_reuse
+
+        if not args.images.is_dir():
+            print(f"no images in {args.images}: run `vision prepare` first", file=sys.stderr)
+            return 2
+        report = bench_reuse(args.images)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps({k: v for k, v in report.items() if not isinstance(v, list)}, indent=2))
+        return 0
     if args.command == "bench-estimates":
         from .estimate_fixtures import benchmark
 
@@ -104,6 +118,8 @@ def main(argv: list[str] | None = None) -> int:
     policies = args.policies or dataset / "policies.json"
     contract = args.contract or dataset / "contracts" / "auto-policy-synthetic.md"
 
+    # The perturbation split derives from the official claims, received before it.
+    history = (dataset / "claims.json",) if args.split == "perturb" else ()
     try:
         claim_ids = args.claim_ids or load_claim_ids(claims, data_root)
     except EvidenceError as err:
@@ -112,7 +128,8 @@ def main(argv: list[str] | None = None) -> int:
 
     args.out.mkdir(parents=True, exist_ok=True)
     for claim_id in claim_ids:
-        store = build_evidence_store(claim_id, claims, policies, contract, args.schema, data_root, args.reference_date)
+        store = build_evidence_store(claim_id, claims, policies, contract, args.schema, data_root, args.reference_date,
+                                     history)
         out = args.out / f"{claim_id}.json"
         out.write_text(json.dumps(store, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         n = len(store.get("evidences", []))

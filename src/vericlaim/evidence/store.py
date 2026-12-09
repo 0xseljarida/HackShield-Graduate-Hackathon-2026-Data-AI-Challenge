@@ -22,7 +22,9 @@ from .estimate_agent import extract_estimates
 from .form_agent import extract_form, extract_policy
 from .image_agent import extract_images
 from .models import EvidenceError
+from .reuse import reuse_evidences
 from .validation import validate_claim
+from .validation_evidence import validation_evidences
 
 DECISION_OWNED_KEYS = ("fraud", "consistency")
 
@@ -53,10 +55,13 @@ def build_evidence_store(
     schema_path: Path,
     data_root: Path,
     reference_date: dt.date | None = None,
+    history: tuple[Path, ...] = (),
 ) -> dict[str, Any]:
     """Return the evidence store for one claim, or an error result without evidences.
 
     The `validation` key always holds the ValidationReport (errors, warnings, checks).
+    `history`: claims.json files received before this one (reuse detection); the
+    claims listed before `claim_id` in `claims_path` always count as earlier.
     """
     report, package = validate_claim(claim_id, claims_path, policies_path, data_root, reference_date)
     validation = report.model_dump(mode="json")
@@ -73,12 +78,15 @@ def build_evidence_store(
         }
     try:
         evidences = extract_form(package, data_root) + extract_policy(package, data_root)
+        evidences += validation_evidences(report, package)
         estimate_evs, issues = extract_estimates(package, data_root)
         evidences += estimate_evs
         image_evs, image_issues = extract_images(package, data_root)
         evidences += image_evs
         issues += image_issues
         evidences += extract_clauses(package, contract_path, data_root)
+        evidences += reuse_evidences(package, claims_path, data_root, history,
+                                     taken={e.evidence_id for e in evidences})
     except EvidenceError as err:
         return {
             "claim_id": claim_id,
