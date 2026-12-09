@@ -213,6 +213,7 @@
         "missing_fields": [],
         "low_confidence_fields": [],
         "mime_type": "text/plain",
+        "untrusted_instruction_lines": 0,
         "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191",
         "reader": "text",
         "extraction_method": "document-check",
@@ -313,6 +314,44 @@
         "extraction_method": "bm25",
         "extractor_version": "evidence-0.1.0",
         "source_sha256": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed"
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-reuse-repair-estimate",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt",
+      "claim": "Le devis sample-claim/repair-estimate.txt est identique (meme SHA-256) a la piece sample-claim/repair-estimate.txt du dossier CLM-SYN-001, recu avant.",
+      "confidence": 1.0,
+      "attributes": {
+        "earlier_claim_id": "CLM-SYN-001",
+        "earlier_document": "sample-claim/repair-estimate.txt",
+        "match_type": "exact",
+        "same_policy": false,
+        "hamming_distance": 0,
+        "phash_threshold": 10,
+        "orb_min_inliers": 50,
+        "matches": [
+          {
+            "claim_id": "CLM-SYN-001",
+            "policy_id": "POL-SYN-AUTO-001",
+            "document": "sample-claim/repair-estimate.txt",
+            "match_type": "exact",
+            "hamming_distance": 0
+          },
+          {
+            "claim_id": "CLM-SYN-003",
+            "policy_id": "POL-SYN-AUTO-003",
+            "document": "sample-claim/repair-estimate.txt",
+            "match_type": "exact",
+            "hamming_distance": 0
+          }
+        ],
+        "fraud_signal": true,
+        "note": "reuse of a document from an earlier claim (C-04): a signal, not a proof",
+        "mime_type": "text/plain",
+        "extraction_method": "sha256",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191"
       }
     }
   ],
