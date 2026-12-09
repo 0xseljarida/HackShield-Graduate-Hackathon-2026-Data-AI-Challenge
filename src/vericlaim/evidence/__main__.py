@@ -5,6 +5,7 @@
     python -m vericlaim.evidence build --split perturb   # data/test-sets/perturb -> results/evidence/perturb/
     python -m vericlaim.evidence generate-sets        # regenerate data/test-sets/ (deterministic)
     python -m vericlaim.evidence bench-estimates      # PDF/OCR field exact match and latency
+    python -m vericlaim.evidence vision prepare|baseline|train|evaluate   # VehiDE damage detector
 
 Default paths are relative to the current directory (run it from the repository root).
 """
@@ -43,7 +44,38 @@ def main(argv: list[str] | None = None) -> int:
     gen = sub.add_parser("generate-sets", help="write the validation, test and perturb splits")
     gen.add_argument("--data-root", type=Path, default=Path("data"))
     gen.add_argument("--out", type=Path, default=None, help="default: <data-root>/test-sets")
+    vision = sub.add_parser("vision", help="VehiDE damage detector: prepare, train, evaluate (needs requirements-vision.txt)")
+    vision.add_argument("step", choices=["prepare", "baseline", "train", "evaluate"])
+    vision.add_argument("--vehide", type=Path, default=Path("data") / "vehide")
+    vision.add_argument("--epochs", type=int, default=40)
+    vision.add_argument("--weights", type=Path, default=Path("models") / "yolo11n-vehide.pt")
+    vision.add_argument("--out", type=Path, default=Path("results") / "vision")
     args = parser.parse_args(argv)
+
+    if args.command == "vision":
+        from . import vehide
+
+        root: Path = args.vehide
+        if args.step == "prepare":
+            print(json.dumps(vehide.build_yolo(root), indent=1))
+            print(f"resized copy: {vehide.build_resized(root)}")
+        elif args.step == "baseline":
+            report = vehide.evaluate_red_zone_baseline(root / "yolo640")
+            args.out.mkdir(parents=True, exist_ok=True)
+            (args.out / "baseline-red-zone.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            print(json.dumps(report, indent=1))
+        elif args.step == "train":
+            best = vehide.train((root / "yolo640" / "data.yaml").resolve(), (root / "runs").resolve(), args.epochs)
+            args.weights.parent.mkdir(parents=True, exist_ok=True)
+            import shutil
+
+            shutil.copy2(best, args.weights)
+            print(f"weights: {args.weights}")
+        else:  # evaluate: run once on the held-out test split
+            report = vehide.evaluate_test(args.weights, root, args.out)
+            print(json.dumps({k: report[k] for k in ("overall", "image_level", "latency_gpu", "latency_cpu")}, indent=1))
+            print(json.dumps(vehide.save_examples(args.weights, root, args.out / "examples"), indent=1))
+        return 0
 
     if args.command == "bench-estimates":
         from .estimate_fixtures import benchmark
