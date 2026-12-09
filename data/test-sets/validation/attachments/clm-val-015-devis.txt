@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-VAL-015
+Vehicule: modele fictif VC-47
+Zone: portiere avant gauche
+Montant total TTC: 3 750 EUR
+Date du devis: 2026-11-14

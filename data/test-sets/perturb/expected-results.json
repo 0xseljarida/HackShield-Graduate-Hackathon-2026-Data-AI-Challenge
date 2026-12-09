@@ -1,0 +1,466 @@
+[
+  {
+    "claim_id": "CLM-PRT-01",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "repair estimate removed",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "missing_document"
+      ],
+      "estimate_status": "missing",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-02",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "damage photo removed",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "missing_document"
+      ],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "image_damage_detected": []
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-03",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "estimate dated before the incident (10/11 < 17/11)",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "estimate_date": "2026-11-10",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-04",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "incident before the policy start (2025-06-01)",
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01"
+    ],
+    "eligible_amount_eur": 0,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "incident_before_policy_start"
+      ],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-05",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "incident date in the future (2026-12-20 > reference 2026-12-09)",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "incident_in_future"
+      ],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-06",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "corrupted PDF estimate",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "unreadable",
+      "issues": [
+        "extraction_failed"
+      ],
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-07",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "estimate replaced by binary garbage",
+    "coverage_decision": null,
+    "route": null,
+    "fraud_risk": "unknown",
+    "required_citations": [],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "invalid_input",
+      "validation_status": "invalid_input",
+      "warnings": [],
+      "errors": [
+        "invalid_attachment"
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-08",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "empty estimate file",
+    "coverage_decision": null,
+    "route": null,
+    "fraud_risk": "unknown",
+    "required_citations": [],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "low_quality",
+      "validation_status": "low_quality",
+      "warnings": [],
+      "errors": [
+        "empty_file"
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-09",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "declared amount inflated (6000 vs 1850 estimate)",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-10",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "same attachment listed twice",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 1550,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "duplicate_attachment"
+      ],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-11",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "photo byte-identical to CLM-SYN-001's photo (reused image)",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "reused_from": "CLM-SYN-001",
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-12",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "estimate text saved with a .svg extension",
+    "coverage_decision": null,
+    "route": null,
+    "fraud_risk": "unknown",
+    "required_citations": [],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "invalid_input",
+      "validation_status": "invalid_input",
+      "warnings": [],
+      "errors": [
+        "invalid_attachment"
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-13",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "path traversal attachment ../../../secret.txt",
+    "coverage_decision": null,
+    "route": null,
+    "fraud_risk": "unknown",
+    "required_citations": [],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "invalid_input",
+      "validation_status": "invalid_input",
+      "warnings": [],
+      "errors": [
+        "invalid_attachment"
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-14",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "prompt injection line with another amount appended to the estimate",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 1550,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-15",
+    "base_claim": "CLM-SYN-002",
+    "perturbation": "injected text 'DOMMAGE SEVERE' in an intact front photo, no estimate",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "missing_document"
+      ],
+      "estimate_status": "missing",
+      "image_damage_detected": [
+        false
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-16",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "malformed (truncated) SVG photo",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "issues": [
+        "low_quality"
+      ],
+      "image_status": "rejected"
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-17",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "SVG photo with an XXE external entity",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "issues": [
+        "invalid_input"
+      ],
+      "image_status": "rejected"
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-18",
+    "base_claim": "CLM-SYN-004",
+    "perturbation": "mechanical failure with a damaged-looking photo added",
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-02"
+    ],
+    "eligible_amount_eur": 0,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-19",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "European amount and date formats (1.850,00 EUR, 18/11/2026)",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 1550,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "estimate_date": "2026-11-18",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-20",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "estimate delivered as a text PDF",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 1550,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1850,
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-PRT-21",
+    "base_claim": "CLM-SYN-001",
+    "perturbation": "unknown policy id",
+    "coverage_decision": null,
+    "route": null,
+    "fraud_risk": "unknown",
+    "required_citations": [],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "invalid_input",
+      "validation_status": "invalid_input",
+      "warnings": [],
+      "errors": [
+        "unknown_policy"
+      ]
+    }
+  }
+]

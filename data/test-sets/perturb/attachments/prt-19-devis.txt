@@ -1,0 +1,7 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-001
+Vehicule: modele fictif VC-01
+Zone: aile avant gauche et portiere avant gauche
+Montant total TTC: 1.850,00 EUR
+Date du devis: 18/11/2026
+Dossier de test: CLM-PRT-19

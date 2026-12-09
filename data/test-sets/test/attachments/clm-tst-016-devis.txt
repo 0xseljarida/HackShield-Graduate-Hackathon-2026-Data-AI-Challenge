@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-TST-016
+Vehicule: modele fictif VC-69
+Zone: pare-chocs avant
+Montant total TTC: 5.150,00 EUR
+Date du devis: 2026-11-08

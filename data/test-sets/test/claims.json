@@ -1,0 +1,446 @@
+[
+  {
+    "claim_id": "CLM-TST-001",
+    "policy_id": "POL-TST-001",
+    "incident": {
+      "date": "2026-10-11",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 3150,
+    "attachments": [
+      "attachments/clm-tst-001-photo.svg",
+      "attachments/clm-tst-001-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-002",
+    "policy_id": "POL-TST-002",
+    "incident": {
+      "date": "2026-10-01",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 2950,
+    "attachments": [
+      "attachments/clm-tst-002-photo.svg",
+      "attachments/clm-tst-002-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-003",
+    "policy_id": "POL-TST-003",
+    "incident": {
+      "date": "2026-09-17",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 900,
+    "attachments": [
+      "attachments/clm-tst-003-photo.svg",
+      "attachments/clm-tst-003-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-004",
+    "policy_id": "POL-TST-004",
+    "incident": {
+      "date": "2026-11-23",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 2350,
+    "attachments": [
+      "attachments/clm-tst-004-photo.svg",
+      "attachments/clm-tst-004-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-005",
+    "policy_id": "POL-TST-005",
+    "incident": {
+      "date": "2026-09-02",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 4450,
+    "attachments": [
+      "attachments/clm-tst-005-photo.svg",
+      "attachments/clm-tst-005-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-006",
+    "policy_id": "POL-TST-006",
+    "incident": {
+      "date": "2026-11-25",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 2900,
+    "attachments": [
+      "attachments/clm-tst-006-photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-007",
+    "policy_id": "POL-TST-007",
+    "incident": {
+      "date": "2026-11-10",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 4900,
+    "attachments": [
+      "attachments/clm-tst-007-photo.svg",
+      "attachments/clm-tst-007-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-008",
+    "policy_id": "POL-TST-008",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "mechanical_failure",
+      "description": "Panne moteur sans collision."
+    },
+    "estimated_amount_eur": 500,
+    "attachments": [
+      "attachments/clm-tst-008-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-009",
+    "policy_id": "POL-TST-009",
+    "incident": {
+      "date": "2026-11-12",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 11750,
+    "attachments": [
+      "attachments/clm-tst-009-photo.svg",
+      "attachments/clm-tst-009-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-010",
+    "policy_id": "POL-TST-010",
+    "incident": {
+      "date": "2026-09-20",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 5850,
+    "attachments": [
+      "attachments/clm-tst-010-photo.svg",
+      "attachments/clm-tst-010-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-011",
+    "policy_id": "POL-TST-011",
+    "incident": {
+      "date": "2026-11-04",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 5450,
+    "attachments": [
+      "attachments/clm-tst-011-photo.svg",
+      "attachments/clm-tst-011-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-012",
+    "policy_id": "POL-TST-012",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 400,
+    "attachments": [
+      "attachments/clm-tst-012-photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-013",
+    "policy_id": "POL-TST-013",
+    "incident": {
+      "date": "2026-10-10",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 5400,
+    "attachments": [
+      "attachments/clm-tst-013-photo.svg",
+      "attachments/clm-tst-013-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-014",
+    "policy_id": "POL-TST-014",
+    "incident": {
+      "date": "2026-10-24",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 2500,
+    "attachments": [
+      "attachments/clm-tst-014-photo.svg",
+      "attachments/clm-tst-014-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-015",
+    "policy_id": "POL-TST-015",
+    "incident": {
+      "date": "2026-09-28",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 650,
+    "attachments": [
+      "attachments/clm-tst-009-photo.svg",
+      "attachments/clm-tst-015-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-016",
+    "policy_id": "POL-TST-016",
+    "incident": {
+      "date": "2026-11-06",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 15450,
+    "attachments": [
+      "attachments/clm-tst-016-photo.svg",
+      "attachments/clm-tst-016-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-017",
+    "policy_id": "POL-TST-017",
+    "incident": {
+      "date": "2026-09-17",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 600,
+    "attachments": [
+      "attachments/clm-tst-017-photo.svg",
+      "attachments/clm-tst-017-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-018",
+    "policy_id": "POL-TST-018",
+    "incident": {
+      "date": "2026-11-08",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 5200,
+    "attachments": [
+      "attachments/clm-tst-018-photo.svg",
+      "attachments/clm-tst-018-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-019",
+    "policy_id": "POL-TST-019",
+    "incident": {
+      "date": "2026-11-05",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 3250,
+    "attachments": [
+      "attachments/clm-tst-019-photo.svg",
+      "attachments/clm-tst-019-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-020",
+    "policy_id": "POL-TST-020",
+    "incident": {
+      "date": "2026-11-15",
+      "type": "mechanical_failure",
+      "description": "Boite de vitesses hors service sans choc."
+    },
+    "estimated_amount_eur": 1700,
+    "attachments": [
+      "attachments/clm-tst-020-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-021",
+    "policy_id": "POL-TST-021",
+    "incident": {
+      "date": "2026-09-06",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 2650,
+    "attachments": [
+      "attachments/clm-tst-021-photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-022",
+    "policy_id": "POL-TST-022",
+    "incident": {
+      "date": "2026-09-12",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 3250,
+    "attachments": [
+      "attachments/clm-tst-022-photo.svg",
+      "attachments/clm-tst-022-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-023",
+    "policy_id": "POL-TST-023",
+    "incident": {
+      "date": "2026-11-11",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 24500,
+    "attachments": [
+      "attachments/clm-tst-023-photo.svg",
+      "attachments/clm-tst-023-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-024",
+    "policy_id": "POL-TST-024",
+    "incident": {
+      "date": "2026-09-24",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 2750,
+    "attachments": [
+      "attachments/clm-tst-024-photo.svg",
+      "attachments/clm-tst-024-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-025",
+    "policy_id": "POL-TST-025",
+    "incident": {
+      "date": "2026-10-26",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 400,
+    "attachments": [
+      "attachments/clm-tst-025-photo.svg",
+      "attachments/clm-tst-025-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-026",
+    "policy_id": "POL-TST-026",
+    "incident": {
+      "date": "2026-10-11",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 4350,
+    "attachments": [
+      "attachments/clm-tst-026-photo.svg",
+      "attachments/clm-tst-026-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-027",
+    "policy_id": "POL-TST-027",
+    "incident": {
+      "date": "2026-10-12",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 2150,
+    "attachments": [
+      "attachments/clm-tst-027-photo.svg",
+      "attachments/clm-tst-027-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-028",
+    "policy_id": "POL-TST-028",
+    "incident": {
+      "date": "2026-09-04",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 450,
+    "attachments": [
+      "attachments/clm-tst-028-photo.svg",
+      "attachments/clm-tst-028-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-029",
+    "policy_id": "POL-TST-029",
+    "incident": {
+      "date": "2026-11-03",
+      "type": "mechanical_failure",
+      "description": "Panne moteur sans collision."
+    },
+    "estimated_amount_eur": 5700,
+    "attachments": [
+      "attachments/clm-tst-029-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TST-030",
+    "policy_id": "POL-TST-030",
+    "incident": {
+      "date": "2026-10-08",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 3250,
+    "attachments": [
+      "attachments/clm-tst-024-photo.svg",
+      "attachments/clm-tst-030-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  }
+]

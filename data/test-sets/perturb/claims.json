@@ -1,0 +1,316 @@
+[
+  {
+    "claim_id": "CLM-PRT-01",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-01-left.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-02",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-02-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-03",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-03-left.svg",
+      "attachments/prt-03-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-04",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2025-06-01",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-04-left.svg",
+      "attachments/prt-04-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-05",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-12-20",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-05-left.svg",
+      "attachments/prt-05-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-06",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-06-left.svg",
+      "attachments/prt-06-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-07",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-07-left.svg",
+      "attachments/prt-07-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-08",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-08-left.svg",
+      "attachments/prt-08-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-09",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 6000,
+    "attachments": [
+      "attachments/prt-09-left.svg",
+      "attachments/prt-09-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-10",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-10-left.svg",
+      "attachments/prt-10-devis.txt",
+      "attachments/prt-10-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-11",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-11-left-reused.svg",
+      "attachments/prt-11-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-12",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-12-left.svg",
+      "attachments/prt-12-devis.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-13",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-13-left.svg",
+      "attachments/prt-13-devis.txt",
+      "../../../secret.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-14",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-14-left.svg",
+      "attachments/prt-14-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-15",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-11-20",
+      "type": "collision",
+      "description": "Front impact at low speed."
+    },
+    "estimated_amount_eur": 4200,
+    "attachments": [
+      "attachments/prt-15-front.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-16",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-16-left.svg",
+      "attachments/prt-16-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-17",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-17-left.svg",
+      "attachments/prt-17-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-18",
+    "policy_id": "POL-SYN-AUTO-004",
+    "incident": {
+      "date": "2026-11-28",
+      "type": "mechanical_failure",
+      "description": "Engine failure without a collision."
+    },
+    "estimated_amount_eur": 3100,
+    "attachments": [
+      "attachments/prt-18-left.svg",
+      "attachments/prt-18-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-19",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-19-left.svg",
+      "attachments/prt-19-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-20",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-20-left.svg",
+      "attachments/prt-20-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-21",
+    "policy_id": "POL-UNKNOWN",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "attachments/prt-21-left.svg",
+      "attachments/prt-21-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  }
+]

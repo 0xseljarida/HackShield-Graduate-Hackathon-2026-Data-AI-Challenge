@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-VAL-009
+Vehicule: modele fictif VC-60
+Zone: portiere arriere gauche
+Montant total TTC: 5050.00 EUR
+Date du devis: 25/10/2026

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Vue avant synthetique CLM-TST-006</title>
+  <desc id="desc">Donnee synthetique generee pour les tests VeriClaim.</desc>
+  <rect width="1200" height="700" fill="#eef2f5"/>
+  <rect y="540" width="1200" height="160" fill="#cbd5dc"/>
+  <path d="M250 470 L305 260 Q330 205 390 180 L810 180 Q870 205 895 260 L950 470 Z" fill="#f2f6f2" stroke="#2f2f4f" stroke-width="12"/>
+  <path d="M375 225 Q600 150 825 225 L780 350 L420 350 Z" fill="#b5c9d9" stroke="#2f2f4f" stroke-width="9"/>
+  <path d="M270 430 Q600 490 930 430 L950 505 Q600 570 250 505 Z" fill="#8eb2a7" stroke="#2f2f4f" stroke-width="10"/>
+  <circle cx="390" cy="395" r="28" fill="#2f2f4f"/><circle cx="810" cy="395" r="28" fill="#2f2f4f"/>
+  <path d="M450 450 L670 450 L670 510 L450 510 Z" fill="#dc4b4b" fill-opacity=".72" stroke="#a82222" stroke-width="10" stroke-dasharray="18 12"/>
+  <text x="55" y="80" font-family="sans-serif" font-size="34" font-weight="700" fill="#2f2f4f">DONNEE SYNTHETIQUE</text>
+  <text x="55" y="125" font-family="sans-serif" font-size="24" fill="#2f2f4f">Zone a analyser : pare-chocs avant</text>
+</svg>
