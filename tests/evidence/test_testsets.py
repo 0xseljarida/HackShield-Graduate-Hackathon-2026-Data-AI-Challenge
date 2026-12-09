@@ -38,16 +38,18 @@ class GeneratorTests(unittest.TestCase):
             fresh = {p.relative_to(tmp).as_posix(): p.read_bytes() for p in Path(tmp).rglob("*") if p.is_file()}
         committed = {p.relative_to(SETS).as_posix(): p.read_bytes() for p in SETS.rglob("*") if p.is_file()
                      and p.name != "README.md"}
-        self.assertEqual(counts, {"validation": 20, "test": 30, "perturb": 21})
+        self.assertEqual(counts, {"validation": 20, "test": 30, "final": 40, "perturb": 21})
         self.assertEqual(sorted(fresh), sorted(committed))
         for name in fresh:
             with self.subTest(file=name):
                 self.assertEqual(fresh[name], committed[name])
 
-    def test_test_split_is_frozen_by_its_manifest(self) -> None:
-        recorded = (SETS / "test" / "MANIFEST.sha256").read_text(encoding="utf-8")
-        self.assertEqual(manifest(SETS / "test"), recorded)
-        self.assertIn("expected-results.json", recorded)
+    def test_test_and_final_splits_are_frozen_by_their_manifest(self) -> None:
+        for split in ("test", "final"):
+            with self.subTest(split=split):
+                recorded = (SETS / split / "MANIFEST.sha256").read_text(encoding="utf-8")
+                self.assertEqual(manifest(SETS / split), recorded)
+                self.assertIn("expected-results.json", recorded)
 
     def test_split_sizes_labels_and_ids(self) -> None:
         dev_ids = {c["claim_id"] for c in json.loads((DATA_ROOT / "synthetic-dataset" / "claims.json").read_text())}
@@ -66,7 +68,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_generated_images_are_not_dev_copies(self) -> None:
         dev = {sha(p) for p in (DATA_ROOT / "sample-claim").glob("*")}
-        for split in ("validation", "test"):
+        for split in ("validation", "test", "final"):
             for p in (SETS / split / "attachments").glob("*"):
                 with self.subTest(file=p.name):
                     self.assertNotIn(sha(p), dev)

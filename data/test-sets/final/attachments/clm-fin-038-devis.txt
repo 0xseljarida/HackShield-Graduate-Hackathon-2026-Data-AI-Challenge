@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-FIN-038
+Vehicule: modele fictif VC-23
+Zone: pare-chocs avant
+Montant total TTC: 3 150 EUR
+Date du devis: 17/12/2026
