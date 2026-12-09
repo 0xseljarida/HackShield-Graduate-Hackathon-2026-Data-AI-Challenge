@@ -1,6 +1,6 @@
 # Evidence module
 
-Reads the raw claim files and writes the evidence part of the EvidenceStore (`claim_id`, `domain`, `evidences`). The decision module adds `fraud` and `consistency` and decides. See [PIPELINE.md](../PIPELINE.md) for the agreement between the two modules.
+Reads the raw claim files and writes the evidence part of the EvidenceStore (`claim_id`, `domain`, `evidences`). The decision module adds `fraud` and `consistency` and decides. See [PIPELINE.md](../../../PIPELINE.md) for the agreement between the two modules.
 
 ## Install and run
 
@@ -9,11 +9,16 @@ From the repository root, with Python 3.11:
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m pytest -q evidence
-.venv\Scripts\python -m evidence build
+.venv\Scripts\python -m pip install -e .
+.venv\Scripts\python -m unittest discover -s tests
+.venv\Scripts\python -m vericlaim.evidence build
 ```
 
-`python -m evidence build` writes one file per claim in `evidence/output/`. Pass claim IDs to build only those, for example `python -m evidence build CLM-SYN-001`.
+`requirements.txt` holds the evidence dependencies (pinned). `pyproject.toml` belongs to the shared skeleton and does not list them yet.
+
+`python -m vericlaim.evidence build` writes one file per claim in `results/evidence/`. Pass claim IDs to build only those, for example `python -m vericlaim.evidence build CLM-SYN-001`. Paths default to `data/`, `contracts/` and `results/evidence/` relative to the current directory, so run it from the repository root. The shared `vericlaim` command can call `vericlaim.evidence.__main__.main(["build", ...])` for a `vericlaim evidence build` subcommand.
+
+Tests live in `tests/evidence/` (unittest; pytest also runs them).
 
 ## Modules
 
