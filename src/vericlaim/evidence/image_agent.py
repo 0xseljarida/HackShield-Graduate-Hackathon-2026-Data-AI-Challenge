@@ -11,8 +11,12 @@ Reading that text would be cheating and an SVG can carry code, so each SVG is:
    saturated red areas (the damage marking) are segmented in HSV.
 
 The result is a geometric observation (view, region, bbox, area, severity)
-with a heuristic confidence. Raster photos (PNG/JPEG, e.g. VehiDE) are not
-analysed by this agent: they are recorded as unsupported for human review.
+with a heuristic confidence.
+
+Raster photos (PNG/JPEG, e.g. VehiDE) go to the YOLO11n damage detector
+trained on VehiDE (`vision_model.py`): each detection gives a damage class,
+a box and a confidence. Without the optional model they are recorded as
+unsupported, with an explicit issue, for human review.
 """
 
 from __future__ import annotations
@@ -273,9 +277,11 @@ def extract_images(package: ClaimPackage, data_root: Path) -> tuple[list[Evidenc
 
 def _extract_one(doc: Document, eid: str, data_root: Path, issues: list[Issue]) -> Evidence:
     base: dict[str, Any] = {"mime_type": doc.mime_type, **provenance(METHOD, doc.sha256)}
+    if doc.mime_type in {"image/png", "image/jpeg"}:
+        return _extract_photo(doc, eid, data_root, issues)
     if doc.mime_type != "image/svg+xml":
         issues.append(Issue(code=ErrorCode.LOW_QUALITY.value, document=doc.ref, evidence_id=eid,
-                            message="raster photo analysis is not implemented; human review"))
+                            message=f"unsupported image type {doc.mime_type}; human review"))
         return Evidence(evidence_id=eid, source_type="image", source_ref=doc.ref, confidence=0.0,
                         claim="La photo n'a pas pu etre analysee automatiquement.",
                         attributes={"status": "unsupported", "damage_detected": None, **base})
@@ -311,5 +317,92 @@ def _extract_one(doc: Document, eid: str, data_root: Path, issues: list[Issue]) 
                 "removed_attributes": sanitized.removed_attributes,
             },
             **base,
+        },
+    )
+
+
+def _photo_severity(detections: list[Any], width: int, height: int) -> tuple[str, float]:
+    """Severity from the share of the photo covered by damage boxes (an approximation)."""
+    if not detections:
+        return "none", 0.0
+    mask = np.zeros((min(height, 1000), min(width, 1000)), np.uint8)
+    sx, sy = mask.shape[1] / width, mask.shape[0] / height
+    for d in detections:
+        x0, y0, x1, y1 = d.bbox
+        mask[int(y0 * sy):int(np.ceil(y1 * sy)), int(x0 * sx):int(np.ceil(x1 * sx))] = 1
+    ratio = round(float(mask.mean()), 4)
+    severe_class = any(d.cls in {"mat_bo_phan", "vo_kinh"} for d in detections)
+    if ratio >= 0.25:
+        return "severe", ratio
+    if ratio >= 0.05 or severe_class:
+        return "moderate", ratio
+    return "minor", ratio
+
+
+def _extract_photo(doc: Document, eid: str, data_root: Path, issues: list[Issue]) -> Evidence:
+    """Real photo: YOLO11n fine-tuned on VehiDE, or an explicit issue when the model is unavailable."""
+    from . import vision_model
+
+    detector, reason = vision_model.get_detector()
+    if detector is None:
+        base = {"mime_type": doc.mime_type, **provenance("yolo11n-vehide", doc.sha256)}
+        issues.append(Issue(code=ErrorCode.LOW_QUALITY.value, document=doc.ref, evidence_id=eid,
+                            message=f"vision_unavailable: {reason}; human review"))
+        return Evidence(evidence_id=eid, source_type="image", source_ref=doc.ref, confidence=0.0,
+                        claim="La photo n'a pas pu etre analysee automatiquement.",
+                        attributes={"status": "unsupported", "damage_detected": None, "reason": reason, **base})
+    image = cv2.imdecode(np.frombuffer((data_root / doc.ref).read_bytes(), np.uint8), cv2.IMREAD_COLOR)
+    if image is None:
+        issues.append(Issue(code=ErrorCode.LOW_QUALITY.value, document=doc.ref, evidence_id=eid,
+                            message="photo could not be decoded"))
+        return Evidence(evidence_id=eid, source_type="image", source_ref=doc.ref, confidence=0.0,
+                        claim="La photo n'a pas pu etre lue.",
+                        attributes={"status": "rejected", "damage_detected": None, "mime_type": doc.mime_type,
+                                    **provenance("yolo11n-vehide", doc.sha256)})
+    height, width = image.shape[:2]
+    try:
+        detections = detector.detect(image)
+    except Exception as exc:  # inference failure
+        issues.append(Issue(code=ErrorCode.EXTRACTION_FAILED.value, document=doc.ref, evidence_id=eid,
+                            message=f"vision model failed: {type(exc).__name__}: {exc}"))
+        return Evidence(evidence_id=eid, source_type="image", source_ref=doc.ref, confidence=0.0,
+                        claim="La photo n'a pas pu etre analysee automatiquement.",
+                        attributes={"status": "unsupported", "damage_detected": None, "mime_type": doc.mime_type,
+                                    **provenance("yolo11n-vehide", doc.sha256)})
+    severity, ratio = _photo_severity(detections, width, height)
+    counts: dict[str, int] = {}
+    for d in detections:
+        counts[d.label] = counts.get(d.label, 0) + 1
+    if detections:
+        top = detections[0]
+        kinds = ", ".join(f"{n} x {label}" for label, n in counts.items())
+        text = f"La photo montre des dommages detectes par le modele ({kinds}), gravite estimee {severity}."
+        ref = f"{doc.ref}#bbox={','.join(map(str, top.bbox))}"
+        confidence = top.confidence
+    else:
+        text = "Le modele ne detecte aucun dommage sur la photo."
+        ref = doc.ref
+        confidence = 0.5  # absence of detection is weak evidence (recall is limited)
+    return Evidence(
+        evidence_id=eid,
+        source_type="image",
+        source_ref=ref,
+        claim=text,
+        confidence=round(confidence, 3),
+        attributes={
+            "status": "analyzed",
+            "damage_detected": bool(detections),
+            "severity": severity,
+            "damage_area_ratio": ratio,
+            "bbox": list(detections[0].bbox) if detections else None,
+            "damage_classes": counts,
+            "detections": [{"class": d.cls, "label": d.label, "confidence": d.confidence, "bbox": list(d.bbox)}
+                           for d in detections],
+            "image_size": [width, height],
+            "model": vision_model.MODEL_NAME,
+            "model_weights_sha256": detector.weights_sha256,
+            "confidence_threshold": vision_model.CONF_THRESHOLD,
+            "mime_type": doc.mime_type,
+            **provenance("yolo11n-vehide", doc.sha256),
         },
     )
