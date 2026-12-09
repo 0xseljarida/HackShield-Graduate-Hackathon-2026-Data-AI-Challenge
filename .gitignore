@@ -14,3 +14,8 @@ participants-email-list*.txt
 # Python virtual environment
 .venv/
 *.egg-info/
+# VehiDE dataset (local only, never committed)
+data/vehide/*
+!data/vehide/README.md
+# Annotated VehiDE photos (may show licence plates): local only
+results/vision/examples/
