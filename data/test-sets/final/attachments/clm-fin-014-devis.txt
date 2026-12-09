@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-FIN-014
+Vehicule: modele fictif VC-43
+Zone: portiere arriere gauche
+Montant total TTC: 1750.00 EUR
+Date du devis: 2026-11-20

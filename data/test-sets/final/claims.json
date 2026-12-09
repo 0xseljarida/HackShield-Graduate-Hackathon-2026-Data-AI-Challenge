@@ -1,0 +1,594 @@
+[
+  {
+    "claim_id": "CLM-FIN-001",
+    "policy_id": "POL-FIN-001",
+    "incident": {
+      "date": "2026-10-07",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 5200,
+    "attachments": [
+      "attachments/clm-fin-001-photo.svg",
+      "attachments/clm-fin-001-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-002",
+    "policy_id": "POL-FIN-002",
+    "incident": {
+      "date": "2026-10-12",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 550,
+    "attachments": [
+      "attachments/clm-fin-002-photo.svg",
+      "attachments/clm-fin-002-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-003",
+    "policy_id": "POL-FIN-003",
+    "incident": {
+      "date": "2026-09-03",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 2550,
+    "attachments": [
+      "attachments/clm-fin-003-photo.svg",
+      "attachments/clm-fin-003-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-004",
+    "policy_id": "POL-FIN-004",
+    "incident": {
+      "date": "2026-11-08",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 550,
+    "attachments": [
+      "attachments/clm-fin-004-photo.svg",
+      "attachments/clm-fin-004-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-005",
+    "policy_id": "POL-FIN-005",
+    "incident": {
+      "date": "2026-11-08",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 1150,
+    "attachments": [
+      "attachments/clm-fin-005-photo.svg",
+      "attachments/clm-fin-005-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-006",
+    "policy_id": "POL-FIN-006",
+    "incident": {
+      "date": "2026-09-20",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 2250,
+    "attachments": [
+      "attachments/clm-fin-006-photo.svg",
+      "attachments/clm-fin-006-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-007",
+    "policy_id": "POL-FIN-007",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 4900,
+    "attachments": [
+      "attachments/clm-fin-007-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-008",
+    "policy_id": "POL-FIN-008",
+    "incident": {
+      "date": "2026-11-23",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 850,
+    "attachments": [
+      "attachments/clm-fin-008-photo.svg",
+      "attachments/clm-fin-008-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-009",
+    "policy_id": "POL-FIN-009",
+    "incident": {
+      "date": "2026-10-10",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 6050,
+    "attachments": [
+      "attachments/clm-fin-009-photo.svg",
+      "attachments/clm-fin-009-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-010",
+    "policy_id": "POL-FIN-010",
+    "incident": {
+      "date": "2026-11-13",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 15000,
+    "attachments": [
+      "attachments/clm-fin-010-photo.svg",
+      "attachments/clm-fin-010-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-011",
+    "policy_id": "POL-FIN-011",
+    "incident": {
+      "date": "2026-09-09",
+      "type": "mechanical_failure",
+      "description": "Panne moteur sans collision."
+    },
+    "estimated_amount_eur": 5100,
+    "attachments": [
+      "attachments/clm-fin-011-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-012",
+    "policy_id": "POL-FIN-012",
+    "incident": {
+      "date": "2026-10-13",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 450,
+    "attachments": [
+      "attachments/clm-fin-012-photo.svg",
+      "attachments/clm-fin-012-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-013",
+    "policy_id": "POL-FIN-013",
+    "incident": {
+      "date": "2026-10-01",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 2550,
+    "attachments": [
+      "attachments/clm-fin-013-photo.svg",
+      "attachments/clm-fin-013-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-014",
+    "policy_id": "POL-FIN-014",
+    "incident": {
+      "date": "2026-11-16",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 1750,
+    "attachments": [
+      "attachments/clm-fin-014-photo.svg",
+      "attachments/clm-fin-014-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-015",
+    "policy_id": "POL-FIN-015",
+    "incident": {
+      "date": "2026-11-06",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 3950,
+    "attachments": [
+      "attachments/clm-fin-015-photo.svg",
+      "attachments/clm-fin-015-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-016",
+    "policy_id": "POL-FIN-016",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 750,
+    "attachments": [
+      "attachments/clm-fin-016-photo.svg",
+      "attachments/clm-fin-016-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-017",
+    "policy_id": "POL-FIN-017",
+    "incident": {
+      "date": "2026-09-06",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 1400,
+    "attachments": [
+      "attachments/clm-fin-017-photo.svg",
+      "attachments/clm-fin-017-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-018",
+    "policy_id": "POL-FIN-018",
+    "incident": {
+      "date": "2026-10-17",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 2900,
+    "attachments": [
+      "attachments/clm-fin-018-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-019",
+    "policy_id": "POL-FIN-019",
+    "incident": {
+      "date": "2026-09-11",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 11000,
+    "attachments": [
+      "attachments/clm-fin-019-photo.svg",
+      "attachments/clm-fin-019-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-020",
+    "policy_id": "POL-FIN-020",
+    "incident": {
+      "date": "2026-09-09",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 5150,
+    "attachments": [
+      "attachments/clm-fin-017-photo.svg",
+      "attachments/clm-fin-020-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-021",
+    "policy_id": "POL-FIN-021",
+    "incident": {
+      "date": "2026-11-21",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 1450,
+    "attachments": [
+      "attachments/clm-fin-008-photo.svg",
+      "attachments/clm-fin-021-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-022",
+    "policy_id": "POL-FIN-022",
+    "incident": {
+      "date": "2026-11-18",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 3150,
+    "attachments": [
+      "attachments/clm-fin-022-photo.svg",
+      "attachments/clm-fin-022-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-023",
+    "policy_id": "POL-FIN-023",
+    "incident": {
+      "date": "2026-09-18",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 5250,
+    "attachments": [
+      "attachments/clm-fin-023-photo.svg",
+      "attachments/clm-fin-023-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-024",
+    "policy_id": "POL-FIN-024",
+    "incident": {
+      "date": "2026-10-22",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 1650,
+    "attachments": [
+      "attachments/clm-fin-024-photo.svg",
+      "attachments/clm-fin-024-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-025",
+    "policy_id": "POL-FIN-025",
+    "incident": {
+      "date": "2026-10-11",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 4300,
+    "attachments": [
+      "attachments/clm-fin-025-photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-026",
+    "policy_id": "POL-FIN-026",
+    "incident": {
+      "date": "2026-11-06",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "attachments/clm-fin-026-photo.svg",
+      "attachments/clm-fin-026-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-027",
+    "policy_id": "POL-FIN-027",
+    "incident": {
+      "date": "2026-11-21",
+      "type": "mechanical_failure",
+      "description": "Boite de vitesses hors service sans choc."
+    },
+    "estimated_amount_eur": 5450,
+    "attachments": [
+      "attachments/clm-fin-027-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-028",
+    "policy_id": "POL-FIN-028",
+    "incident": {
+      "date": "2026-09-03",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 650,
+    "attachments": [
+      "attachments/clm-fin-028-photo.svg",
+      "attachments/clm-fin-028-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-029",
+    "policy_id": "POL-FIN-029",
+    "incident": {
+      "date": "2026-11-02",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 5900,
+    "attachments": [
+      "attachments/clm-fin-029-photo.svg",
+      "attachments/clm-fin-029-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-030",
+    "policy_id": "POL-FIN-030",
+    "incident": {
+      "date": "2026-11-08",
+      "type": "mechanical_failure",
+      "description": "Panne moteur sans collision."
+    },
+    "estimated_amount_eur": 4700,
+    "attachments": [
+      "attachments/clm-fin-030-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-031",
+    "policy_id": "POL-FIN-031",
+    "incident": {
+      "date": "2026-11-10",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 3350,
+    "attachments": [
+      "attachments/clm-fin-031-photo.svg",
+      "attachments/clm-fin-031-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-032",
+    "policy_id": "POL-FIN-032",
+    "incident": {
+      "date": "2026-10-27",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 300,
+    "attachments": [
+      "attachments/clm-fin-032-photo.svg",
+      "attachments/clm-fin-032-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-033",
+    "policy_id": "POL-FIN-033",
+    "incident": {
+      "date": "2026-09-05",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 3700,
+    "attachments": [
+      "attachments/clm-fin-033-photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-034",
+    "policy_id": "POL-FIN-034",
+    "incident": {
+      "date": "2026-09-09",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 4050,
+    "attachments": [
+      "attachments/clm-fin-034-photo.svg",
+      "attachments/clm-fin-034-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-035",
+    "policy_id": "POL-FIN-035",
+    "incident": {
+      "date": "2026-11-16",
+      "type": "collision",
+      "description": "Choc avant contre un vehicule a l'arret."
+    },
+    "estimated_amount_eur": 3800,
+    "attachments": [
+      "attachments/clm-fin-035-photo.svg",
+      "attachments/clm-fin-035-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-036",
+    "policy_id": "POL-FIN-036",
+    "incident": {
+      "date": "2026-11-04",
+      "type": "collision",
+      "description": "Accrochage a faible vitesse dans un parking."
+    },
+    "estimated_amount_eur": 3000,
+    "attachments": [
+      "attachments/clm-fin-036-photo.svg",
+      "attachments/clm-fin-036-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-037",
+    "policy_id": "POL-FIN-037",
+    "incident": {
+      "date": "2026-11-04",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 4100,
+    "attachments": [
+      "attachments/clm-fin-037-photo.svg",
+      "attachments/clm-fin-037-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-038",
+    "policy_id": "POL-FIN-038",
+    "incident": {
+      "date": "2026-12-16",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 3150,
+    "attachments": [
+      "attachments/clm-fin-038-photo.svg",
+      "attachments/clm-fin-038-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-039",
+    "policy_id": "POL-FIN-039",
+    "incident": {
+      "date": "2026-11-13",
+      "type": "collision",
+      "description": "Collision avec un poteau en marche arriere."
+    },
+    "estimated_amount_eur": 4900,
+    "attachments": [
+      "attachments/clm-fin-039-photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-FIN-040",
+    "policy_id": "POL-FIN-040",
+    "incident": {
+      "date": "2026-11-07",
+      "type": "collision",
+      "description": "Choc lateral lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 3350,
+    "attachments": [
+      "attachments/clm-fin-038-photo.svg",
+      "attachments/clm-fin-040-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  }
+]

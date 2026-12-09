@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-FIN-002
+Vehicule: modele fictif VC-69
+Zone: portiere arriere gauche
+Montant total TTC: 550 EUR
+Date du devis: 18/10/2026

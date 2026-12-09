@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-FIN-003
+Vehicule: modele fictif VC-99
+Zone: aile avant gauche
+Montant total TTC: 2.550,00 EUR
+Date du devis: 2026-08-27

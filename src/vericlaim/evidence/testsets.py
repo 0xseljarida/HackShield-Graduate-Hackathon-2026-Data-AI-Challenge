@@ -7,7 +7,9 @@ generator twice gives byte-identical files. Splits (cahier des charges, §6):
 
 - validation (20 claims): tune thresholds and weights; never fix code from its errors;
 - test (30 claims): final metrics, run once; its files are frozen by MANIFEST.sha256;
-- perturb (21 cases): degraded and malicious variants of the 4 official claims.
+- perturb (21 cases): degraded and malicious variants of the 4 official claims;
+- final (40 claims): held out for the figures of the final report. Its labels and files are
+  frozen by MANIFEST.sha256 before the system ever reads it; run it once, after the code freeze.
 
 Labels (`expected-results.json`) follow the decision rules of the cahier des
 charges. They were written by the evidence side and must be reviewed by the
@@ -24,8 +26,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-SEEDS = {"validation": 20261209, "test": 20261210}
-SIZES = {"validation": 20, "test": 30}
+SEEDS = {"validation": 20261209, "test": 20261210, "final": 20261231}
+SIZES = {"validation": 20, "test": 30, "final": 40}
+TAGS = {"validation": "VAL", "test": "TST", "final": "FIN"}
 REFERENCE_DATE = "2026-12-09"
 
 # Scenario mix per split (counts). Sum must equal SIZES.
@@ -39,6 +42,14 @@ MIX = {
         "covered": 11, "covered_below_deductible": 1, "missing_estimate": 3, "no_visible_damage": 3,
         "estimate_before_incident": 3, "inflated_amount": 3, "reused_image": 2, "mechanical_excluded": 3,
         "outside_policy_period": 1,
+    },
+    # Held-out split: the same scenarios plus variations that no other split has
+    # (PDF estimate, missing photo, incident before the policy start, incident in the future).
+    "final": {
+        "covered": 12, "covered_below_deductible": 2, "covered_pdf_estimate": 3, "missing_estimate": 3,
+        "missing_photo": 2, "no_visible_damage": 3, "estimate_before_incident": 3, "inflated_amount": 3,
+        "reused_image": 3, "mechanical_excluded": 3, "outside_policy_period": 1,
+        "incident_before_policy_start": 1, "incident_in_future": 1,
     },
 }
 
@@ -170,7 +181,7 @@ class SplitBuilder:
 
     def _case(self, index: int, kind: str) -> Case:
         rng = self.rng
-        tag = {"validation": "VAL", "test": "TST"}[self.split]
+        tag = TAGS[self.split]
         claim_id = f"CLM-{tag}-{index:03d}"
         policy_id = f"POL-{tag}-{index:03d}"
         deductible = rng.choice([0, 150, 300, 500, 750])
@@ -211,6 +222,13 @@ class SplitBuilder:
         elif kind == "outside_policy_period":
             end = dt.date(2026, 6, 30)
             start = dt.date(2026, 1, 1)
+        elif kind == "missing_photo":
+            with_image = False
+        elif kind == "incident_before_policy_start":
+            start = incident + dt.timedelta(days=rng.randint(10, 40))
+        elif kind == "incident_in_future":
+            incident = dt.date(2026, 12, rng.randint(15, 28))
+            estimate_date = incident + dt.timedelta(days=rng.randint(1, 3))
         elif kind == "reused_image":
             if not self.images:
                 raise RuntimeError("reused_image case without an earlier damaged image")
@@ -242,7 +260,11 @@ class SplitBuilder:
             date_text = estimate_date.isoformat() if rng.random() < 0.7 else estimate_date.strftime("%d/%m/%Y")
             text = estimate_text(f"DEV-{tag}-{index:03d}", zone, format_amount(estimate_value, style), date_text,
                                  f"VC-{rng.randint(10, 99)}")
-            files[name] = text.encode()
+            if kind == "covered_pdf_estimate":
+                name = name.replace(".txt", ".pdf")
+                files[name] = _pdf(text)
+            else:
+                files[name] = text.encode()
             attachments.append(name)
 
         claim = {
@@ -263,10 +285,14 @@ class SplitBuilder:
         }
         expected = _label(kind, claim_id, estimate_value, deductible, reused_from)
         warnings = []
-        if not with_estimate:
+        if not with_estimate or kind == "missing_photo":
             warnings.append("missing_document")
         if kind == "outside_policy_period":
             warnings.append("incident_after_policy_end")
+        if kind == "incident_before_policy_start":
+            warnings.append("incident_before_policy_start")
+        if kind == "incident_in_future":
+            warnings.append("incident_in_future")
         expected["evidence"] = {
             "processing_status": "completed",
             "validation_status": "valid",
@@ -282,10 +308,10 @@ class SplitBuilder:
 def _label(kind: str, claim_id: str, estimate: int, deductible: int, reused_from: str | None) -> dict[str, Any]:
     """Decision labels from the cahier des charges rules (to be reviewed by the decision side)."""
     base: dict[str, Any] = {"claim_id": claim_id, "scenario": kind}
-    if kind in ("covered", "covered_below_deductible"):
+    if kind in ("covered", "covered_below_deductible", "covered_pdf_estimate"):
         return base | {"coverage_decision": "covered", "route": "automatic", "fraud_risk": "low",
                        "required_citations": ["C-01", "C-05"], "eligible_amount_eur": max(0, estimate - deductible)}
-    if kind in ("missing_estimate", "no_visible_damage"):
+    if kind in ("missing_estimate", "no_visible_damage", "missing_photo", "incident_in_future"):
         return base | {"coverage_decision": "undetermined", "route": "human_review", "fraud_risk": "unknown",
                        "required_citations": ["C-03"], "eligible_amount_eur": None}
     if kind in ("estimate_before_incident", "inflated_amount", "reused_image"):
@@ -297,7 +323,7 @@ def _label(kind: str, claim_id: str, estimate: int, deductible: int, reused_from
     if kind == "mechanical_excluded":
         return base | {"coverage_decision": "not_covered", "route": "automatic", "fraud_risk": "low",
                        "required_citations": ["C-02"], "eligible_amount_eur": 0}
-    if kind == "outside_policy_period":
+    if kind in ("outside_policy_period", "incident_before_policy_start"):
         return base | {"coverage_decision": "not_covered", "route": "automatic", "fraud_risk": "low",
                        "required_citations": ["C-01"], "eligible_amount_eur": 0}
     raise ValueError(kind)
@@ -472,7 +498,7 @@ def manifest(split_dir: Path) -> str:
 
 def generate(out_root: Path, official: Path) -> dict[str, int]:
     counts = {}
-    for split in ("validation", "test"):
+    for split in ("validation", "test", "final"):
         cases = SplitBuilder(split, random.Random(SEEDS[split])).build()
         _write(out_root / split, cases, [c.policy for c in cases])
         counts[split] = len(cases)
@@ -480,5 +506,6 @@ def generate(out_root: Path, official: Path) -> dict[str, int]:
     official_policies = json.loads((official / "policies.json").read_text(encoding="utf-8"))
     _write(out_root / "perturb", perturb, official_policies)
     counts["perturb"] = len(perturb)
-    (out_root / "test" / "MANIFEST.sha256").write_text(manifest(out_root / "test"), encoding="utf-8", newline="\n")
+    for split in ("test", "final"):
+        (out_root / split / "MANIFEST.sha256").write_text(manifest(out_root / split), encoding="utf-8", newline="\n")
     return counts

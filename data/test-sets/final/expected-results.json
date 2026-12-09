@@ -1,0 +1,917 @@
+[
+  {
+    "claim_id": "CLM-FIN-001",
+    "scenario": "incident_before_policy_start",
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01"
+    ],
+    "eligible_amount_eur": 0,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "incident_before_policy_start"
+      ],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 5200,
+      "estimate_zone": "pare-chocs avant",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-002",
+    "scenario": "no_visible_damage",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 550,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": [
+        false
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-003",
+    "scenario": "estimate_before_incident",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 2550,
+      "estimate_zone": "aile avant gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-004",
+    "scenario": "no_visible_damage",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 550,
+      "estimate_zone": "portiere avant gauche",
+      "image_damage_detected": [
+        false
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-005",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 1150,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1150,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-006",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 1950,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 2250,
+      "estimate_zone": "portiere avant gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-007",
+    "scenario": "missing_photo",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "missing_document"
+      ],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 4900,
+      "estimate_zone": "pare-chocs avant",
+      "image_damage_detected": []
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-008",
+    "scenario": "covered_pdf_estimate",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 350,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 850,
+      "estimate_zone": "pare-chocs avant",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-009",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 6050,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 6050,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-010",
+    "scenario": "inflated_amount",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 3000,
+      "estimate_zone": "aile avant gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-011",
+    "scenario": "mechanical_excluded",
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-02"
+    ],
+    "eligible_amount_eur": 0,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 5100,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": []
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-012",
+    "scenario": "covered_below_deductible",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 0,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 450,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-013",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 2550,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 2550,
+      "estimate_zone": "pare-chocs avant",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-014",
+    "scenario": "no_visible_damage",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1750,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": [
+        false
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-015",
+    "scenario": "covered_pdf_estimate",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 3450,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 3950,
+      "estimate_zone": "portiere avant gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-016",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 750,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 750,
+      "estimate_zone": "portiere avant gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-017",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 1400,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1400,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-018",
+    "scenario": "missing_photo",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "missing_document"
+      ],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 2900,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": []
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-019",
+    "scenario": "inflated_amount",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 2200,
+      "estimate_zone": "portiere avant gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-020",
+    "scenario": "reused_image",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "reused_from": "CLM-FIN-017",
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 5150,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-021",
+    "scenario": "reused_image",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "reused_from": "CLM-FIN-008",
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1450,
+      "estimate_zone": "pare-chocs avant",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-022",
+    "scenario": "estimate_before_incident",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 3150,
+      "estimate_zone": "pare-chocs avant",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-023",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 4500,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 5250,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-024",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 1500,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 1650,
+      "estimate_zone": "portiere avant gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-025",
+    "scenario": "missing_estimate",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "missing_document"
+      ],
+      "estimate_status": "missing",
+      "estimate_amount_eur": null,
+      "estimate_zone": null,
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-026",
+    "scenario": "estimate_before_incident",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 2000,
+      "estimate_zone": "portiere avant gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-027",
+    "scenario": "mechanical_excluded",
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-02"
+    ],
+    "eligible_amount_eur": 0,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 5450,
+      "estimate_zone": "aile avant gauche",
+      "image_damage_detected": []
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-028",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 650,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 650,
+      "estimate_zone": "aile avant gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-029",
+    "scenario": "outside_policy_period",
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01"
+    ],
+    "eligible_amount_eur": 0,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "incident_after_policy_end"
+      ],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 5900,
+      "estimate_zone": "pare-chocs avant",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-030",
+    "scenario": "mechanical_excluded",
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-02"
+    ],
+    "eligible_amount_eur": 0,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 4700,
+      "estimate_zone": "pare-chocs avant",
+      "image_damage_detected": []
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-031",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 3350,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 3350,
+      "estimate_zone": "pare-chocs avant",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-032",
+    "scenario": "covered_below_deductible",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 0,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 300,
+      "estimate_zone": "portiere avant gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-033",
+    "scenario": "missing_estimate",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "missing_document"
+      ],
+      "estimate_status": "missing",
+      "estimate_amount_eur": null,
+      "estimate_zone": null,
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-034",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 3750,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 4050,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-035",
+    "scenario": "covered_pdf_estimate",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 3500,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 3800,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-036",
+    "scenario": "inflated_amount",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 750,
+      "estimate_zone": "portiere arriere gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-037",
+    "scenario": "covered",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "eligible_amount_eur": 3350,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 4100,
+      "estimate_zone": "aile avant gauche",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-038",
+    "scenario": "incident_in_future",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "incident_in_future"
+      ],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 3150,
+      "estimate_zone": "pare-chocs avant",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-039",
+    "scenario": "missing_estimate",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "eligible_amount_eur": null,
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [
+        "missing_document"
+      ],
+      "estimate_status": "missing",
+      "estimate_amount_eur": null,
+      "estimate_zone": null,
+      "image_damage_detected": [
+        true
+      ]
+    }
+  },
+  {
+    "claim_id": "CLM-FIN-040",
+    "scenario": "reused_image",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "eligible_amount_eur": null,
+    "reused_from": "CLM-FIN-038",
+    "evidence": {
+      "processing_status": "completed",
+      "validation_status": "valid",
+      "warnings": [],
+      "estimate_status": "extracted",
+      "estimate_amount_eur": 3350,
+      "estimate_zone": "pare-chocs avant",
+      "image_damage_detected": [
+        true
+      ]
+    }
+  }
+]
