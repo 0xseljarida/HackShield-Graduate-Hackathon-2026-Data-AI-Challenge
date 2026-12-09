@@ -16,7 +16,7 @@ from pathlib import Path
 from vericlaim.evidence.store import build_evidence_store, validate_store
 from vericlaim.evidence.testsets import SIZES, generate, manifest
 
-from .helpers import CONTRACT, DATA_ROOT, SCHEMA
+from .helpers import CLAIMS, CONTRACT, DATA_ROOT, SCHEMA
 
 SETS = DATA_ROOT / "test-sets"
 REF = dt.date(2026, 12, 9)
@@ -79,11 +79,14 @@ class SplitEvidenceTests(unittest.TestCase):
         split_dir = SETS / split
         labels = {lab["claim_id"]: lab for lab in load(split, "expected-results.json")}
         image_sha: dict[str, list[str]] = {}
+        reuse: dict[str, list[dict]] = {}
+        # The perturbation split derives from the official claims, received before it.
+        history = (CLAIMS,) if split == "perturb" else ()
         for claim_id, label in labels.items():
             exp = label["evidence"]
             with self.subTest(claim=claim_id, case=label.get("perturbation") or label.get("scenario")):
                 store = build_evidence_store(claim_id, split_dir / "claims.json", split_dir / "policies.json",
-                                             CONTRACT, SCHEMA, DATA_ROOT, REF)
+                                             CONTRACT, SCHEMA, DATA_ROOT, REF, history)
                 validation = store["validation"]
                 self.assertEqual(store["processing_status"], exp["processing_status"])
                 self.assertEqual(validation["status"], exp["validation_status"])
@@ -106,7 +109,8 @@ class SplitEvidenceTests(unittest.TestCase):
                     self.assertEqual(ev["ev-estimate-amount"]["attributes"]["amount_eur"], exp["estimate_amount_eur"])
                 if "estimate_date" in exp:
                     self.assertEqual(ev["ev-estimate-date"]["attributes"]["estimate_date"], exp["estimate_date"])
-                images = [e for i, e in ev.items() if i.startswith("ev-image-")]
+                images = [e for i, e in ev.items() if i.startswith("ev-image-") and "-reuse-" not in i]
+                reuse[claim_id] = [e for i, e in ev.items() if "-reuse-" in i]
                 if "image_damage_detected" in exp:
                     self.assertEqual([e["attributes"]["damage_detected"] for e in images], exp["image_damage_detected"])
                 if "image_status" in exp:
@@ -123,6 +127,12 @@ class SplitEvidenceTests(unittest.TestCase):
                 with self.subTest(claim=claim_id, check="reused image"):
                     source = image_sha.get(label["reused_from"], [official_left])
                     self.assertTrue(set(image_sha[claim_id]) & set(source))
+                    flagged = [e for e in reuse[claim_id] if e["evidence_id"].startswith("ev-image-reuse-")]
+                    self.assertEqual([e["attributes"]["earlier_claim_id"] for e in flagged], [label["reused_from"]])
+                    self.assertEqual(flagged[0]["attributes"]["match_type"], "exact")
+        # No other claim of the split is flagged (only the later claim of a reuse).
+        self.assertEqual({c for c, found in reuse.items() if found},
+                         {c for c, lab in labels.items() if lab.get("reused_from")})
 
     def test_validation_split(self) -> None:
         self.check_split("validation", exact_warnings=True)
