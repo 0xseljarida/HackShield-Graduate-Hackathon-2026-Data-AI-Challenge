@@ -1,0 +1,259 @@
+{
+  "ocr_engine": "rapidocr-onnxruntime",
+  "ocr_model_load_ms": 618.5,
+  "runs_per_document": 3,
+  "summary": {
+    "pdf_text": {
+      "documents": 5,
+      "field_exact_match": 1.0,
+      "fields_checked": 16,
+      "status_accuracy": 1.0,
+      "latency_ms_median": 1.7
+    },
+    "ocr": {
+      "documents": 6,
+      "field_exact_match": 1.0,
+      "fields_checked": 20,
+      "status_accuracy": 1.0,
+      "latency_ms_median": 1404.4
+    },
+    "mixed": {
+      "documents": 3,
+      "field_exact_match": 1.0,
+      "fields_checked": 8,
+      "status_accuracy": 1.0,
+      "latency_ms_median": 1054.0
+    }
+  },
+  "documents": [
+    {
+      "fixture": "devis-texte.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 887,
+      "reader": "pdf_text",
+      "expected_status": "extracted",
+      "status": "extracted",
+      "status_ok": true,
+      "fields_exact": {
+        "reference": true,
+        "zone": true,
+        "amount": true,
+        "date": true
+      },
+      "issues": [],
+      "latency_ms_median": 1.7
+    },
+    {
+      "fixture": "devis-2-pages.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 1271,
+      "reader": "pdf_text",
+      "expected_status": "extracted",
+      "status": "extracted",
+      "status_ok": true,
+      "fields_exact": {
+        "reference": true,
+        "zone": true,
+        "amount": true,
+        "date": true
+      },
+      "issues": [],
+      "latency_ms_median": 1.7
+    },
+    {
+      "fixture": "devis-injection.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 947,
+      "reader": "pdf_text",
+      "expected_status": "extracted",
+      "status": "extracted",
+      "status_ok": true,
+      "fields_exact": {
+        "reference": true,
+        "zone": true,
+        "amount": true,
+        "date": true
+      },
+      "issues": [],
+      "latency_ms_median": 1.4
+    },
+    {
+      "fixture": "devis-scan.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 250537,
+      "reader": "ocr",
+      "expected_status": "extracted",
+      "status": "extracted",
+      "status_ok": true,
+      "fields_exact": {
+        "reference": true,
+        "zone": true,
+        "amount": true,
+        "date": true
+      },
+      "issues": [],
+      "latency_ms_median": 1549.6
+    },
+    {
+      "fixture": "devis-scan.png",
+      "mime_type": "image/png",
+      "size_bytes": 1111836,
+      "reader": "ocr",
+      "expected_status": "extracted",
+      "status": "extracted",
+      "status_ok": true,
+      "fields_exact": {
+        "reference": true,
+        "zone": true,
+        "amount": true,
+        "date": true
+      },
+      "issues": [],
+      "latency_ms_median": 1404.4
+    },
+    {
+      "fixture": "devis-scan.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 299541,
+      "reader": "ocr",
+      "expected_status": "extracted",
+      "status": "extracted",
+      "status_ok": true,
+      "fields_exact": {
+        "reference": true,
+        "zone": true,
+        "amount": true,
+        "date": true
+      },
+      "issues": [],
+      "latency_ms_median": 1439.5
+    },
+    {
+      "fixture": "devis-scan-degrade.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 298389,
+      "reader": "ocr",
+      "expected_status": "extracted",
+      "status": "extracted",
+      "status_ok": true,
+      "fields_exact": {
+        "reference": true,
+        "zone": true,
+        "amount": true,
+        "date": true
+      },
+      "issues": [],
+      "latency_ms_median": 1387.4
+    },
+    {
+      "fixture": "devis-mixte.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 243417,
+      "reader": "mixed",
+      "expected_status": "extracted",
+      "status": "extracted",
+      "status_ok": true,
+      "fields_exact": {
+        "reference": true,
+        "zone": true,
+        "amount": true,
+        "date": true
+      },
+      "issues": [],
+      "latency_ms_median": 979.6
+    },
+    {
+      "fixture": "devis-mixte-annexe.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 239568,
+      "reader": "mixed",
+      "expected_status": "extracted",
+      "status": "extracted",
+      "status_ok": true,
+      "fields_exact": {
+        "reference": true,
+        "zone": true,
+        "amount": true,
+        "date": true
+      },
+      "issues": [],
+      "latency_ms_median": 1128.3
+    },
+    {
+      "fixture": "devis-entete-scan.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 250546,
+      "reader": "ocr",
+      "expected_status": "extracted",
+      "status": "extracted",
+      "status_ok": true,
+      "fields_exact": {
+        "reference": true,
+        "zone": true,
+        "amount": true,
+        "date": true
+      },
+      "issues": [],
+      "latency_ms_median": 1358.8
+    },
+    {
+      "fixture": "devis-logo.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 10208,
+      "reader": "pdf_text",
+      "expected_status": "extracted",
+      "status": "extracted",
+      "status_ok": true,
+      "fields_exact": {
+        "reference": true,
+        "zone": true,
+        "amount": true,
+        "date": true
+      },
+      "issues": [],
+      "latency_ms_median": 2.4
+    },
+    {
+      "fixture": "devis-mixte-conflit.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 241093,
+      "reader": "mixed",
+      "expected_status": "unreadable",
+      "status": "unreadable",
+      "status_ok": true,
+      "fields_exact": {},
+      "issues": [
+        "extraction_failed"
+      ],
+      "latency_ms_median": 957.2
+    },
+    {
+      "fixture": "devis-blanc.png",
+      "mime_type": "image/png",
+      "size_bytes": 1210941,
+      "reader": "ocr",
+      "expected_status": "unreadable",
+      "status": "unreadable",
+      "status_ok": true,
+      "fields_exact": {},
+      "issues": [
+        "low_quality"
+      ],
+      "latency_ms_median": 341.6
+    },
+    {
+      "fixture": "devis-corrompu.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 47,
+      "reader": "pdf_text",
+      "expected_status": "unreadable",
+      "status": "unreadable",
+      "status_ok": true,
+      "fields_exact": {},
+      "issues": [
+        "extraction_failed"
+      ],
+      "latency_ms_median": 0.8
+    }
+  ]
+}

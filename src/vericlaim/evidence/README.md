@@ -20,6 +20,8 @@ py -3.11 -m venv .venv
 
 `python -m vericlaim.evidence build --split validation|test|perturb` builds a generated split into `results/evidence/<split>/`; `python -m vericlaim.evidence generate-sets` regenerates `data/test-sets/` byte for byte. Run the TEST split once, for the final metrics only.
 
+`python -m vericlaim.evidence bench-estimates` measures field exact match and latency of the estimate agent on the generated estimate documents and writes `results/evidence/estimate-bench.json`.
+
 Tests live in `tests/evidence/` (unittest; pytest also runs them).
 
 ## Modules
@@ -29,7 +31,9 @@ Tests live in `tests/evidence/` (unittest; pytest also runs them).
 | `validation.py` | EF-01/02: `validate_claim()` returns a `ValidationReport` with every finding (errors that block the claim, warnings for the decision module, `checks` facts) |
 | `intake.py` | EF-01/02: load and validate `claims.json` and `policies.json`; resolve attachments inside `data/` only; detect the real file type; SHA-256 per file |
 | `form_agent.py` | EF-03: form facts (`ev-form-*`) and policy facts (`ev-policy-*`) |
-| `estimate_agent.py` | EF-04: repair estimate facts (`ev-estimate-*`) from text or PDF; `ev-estimate-status` records `extracted`, `partial`, `missing` or `unreadable` |
+| `estimate_agent.py` | EF-04: repair estimate facts (`ev-estimate-*`) from text, a PDF text layer, or OCR of a scan (scanned PDF, PNG, JPEG); `ev-estimate-status` records `extracted`, `partial`, `missing` or `unreadable` |
+| `ocr.py` | Pluggable OCR backend (default RapidOCR, offline), deskew, grouping of OCR boxes into lines |
+| `estimate_fixtures.py` | Deterministic estimate documents (text PDF, 2-page PDF, injection, scanned PDF/PNG/JPEG, degraded scan, blank scan, corrupted PDF) and the `bench-estimates` benchmark |
 | `image_agent.py` | EF-05: sanitize each SVG (defusedxml, whitelist: no text, script, foreignObject, handler or external reference), rasterize it with resvg, then locate the red damage marking with OpenCV; `ev-image-<file>` |
 | `clauses.py` | EF-07: split the contract into clauses and retrieve them with BM25; each hit becomes `ev-clause-c-0X` with the exact clause text |
 | `testsets.py` | Deterministic generator of the VALIDATION (20), TEST (30) and PERTURB (21) claim sets in `data/test-sets/` (see its README) |
@@ -94,3 +98,20 @@ Every evidence also carries `extraction_method` and `extractor_version` in `attr
 ## Image agent limits
 
 The image agent reads only the drawing, never the SVG text, so a trap such as a `<text>` saying "no damage" does not change its result. It finds the damage through the saturated red marking used by the synthetic SVGs. It does not name a car part (door, bumper): it reports a region of the vehicle box and a view (side, or front/rear). Real photos (PNG/JPEG, VehiDE) are recorded as `unsupported` with a `low_quality` issue, for human review.
+
+## Estimates: PDF and OCR
+
+| Input | Reader (`attributes.reader`) | `source_ref` | Confidence |
+| --- | --- | --- | --- |
+| `.txt` | `text` | `file#L5` | 0.99 |
+| PDF with a text layer (PyMuPDF) | `pdf_text` | `file#p2-L1` (page, line in the page) | 0.95 |
+| Scanned PDF page, PNG, JPEG | `ocr` | `file#p1-L5` | 0.9 × OCR line confidence |
+
+- **Type detection:** from the bytes, never the extension. A PNG/JPEG is treated as a scanned estimate when its name says so (`devis`, `estimate`, `scan`, `facture`...) or when it looks like a printed page (mostly white, little colour, some dark ink); otherwise it stays an image.
+- **PDF, page by page** (`page_needs_ocr`): a page goes to OCR when it has no text layer but holds an image, or when images cover at least 50 % of it and its text layer is under 20 characters or holds no estimate label (a scan with a typed header such as "Copie scannee"). Other pages use the text layer, so a small logo does not trigger OCR and an empty page is skipped. A PDF can mix both: each evidence carries its own `reader` and page, and the status lists `pages` (`page`, `reader`: `pdf_text`, `ocr`, `empty` or `skipped`, `text_chars`, `image_coverage`) with `reader: mixed` for the document. Two different amounts on a text page and a scanned page are ambiguous, as within one page.
+- **OCR engine:** `rapidocr-onnxruntime` (pip only, ONNX models in the wheel, no network and no system install). Tesseract is not required. `VERICLAIM_OCR=none` disables OCR; another engine can be plugged with `ocr.set_backend()`.
+- **Before OCR:** large scans are downscaled, the page is straightened (median angle of the text lines, up to 10 degrees), and OCR boxes are merged into lines by their centre and text height.
+- **After OCR:** the same patterns and normalization as for text. Labels tolerate missing spaces (`Datedu devis:`). A zone whose words were glued by OCR is split back with a small lexicon of car parts (`etportiere` -> `et portiere`); the raw text stays in `ocr_raw`. OCR evidence also carries `ocr_confidence` and `ocr_engine`.
+- **Failures are explicit:** no OCR engine gives `extraction_failed` with `ocr_unavailable`; a blank scan gives `low_quality`; a field read with OCR confidence below 0.8 is kept but the status becomes `partial` with a `low_quality` issue (`low_confidence_fields`); a corrupted PDF gives `extraction_failed`. At most 5 pages of a PDF are OCR'd. When OCR is off, the text pages of a mixed PDF are still read, the scanned pages are `skipped` and the status is at most `partial`, because an unread page could hold another value.
+- **Measured** (`bench-estimates`, 14 generated documents, CPU): field exact match 100 % (16/16 on text PDFs, 20/20 on scans, 8/8 on mixed PDFs), status 14/14; median latency about 2 ms per text PDF, about 1.4 s per scanned page and about 1 s per mixed PDF with one scanned page, plus 0.4 to 0.6 s to load the OCR models once. On an extra sweep with heavy noise and 8 to 14 degree rotation, the amount and date were never misread: they were missing (status `unreadable`), while the reference or zone were sometimes wrong.
+- **Limits:** the OCR models are mainly trained on Chinese and English, so accents may be lost; handwritten estimates and tables with columns are not handled; the fixtures are printed text, so real scans will score lower.
