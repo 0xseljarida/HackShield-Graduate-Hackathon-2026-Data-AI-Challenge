@@ -6,6 +6,9 @@ from .collision import covered_collision
 from .fraud import FraudSignal, collision_conflicts
 
 
+_NON_BREAKDOWN_COVERAGES = ("collision_damage", "third_party_liability", "theft", "glass")
+
+
 def decide_claim(store: dict[str, Any]) -> dict[str, Any] | None:
     """Decide from a completed EvidenceStore when an implemented rule applies."""
     if store.get("processing_status", "completed") != "completed":
@@ -15,6 +18,10 @@ def decide_claim(store: dict[str, Any]) -> dict[str, Any] | None:
     by_id = {item["evidence_id"]: item for item in items}
     if len(by_id) != len(items):
         return None
+
+    incident = by_id.get("ev-form-incident-type", {}).get("attributes", {})
+    if incident.get("incident_type") == "mechanical_failure":
+        return _mechanical_exclusion(store["claim_id"], by_id)
 
     estimate_status = by_id.get("ev-estimate-status", {}).get("attributes", {})
     if estimate_status.get("status") != "missing":
@@ -39,6 +46,35 @@ def decide_claim(store: dict[str, Any]) -> dict[str, Any] | None:
         "citations": ["ev-estimate-status", "ev-clause-c-03"],
         "clause_ids": ["C-03"],
         "explanation": "The repair estimate is missing. Clause C-03 requires human review.",
+    }
+
+
+def _mechanical_exclusion(claim_id: str, by_id: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    claim_policy = by_id.get("ev-form-policy-id", {}).get("attributes", {}).get("policy_id")
+    policy = by_id.get("ev-policy-coverage", {}).get("attributes", {})
+    clause = by_id.get("ev-clause-c-02", {}).get("attributes", {})
+    if not claim_policy or policy.get("policy_id") != claim_policy or clause.get("clause_id") != "C-02":
+        return None
+
+    coverages = policy.get("coverage")
+    if not isinstance(coverages, list) or not coverages:
+        return None
+    # Apply the exclusion only when the policy has no breakdown or unfamiliar coverage.
+    if any(coverage not in _NON_BREAKDOWN_COVERAGES for coverage in coverages):
+        return None
+
+    return {
+        "claim_id": claim_id,
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "eligible_amount_eur": 0,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": ["ev-form-incident-type", "ev-form-policy-id", "ev-policy-coverage", "ev-clause-c-02"],
+        "clause_ids": ["C-02"],
+        "explanation": "Clause C-02 excludes a mechanical failure without an insured collision. "
+        "The policy provides no breakdown coverage.",
     }
 
 
