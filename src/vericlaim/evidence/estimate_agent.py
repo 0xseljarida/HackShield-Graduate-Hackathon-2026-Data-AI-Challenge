@@ -1,4 +1,4 @@
-"""EF-04: facts from the repair estimate (text or PDF).
+"""EF-04: facts from the repair estimate (text, PDF text layer, or OCR of a scan).
 
 Reads "Label: value" lines with fixed patterns. The document text is only
 matched against these patterns, never interpreted as instructions. A missing,
@@ -10,20 +10,26 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+from dataclasses import dataclass
+from dataclasses import field as dc_field
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+from . import ocr
 from .models import ClaimPackage, Document, ErrorCode, Evidence, Issue
 from .provenance import json_number, provenance
 
+# Labels tolerate missing spaces ("Datedu devis:"), as OCR often drops them.
 _FIELDS: dict[str, re.Pattern[str]] = {
     "reference": re.compile(r"^\s*(?:r[ée]f[ée]rence|ref\.?)\s*[:=]\s*(?P<value>.+?)\s*$", re.I),
-    "zone": re.compile(r"^\s*zones?(?:\s+r[ée]par[ée]es?)?\s*[:=]\s*(?P<value>.+?)\s*$", re.I),
+    "zone": re.compile(r"^\s*zones?(?:\s*r[ée]par[ée]es?)?\s*[:=]\s*(?P<value>.+?)\s*$", re.I),
     "amount": re.compile(
-        r"^\s*(?:montant\s+total\s+ttc|total\s+ttc|montant\s+ttc)\s*[:=]\s*(?P<value>.+?)\s*$", re.I
+        r"^\s*(?:montant\s*total\s*ttc|total\s*ttc|montant\s*ttc)\s*[:=]\s*(?P<value>.+?)\s*$", re.I
     ),
-    "date": re.compile(r"^\s*date(?:\s+du\s+devis)?\s*[:=]\s*(?P<value>.+?)\s*$", re.I),
+    "date": re.compile(r"^\s*date(?:\s*du\s*devis)?\s*[:=]\s*(?P<value>.+?)\s*$", re.I),
 }
+BASE_CONFIDENCE = {"text": 0.99, "pdf_text": 0.95, "ocr": 0.9}
+OCR_MIN_CONFIDENCE = 0.8  # below this, an OCR field is kept but flagged low_quality
 REQUIRED_FIELDS = ("amount", "date")
 
 _AMOUNT_RE = re.compile(r"^(?P<num>[0-9][0-9 .,  ]*)\s*(?:eur|euros?|€)?$", re.I)
@@ -52,6 +58,38 @@ def normalize_amount(raw: str) -> Decimal | None:
     return value.to_integral_value() if value == value.to_integral_value() else value
 
 
+# Words of a repaired zone. OCR often glues them ("etportiere"); they are split
+# back only when the glued token is made entirely of these words.
+ZONE_WORDS = frozenset(
+    "aile avant arriere gauche droite droit portiere porte pare-choc pare-chocs pare-brise capot coffre hayon "
+    "retroviseur phare feu feux bas caisse bas-de-caisse toit pavillon jante roue vitre calandre montant "
+    "et de du des la le les".split()
+)
+
+
+def _split_word(token: str) -> list[str] | None:
+    """Split a glued token into ZONE_WORDS with the fewest pieces, or None."""
+    lower = token.lower()
+    best: list[list[str] | None] = [[]] + [None] * len(lower)
+    for end in range(1, len(lower) + 1):
+        for start in range(end):
+            prefix = best[start]
+            if prefix is not None and lower[start:end] in ZONE_WORDS:
+                candidate = prefix + [token[start:end]]
+                if best[end] is None or len(candidate) < len(best[end]):  # type: ignore[arg-type]
+                    best[end] = candidate
+    return best[-1]
+
+
+def resegment_zone(raw: str) -> str:
+    """'aile avant gauche etportiere' -> 'aile avant gauche et portiere' (OCR only)."""
+    words: list[str] = []
+    for token in raw.split():
+        parts = None if token.lower() in ZONE_WORDS else _split_word(token)
+        words += parts if parts else [token]
+    return " ".join(words)
+
+
 def normalize_date(raw: str) -> dt.date | None:
     raw = raw.strip()
     for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y"):
@@ -62,46 +100,186 @@ def normalize_date(raw: str) -> dt.date | None:
     return None
 
 
-def read_text(doc: Document, data_root: Path) -> tuple[str | None, str, Issue | None]:
-    """Return (text, method, issue)."""
+# A PDF page goes to OCR when it has no text layer, or when an image covers at
+# least half of it and its text layer is tiny or holds no estimate label (a
+# scan with a small typed header). A text page with a small logo stays text.
+SCAN_TEXT_CHARS = 20
+SCAN_IMAGE_COVERAGE = 0.5
+
+
+@dataclass
+class Line:
+    """One line of the estimate, with where it came from."""
+
+    text: str
+    page: int | None = None          # 1-based PDF page or image page
+    page_line: int | None = None     # line number inside that page
+    ocr_confidence: float | None = None
+    reader: str = "text"             # text | pdf_text | ocr
+    method: str = "regex-text"       # extraction_method recorded in provenance
+
+
+@dataclass
+class ReadResult:
+    lines: list[Line] | None
+    reader: str                      # text | pdf_text | ocr | mixed | none
+    issues: list[Issue] = dc_field(default_factory=list)
+    ocr_engine: str | None = None
+    pages: list[dict[str, object]] = dc_field(default_factory=list)  # PDF only: how each page was read
+    skipped_pages: list[int] = dc_field(default_factory=list)
+
+
+def _engine_name() -> str:
+    return getattr(ocr.get_backend(), "name", "ocr")
+
+
+def _ocr_page(image: object, page: int) -> list[Line]:
+    """OCR one page image. Raises ocr.OcrUnavailable or the engine's error."""
+    name = _engine_name()
+    return [Line(o.text, page, i, round(o.confidence, 3), "ocr", f"{name}-regex")
+            for i, o in enumerate(ocr.ocr_image(image, page), start=1)]  # type: ignore[arg-type]
+
+
+def _read_image(image: object, doc: Document) -> ReadResult:
+    try:
+        lines = _ocr_page(image, 1)
+    except ocr.OcrUnavailable as exc:
+        return ReadResult(None, "ocr", [Issue(code=ErrorCode.EXTRACTION_FAILED.value,
+                                              message=f"ocr_unavailable: {exc}", document=doc.ref)])
+    except Exception as exc:  # engine failure on this document
+        return ReadResult(None, "ocr", [Issue(code=ErrorCode.EXTRACTION_FAILED.value,
+                                              message=f"OCR failed: {type(exc).__name__}: {exc}", document=doc.ref)])
+    if not any(line.text.strip() for line in lines):
+        return ReadResult(None, "ocr", [Issue(code=ErrorCode.LOW_QUALITY.value, document=doc.ref,
+                                              message="scanned estimate: no text recognized (blank or unreadable scan)")],
+                          ocr_engine=_engine_name())
+    return ReadResult(lines, "ocr", ocr_engine=_engine_name())
+
+
+def image_coverage(page: object) -> float:
+    """Share of the page area covered by raster images (0..1)."""
+    import fitz
+
+    rect = page.rect  # type: ignore[attr-defined]
+    area = rect.width * rect.height
+    covered = 0.0
+    for info in page.get_image_info():  # type: ignore[attr-defined]
+        box = fitz.Rect(info["bbox"]) & rect
+        if not box.is_empty:
+            covered += box.width * box.height
+    return min(1.0, covered / area) if area else 0.0
+
+
+def page_needs_ocr(text: str, coverage: float) -> bool:
+    chars = len("".join(text.split()))
+    if chars == 0:
+        return coverage > 0  # an empty page without image has nothing to read
+    if coverage < SCAN_IMAGE_COVERAGE:
+        return False
+    has_label = any(p.match(line) for line in text.splitlines() for p in _FIELDS.values())
+    return chars < SCAN_TEXT_CHARS or not has_label
+
+
+def _read_pdf(path: Path, doc: Document) -> ReadResult:
+    """Read a PDF page by page: text layer where there is one, OCR for scanned pages."""
+    import fitz  # PyMuPDF
+
+    plan: list[tuple[int, str, object, dict[str, object]]] = []
+    try:
+        with fitz.open(path) as pdf:
+            if pdf.page_count == 0:
+                raise ValueError("PDF has no page")
+            ocr_pages = 0
+            for number, page in enumerate(pdf, start=1):
+                text = page.get_text()
+                coverage = round(image_coverage(page), 3)
+                info: dict[str, object] = {"page": number, "text_chars": len("".join(text.split())),
+                                           "image_coverage": coverage}
+                if not page_needs_ocr(text, coverage):
+                    plan.append((number, "pdf_text" if info["text_chars"] else "empty", text, info))
+                elif ocr_pages < ocr.MAX_PAGES:
+                    ocr_pages += 1
+                    plan.append((number, "ocr", ocr.render_pdf_page(page), info))
+                else:
+                    plan.append((number, "skipped", None, info))
+    except Exception as exc:  # corrupted PDF
+        return ReadResult(None, "pdf_text", [Issue(code=ErrorCode.EXTRACTION_FAILED.value,
+                                                   message=f"unreadable PDF: {exc}", document=doc.ref)])
+
+    lines: list[Line] = []
+    issues: list[Issue] = []
+    pages: list[dict[str, object]] = []
+    skipped: list[int] = []
+    engine: str | None = None
+    for number, reader, payload, info in plan:
+        if reader == "pdf_text":
+            lines += [Line(t, number, i, None, "pdf_text", "pymupdf-regex")
+                      for i, t in enumerate(str(payload).splitlines(), start=1)]
+        elif reader == "ocr":
+            try:
+                page_lines = _ocr_page(payload, number)
+                engine = _engine_name()
+            except ocr.OcrUnavailable as exc:
+                if not any("ocr_unavailable" in i.message for i in issues):
+                    issues.append(Issue(code=ErrorCode.EXTRACTION_FAILED.value, document=doc.ref,
+                                        message=f"ocr_unavailable: {exc}"))
+                reader, page_lines = "skipped", []
+            except Exception as exc:  # engine failure on this page
+                issues.append(Issue(code=ErrorCode.EXTRACTION_FAILED.value, document=doc.ref,
+                                    message=f"OCR failed on page {number}: {type(exc).__name__}: {exc}"))
+                reader, page_lines = "skipped", []
+            if reader == "ocr" and not any(line.text.strip() for line in page_lines):
+                issues.append(Issue(code=ErrorCode.LOW_QUALITY.value, document=doc.ref,
+                                    message=f"scanned page {number}: no text recognized (blank or unreadable scan)"))
+            lines += page_lines
+        if reader == "skipped":
+            skipped.append(number)
+        pages.append({**info, "reader": reader})
+
+    if any(r == "skipped" for _, r, _, _ in plan):  # beyond MAX_PAGES scanned pages
+        issues.append(Issue(code=ErrorCode.LOW_QUALITY.value, document=doc.ref,
+                            message=f"scanned PDF has more than {ocr.MAX_PAGES} scanned pages; the rest were not read"))
+    readers = {p["reader"] for p in pages} & {"pdf_text", "ocr"}
+    overall = "mixed" if len(readers) == 2 else (readers.pop() if readers else
+                                                  ("ocr" if any(r == "ocr" for _, r, _, _ in plan) else "pdf_text"))
+    if not any(line.text.strip() for line in lines):
+        if not issues:
+            issues.append(Issue(code=ErrorCode.LOW_QUALITY.value, document=doc.ref,
+                                message="PDF has no readable text"))
+        return ReadResult(None, overall, issues, engine, pages, skipped)
+    return ReadResult(lines, overall, issues, engine, pages, skipped)
+
+
+def read_text(doc: Document, data_root: Path) -> ReadResult:
+    """Read the estimate as lines: plain text, PDF (text layer and/or OCR per page), or OCR of an image."""
     path = data_root / doc.ref
     if doc.mime_type == "text/plain":
-        return path.read_text(encoding="utf-8"), "regex-text", None
+        text = path.read_text(encoding="utf-8")
+        return ReadResult([Line(t, None, n) for n, t in enumerate(text.splitlines(), start=1)], "text")
     if doc.mime_type == "application/pdf":
-        try:
-            import fitz  # PyMuPDF
-        except ImportError:  # pragma: no cover - dependency is pinned
-            return None, "pdf", Issue(code=ErrorCode.EXTRACTION_FAILED.value, message="PyMuPDF missing", document=doc.ref)
-        try:
-            with fitz.open(path) as pdf:
-                text = "\n".join(page.get_text() for page in pdf)
-        except Exception as exc:  # corrupted PDF
-            return None, "pymupdf", Issue(
-                code=ErrorCode.EXTRACTION_FAILED.value, message=f"unreadable PDF: {exc}", document=doc.ref
-            )
-        if not text.strip():
-            return None, "pymupdf", Issue(
-                code=ErrorCode.LOW_QUALITY.value,
-                message="PDF has no text layer (scanned); OCR is not enabled",
-                document=doc.ref,
-            )
-        return text, "pymupdf-regex", None
-    return None, "unsupported", Issue(
-        code=ErrorCode.EXTRACTION_FAILED.value, message=f"unsupported estimate type {doc.mime_type}", document=doc.ref
-    )
+        return _read_pdf(path, doc)
+    if doc.mime_type in {"image/png", "image/jpeg"}:
+        image = ocr.decode_image(path.read_bytes())
+        if image is None:
+            return ReadResult(None, "ocr", [Issue(code=ErrorCode.EXTRACTION_FAILED.value,
+                                                  message="unreadable scanned image", document=doc.ref)])
+        return _read_image(image, doc)
+    return ReadResult(None, "none", [Issue(code=ErrorCode.EXTRACTION_FAILED.value,
+                                           message=f"unsupported estimate type {doc.mime_type}", document=doc.ref)])
 
 
-def _find(text: str) -> dict[str, list[tuple[int, str]]]:
+def _find(lines: list[Line]) -> dict[str, list[tuple[int, str]]]:
+    """Field -> [(index in lines, raw value)]."""
     found: dict[str, list[tuple[int, str]]] = {name: [] for name in _FIELDS}
-    for lineno, line in enumerate(text.splitlines(), start=1):
+    for index, line in enumerate(lines):
         for name, pattern in _FIELDS.items():
-            m = pattern.match(line)
+            m = pattern.match(line.text)
             if m:
-                found[name].append((lineno, m.group("value")))
+                found[name].append((index, m.group("value")))
     return found
 
 
-def _status(package: ClaimPackage, prefix: str, ref: str, source_type: str, status: str, text: str, **attrs: object) -> Evidence:
+def _status(prefix: str, ref: str, source_type: str, status: str, text: str, **attrs: object) -> Evidence:
     return Evidence(
         evidence_id=f"{prefix}-status",
         source_type=source_type,  # type: ignore[arg-type]
@@ -116,7 +294,6 @@ def extract_estimates(package: ClaimPackage, data_root: Path) -> tuple[list[Evid
     estimates = [d for d in package.documents if d.kind == "estimate"]
     if not estimates:
         ev = _status(
-            package,
             "ev-estimate",
             f"{package.claims_ref}#{package.claim.claim_id}/attachments",
             "form",
@@ -135,37 +312,59 @@ def extract_estimates(package: ClaimPackage, data_root: Path) -> tuple[list[Evid
     issues: list[Issue] = []
     for index, doc in enumerate(estimates, start=1):
         prefix = "ev-estimate" if index == 1 else f"ev-estimate-{index}"
-        evs, iss = _extract_one(package, doc, prefix, data_root)
+        evs, iss = extract_document(doc, data_root, prefix)
         evidences += evs
         issues += iss
     return evidences, issues
 
 
-def _extract_one(package: ClaimPackage, doc: Document, prefix: str, data_root: Path) -> tuple[list[Evidence], list[Issue]]:
-    text, method, issue = read_text(doc, data_root)
-    confidence = 0.99 if method == "regex-text" else 0.95
-    if text is None:
-        assert issue is not None
-        status = _status(package, prefix, doc.ref, "pdf", "unreadable",
-                         "Le devis joint est illisible.", reason=issue.message, mime_type=doc.mime_type)
-        issue.evidence_id = status.evidence_id
-        return [status], [issue]
+def extract_document(doc: Document, data_root: Path, prefix: str = "ev-estimate") -> tuple[list[Evidence], list[Issue]]:
+    """Facts from one estimate document (text, PDF or scan)."""
+    read = read_text(doc, data_root)
+    doc_attrs: dict[str, object] = {"reader": read.reader}
+    if read.ocr_engine:
+        doc_attrs["ocr_engine"] = read.ocr_engine
+    if read.pages:
+        doc_attrs["pages"] = read.pages
+    if read.lines is None:
+        assert read.issues
+        status = _status(prefix, doc.ref, "pdf", "unreadable",
+                         "Le devis joint est illisible.", reason=read.issues[0].message, mime_type=doc.mime_type,
+                         **doc_attrs)
+        for issue in read.issues:
+            issue.evidence_id = status.evidence_id
+        return [status], read.issues
 
-    found = _find(text)
+    lines = read.lines
+    found = _find(lines)
     evidences: list[Evidence] = []
-    issues: list[Issue] = []
+    issues: list[Issue] = list(read.issues)
     missing: list[str] = []
+    low_confidence: list[str] = []
 
-    def add(field: str, eid_suffix: str, claim: str, lineno: int, **attrs: object) -> None:
+    def add(field: str, eid_suffix: str, claim: str, index: int, **attrs: object) -> None:
+        line = lines[index]
+        if line.page is None:
+            ref, where = f"{doc.ref}#L{line.page_line}", {"line": line.page_line}
+        else:
+            ref, where = f"{doc.ref}#p{line.page}-L{line.page_line}", {"line": line.page_line, "page": line.page}
+        base_confidence = BASE_CONFIDENCE[line.reader]
+        confidence = base_confidence
+        extra: dict[str, object] = {"reader": line.reader}
+        if line.ocr_confidence is not None:
+            confidence = round(min(base_confidence, base_confidence * line.ocr_confidence), 3)
+            extra.update(ocr_confidence=line.ocr_confidence, ocr_engine=read.ocr_engine)
+            if line.ocr_confidence < OCR_MIN_CONFIDENCE:
+                low_confidence.append(field)
         evidences.append(
             Evidence(
                 evidence_id=f"{prefix}-{eid_suffix}",
                 source_type="pdf",
-                source_ref=f"{doc.ref}#L{lineno}",
+                source_ref=ref,
                 claim=claim,
                 confidence=confidence,
-                attributes={**attrs, "line": lineno, "mime_type": doc.mime_type,
-                            **provenance(method, doc.sha256)},
+                attributes={**attrs, **where, "mime_type": doc.mime_type, **extra,
+                            **provenance(line.method, doc.sha256)},
             )
         )
 
@@ -199,22 +398,31 @@ def _extract_one(package: ClaimPackage, doc: Document, prefix: str, data_root: P
             add(field, "reference", f"La reference du devis est {hits[0][1]}.", hits[0][0], reference=hits[0][1])
         else:
             raw = hits[0][1]
+            extra_zone: dict[str, object] = {}
+            if read.reader == "ocr" and resegment_zone(raw) != raw:
+                extra_zone["ocr_raw"] = raw
+                raw = resegment_zone(raw)
             zones = [z.strip() for z in re.split(r"\s+et\s+|,|;", raw) if z.strip()]
-            add(field, "zone", f"Le devis porte sur : {raw}.", hits[0][0], zone=raw, zones=zones)
+            add(field, "zone", f"Le devis porte sur : {raw}.", hits[0][0], zone=raw, zones=zones, **extra_zone)
 
     if any(f in missing for f in REQUIRED_FIELDS):
         state = "unreadable" if "amount" in missing else "partial"
     else:
-        state = "extracted" if not missing else "partial"
+        state = "extracted" if not missing and not low_confidence and not read.skipped_pages else "partial"
+    if low_confidence:
+        issues.append(Issue(code=ErrorCode.LOW_QUALITY.value, document=doc.ref,
+                            message=f"low OCR confidence (< {OCR_MIN_CONFIDENCE}) on: {', '.join(low_confidence)}; "
+                                    "check the scan by hand"))
     for field in missing:
         if not any(field in i.message for i in issues):
             issues.append(Issue(code=ErrorCode.EXTRACTION_FAILED.value, document=doc.ref,
                                 message=f"estimate field not found: {field}"))
-    status = _status(package, prefix, doc.ref, "pdf", state,
+    status = _status(prefix, doc.ref, "pdf", state,
                      {"extracted": "Le devis a ete lu entierement.",
                       "partial": "Le devis a ete lu partiellement.",
                       "unreadable": "Le montant du devis n'a pas pu etre lu."}[state],
-                     missing_fields=missing, mime_type=doc.mime_type, source_sha256=doc.sha256)
+                     missing_fields=missing, low_confidence_fields=low_confidence, mime_type=doc.mime_type,
+                     source_sha256=doc.sha256, **doc_attrs)
     for i in issues:
         i.evidence_id = status.evidence_id
     return [*evidences, status], issues

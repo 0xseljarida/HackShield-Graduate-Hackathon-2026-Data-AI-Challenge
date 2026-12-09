@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -18,12 +19,13 @@ MAX_FILE_BYTES = 5 * 1024 * 1024
 
 _EXPECTED_KIND_BY_SUFFIX = {
     ".svg": "image",
-    ".png": "image",
-    ".jpg": "image",
+    ".png": "image",   # checked on the sniffed content, before a scan is
+    ".jpg": "image",   # reclassified as an estimate
     ".jpeg": "image",
     ".txt": "estimate",
     ".pdf": "estimate",
 }
+_ESTIMATE_NAME = re.compile(r"devis|estimate|quote|facture|invoice|scan", re.I)
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -76,6 +78,32 @@ def sniff(data: bytes) -> tuple[str, str]:
     return "estimate", "text/plain"
 
 
+def looks_like_document(data: bytes, name: str) -> bool:
+    """Is this PNG/JPEG a scanned page rather than a vehicle photo?
+
+    True when the file name says so (devis, estimate, scan, ...) or when the
+    picture looks like a printed page: mostly white paper, little colour and a
+    small share of dark ink.
+    """
+    if _ESTIMATE_NAME.search(Path(name).stem):
+        return True
+    import cv2
+    import numpy as np
+
+    image = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+    if image is None or not image.size:
+        return False
+    scale = 400 / max(image.shape[:2])
+    if scale < 1:
+        image = cv2.resize(image, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+    hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    paper = float((gray > 200).mean())
+    ink = float((gray < 160).mean())
+    colour = float(hsv[..., 1].mean())
+    return paper > 0.75 and 0.002 < ink < 0.25 and colour < 30
+
+
 def inspect_attachment(raw_ref: str, claims_dir: Path, data_root: Path) -> Document:
     """Resolve and check one attachment. Raises EvidenceError when it is unusable."""
     path = _ensure_inside(claims_dir / raw_ref, data_root)
@@ -97,6 +125,8 @@ def inspect_attachment(raw_ref: str, claims_dir: Path, data_root: Path) -> Docum
             f"content does not match extension {path.suffix} ({mime}): {raw_ref}",
             raw_ref,
         )
+    if mime in {"image/png", "image/jpeg"} and looks_like_document(data, path.name):
+        kind = "estimate"  # scanned estimate, read by OCR
     return Document(
         ref=rel_ref(path, data_root),
         kind=kind,  # type: ignore[arg-type]
