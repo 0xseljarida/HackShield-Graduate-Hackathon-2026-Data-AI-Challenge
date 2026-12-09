@@ -220,6 +220,41 @@
       }
     },
     {
+      "evidence_id": "ev-image-damage-left-side",
+      "source_type": "image",
+      "source_ref": "sample-claim/damage-left-side.svg#bbox=460.5,274.3,625.5,400.2",
+      "claim": "L'image montre une zone endommagee (moderate), region centre-haut du vehicule, vue side.",
+      "confidence": 0.85,
+      "attributes": {
+        "status": "analyzed",
+        "damage_detected": true,
+        "severity": "moderate",
+        "view": "side",
+        "region": "centre-haut",
+        "bbox": [
+          460.5,
+          274.3,
+          625.5,
+          400.2
+        ],
+        "vehicle_bbox": [
+          157.5,
+          236.8,
+          1044.0,
+          544.1
+        ],
+        "damage_area_ratio": 0.0634,
+        "sanitization": {
+          "removed_elements": 4,
+          "removed_attributes": 2
+        },
+        "mime_type": "image/svg+xml",
+        "extraction_method": "svg-sanitize+resvg+opencv-hsv",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "929b7e6954c199efb48750dcf1e7647bdae9b2548c187259484a5d45bfef484b"
+      }
+    },
+    {
       "evidence_id": "ev-clause-c-01",
       "source_type": "contract",
       "source_ref": "synthetic-dataset/contracts/auto-policy-synthetic.md#C-01",
