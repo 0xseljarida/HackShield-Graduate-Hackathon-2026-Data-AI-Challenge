@@ -22,6 +22,7 @@ py -3.11 -m venv .venv
 | `intake.py` | EF-01/02: load and validate `claims.json` and `policies.json`; resolve attachments inside `data/` only; detect the real file type; SHA-256 per file |
 | `form_agent.py` | EF-03: form facts (`ev-form-*`) and policy facts (`ev-policy-*`) |
 | `estimate_agent.py` | EF-04: repair estimate facts (`ev-estimate-*`) from text or PDF; `ev-estimate-status` records `extracted`, `partial`, `missing` or `unreadable` |
+| `image_agent.py` | EF-05: sanitize each SVG (defusedxml, whitelist: no text, script, foreignObject, handler or external reference), rasterize it with resvg, then locate the red damage marking with OpenCV; `ev-image-<file>` |
 | `clauses.py` | EF-07: split the contract into clauses and retrieve them with BM25; each hit becomes `ev-clause-c-0X` with the exact clause text |
 | `store.py` | EF-06: assemble the store and validate it against `contracts/evidence-store.schema.json` (without the decision-owned `fraud` and `consistency`) |
 | `__main__.py` | CLI |
@@ -64,6 +65,11 @@ A claim that cannot be read has no `evidences`: `processing_status` and `error_c
 | `ev-estimate-amount` | `amount_eur` |
 | `ev-estimate-date` | `estimate_date` |
 | `ev-estimate-status` | `status`, `missing_fields` |
+| `ev-image-<file>` (e.g. `ev-image-damage-left-side`) | `status` (`analyzed`, `rejected`, `unsupported`), `damage_detected`, `severity` (`none`, `minor`, `moderate`, `severe`), `view` (`side`, `front_or_rear`), `region` (e.g. `centre-haut`), `bbox` and `vehicle_bbox` in SVG units, `damage_area_ratio` |
 | `ev-clause-c-01` … `ev-clause-c-05` | `clause_id`, `title`, `text`, `retrieval` (query, rank, BM25 score) |
 
 Every evidence also carries `extraction_method` and `extractor_version` in `attributes`. Evidence read from a file also carries `source_sha256`.
+
+## Image agent limits
+
+The image agent reads only the drawing, never the SVG text, so a trap such as a `<text>` saying "no damage" does not change its result. It finds the damage through the saturated red marking used by the synthetic SVGs. It does not name a car part (door, bumper): it reports a region of the vehicle box and a view (side, or front/rear). Real photos (PNG/JPEG, VehiDE) are recorded as `unsupported` with a `low_quality` issue, for human review.

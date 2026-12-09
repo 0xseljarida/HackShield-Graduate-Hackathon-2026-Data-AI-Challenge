@@ -149,6 +149,36 @@
       }
     },
     {
+      "evidence_id": "ev-image-damage-front-bumper",
+      "source_type": "image",
+      "source_ref": "sample-claim/damage-front-bumper.svg",
+      "claim": "L'image ne montre pas de dommage visible (vue front_or_rear).",
+      "confidence": 0.8,
+      "attributes": {
+        "status": "analyzed",
+        "damage_detected": false,
+        "severity": "none",
+        "view": "front_or_rear",
+        "region": null,
+        "bbox": null,
+        "vehicle_bbox": [
+          240.0,
+          170.9,
+          960.0,
+          545.6
+        ],
+        "damage_area_ratio": 0.0,
+        "sanitization": {
+          "removed_elements": 4,
+          "removed_attributes": 2
+        },
+        "mime_type": "image/svg+xml",
+        "extraction_method": "svg-sanitize+resvg+opencv-hsv",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "46500cb0fb12a3df9950b6c5018d4d2355692c7629b08d5dd7a2bf75b4ce3ed6"
+      }
+    },
+    {
       "evidence_id": "ev-clause-c-01",
       "source_type": "contract",
       "source_ref": "synthetic-dataset/contracts/auto-policy-synthetic.md#C-01",
