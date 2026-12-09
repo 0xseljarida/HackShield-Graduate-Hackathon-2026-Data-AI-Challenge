@@ -10,10 +10,16 @@ from typing import Any
 AMOUNT_TOLERANCE = Decimal("0.20")
 
 
+# Weight of a reused photo in the fraud score: a byte-identical copy is a strong signal,
+# a perceptual or near-duplicate match a little less.
+REUSE_WEIGHTS = {"exact": 1.0, "perceptual": 0.75, "near_duplicate": 0.75}
+
+
 @dataclass(frozen=True)
 class FraudSignal:
     reason: str
-    evidence_ids: tuple[str, str]
+    evidence_ids: tuple[str, ...]
+    weight: float = 0.5
 
 
 def collision_conflicts(by_id: dict[str, dict[str, Any]]) -> list[FraudSignal]:
@@ -42,6 +48,29 @@ def collision_conflicts(by_id: dict[str, dict[str, Any]]) -> list[FraudSignal]:
             ("ev-form-declared-amount", "ev-estimate-amount"),
         ))
 
+    return signals
+
+
+def image_reuse_signals(by_id: dict[str, dict[str, Any]]) -> list[FraudSignal]:
+    """One signal per photo that matches a photo of an earlier claim (ev-image-reuse-*).
+
+    A reused repair estimate (ev-estimate-reuse-*) alone is not a signal: the same
+    garage template can legitimately appear in two claims.
+    """
+    signals = []
+    for evidence_id, item in sorted(by_id.items()):
+        if not evidence_id.startswith("ev-image-reuse-") or item.get("source_type") != "image":
+            continue
+        facts = item.get("attributes", {})
+        match = facts.get("match_type")
+        earlier = facts.get("earlier_claim_id")
+        if match not in REUSE_WEIGHTS or not isinstance(earlier, str) or not earlier:
+            continue
+        signals.append(FraudSignal(
+            f"A claim photo matches a photo of earlier claim {earlier} ({match} match).",
+            (evidence_id,),
+            REUSE_WEIGHTS[match],
+        ))
     return signals
 
 

@@ -8,7 +8,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-from .fraud import FraudSignal, collision_conflicts
+from .fraud import FraudSignal, collision_conflicts, image_reuse_signals
 
 
 _SCHEMA_PATH = Path(__file__).resolve().parents[3] / "contracts" / "evidence-store.schema.json"
@@ -55,11 +55,12 @@ def complete_evidence_store(handoff: dict[str, Any]) -> CompletedEvidence | None
     estimate_status = status if isinstance(status, str) else None
     review_reason = _ESTIMATE_REVIEW_REASONS.get(estimate_status) if estimate_status else None
     # An unusable estimate needs review. Its values cannot establish a contradiction.
-    conflicts = [] if review_reason else collision_conflicts(by_id)
+    # A reused photo does not depend on the estimate, so it is checked in every case.
+    conflicts = ([] if review_reason else collision_conflicts(by_id)) + image_reuse_signals(by_id)
     reasons = [signal.reason for signal in conflicts]
 
     prior_fraud = store["fraud"]
-    score = max(prior_fraud["score"], min(1.0, 0.5 * len(conflicts)))
+    score = max(prior_fraud["score"], min(1.0, sum(signal.weight for signal in conflicts)))
     store["fraud"] = {
         **prior_fraud,
         "score": score,
