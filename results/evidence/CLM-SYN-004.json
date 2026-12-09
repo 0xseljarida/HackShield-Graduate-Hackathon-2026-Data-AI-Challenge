@@ -143,6 +143,7 @@
         "reference": "DEV-001",
         "line": 2,
         "mime_type": "text/plain",
+        "reader": "text",
         "extraction_method": "regex-text",
         "extractor_version": "evidence-0.1.0",
         "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191"
@@ -162,6 +163,7 @@
         ],
         "line": 4,
         "mime_type": "text/plain",
+        "reader": "text",
         "extraction_method": "regex-text",
         "extractor_version": "evidence-0.1.0",
         "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191"
@@ -178,6 +180,7 @@
         "raw": "1850 EUR",
         "line": 5,
         "mime_type": "text/plain",
+        "reader": "text",
         "extraction_method": "regex-text",
         "extractor_version": "evidence-0.1.0",
         "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191"
@@ -193,6 +196,7 @@
         "estimate_date": "2026-11-18",
         "line": 6,
         "mime_type": "text/plain",
+        "reader": "text",
         "extraction_method": "regex-text",
         "extractor_version": "evidence-0.1.0",
         "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191"
@@ -207,8 +211,10 @@
       "attributes": {
         "status": "extracted",
         "missing_fields": [],
+        "low_confidence_fields": [],
         "mime_type": "text/plain",
         "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191",
+        "reader": "text",
         "extraction_method": "document-check",
         "extractor_version": "evidence-0.1.0"
       }
