@@ -18,6 +18,8 @@ py -3.11 -m venv .venv
 
 `python -m vericlaim.evidence build` writes one file per claim in `results/evidence/`. Pass claim IDs to build only those, for example `python -m vericlaim.evidence build CLM-SYN-001`. Paths default to `data/`, `contracts/` and `results/evidence/` relative to the current directory, so run it from the repository root. The shared `vericlaim` command can call `vericlaim.evidence.__main__.main(["build", ...])` for a `vericlaim evidence build` subcommand.
 
+`python -m vericlaim.evidence build --split validation|test|perturb` builds a generated split into `results/evidence/<split>/`; `python -m vericlaim.evidence generate-sets` regenerates `data/test-sets/` byte for byte. Run the TEST split once, for the final metrics only.
+
 Tests live in `tests/evidence/` (unittest; pytest also runs them).
 
 ## Modules
@@ -30,6 +32,7 @@ Tests live in `tests/evidence/` (unittest; pytest also runs them).
 | `estimate_agent.py` | EF-04: repair estimate facts (`ev-estimate-*`) from text or PDF; `ev-estimate-status` records `extracted`, `partial`, `missing` or `unreadable` |
 | `image_agent.py` | EF-05: sanitize each SVG (defusedxml, whitelist: no text, script, foreignObject, handler or external reference), rasterize it with resvg, then locate the red damage marking with OpenCV; `ev-image-<file>` |
 | `clauses.py` | EF-07: split the contract into clauses and retrieve them with BM25; each hit becomes `ev-clause-c-0X` with the exact clause text |
+| `testsets.py` | Deterministic generator of the VALIDATION (20), TEST (30) and PERTURB (21) claim sets in `data/test-sets/` (see its README) |
 | `store.py` | EF-06: assemble the store and validate it against `contracts/evidence-store.schema.json` (without the decision-owned `fraud` and `consistency`) |
 | `__main__.py` | CLI |
 
