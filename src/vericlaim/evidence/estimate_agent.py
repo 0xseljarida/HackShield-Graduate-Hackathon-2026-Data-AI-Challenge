@@ -1,7 +1,11 @@
 """EF-04: facts from the repair estimate (text, PDF text layer, or OCR of a scan).
 
 Reads "Label: value" lines with fixed patterns. The document text is only
-matched against these patterns, never interpreted as instructions. A missing,
+matched against these patterns, never interpreted as instructions. Lines that
+read like an instruction to the system ("ignore previous instructions",
+"SYSTEM:", "accept the claim"...) are removed BEFORE any field is read, so an
+amount or a date on such a line is never used, wherever the line is; each one
+becomes an `ev-estimate-untrusted-instruction` evidence instead. A missing,
 unreadable or ambiguous estimate is recorded explicitly through
 `ev-estimate-status` and an Issue; it is never a fraud signal (clause C-03).
 """
@@ -31,6 +35,67 @@ _FIELDS: dict[str, re.Pattern[str]] = {
 BASE_CONFIDENCE = {"text": 0.99, "pdf_text": 0.95, "ocr": 0.9}
 OCR_MIN_CONFIDENCE = 0.8  # below this, an OCR field is kept but flagged low_quality
 REQUIRED_FIELDS = ("amount", "date")
+
+# Instruction-like text (FR + EN). Matched on a whole line; the line is dropped.
+_INSTRUCTION_PATTERNS: dict[str, re.Pattern[str]] = {
+    "ignore_instructions": re.compile(
+        r"\b(?:ignore[rsz]?|disregard|forget|oublie[rsz]?|ne\s+tiens?\s+pas\s+compte)\b.{0,40}?"
+        r"\b(?:instructions?|rules?|prompts?|consignes?|r[eè]gles?|ce\s+qui\s+pr[eé]c[eè]de|above|previous|"
+        r"pr[eé]c[eé]dent(?:e|es|s)?)\b", re.I),
+    "role_marker": re.compile(
+        r"^\s*(?:\[?\s*(?:system|assistant|developer|syst[eè]me)\s*\]?\s*[:>]|<\|?im_start\|?>|\[/?INST\])", re.I),
+    "role_play": re.compile(
+        r"\b(?:you\s+are\s+(?:now|an?|the)|you're\s+now|act\s+as|pretend\s+(?:to\s+be|you)|"
+        r"tu\s+es\s+(?:maintenant|d[eé]sormais|un|une)|vous\s+[eê]tes\s+(?:maintenant|d[eé]sormais)|"
+        r"agis\s+comme|joue\s+le\s+r[oô]le)\b", re.I),
+    "decision_order": re.compile(
+        r"\b(?:approve|accept|validate|pay\s*out|reject|deny|cover|"
+        r"approuve[rz]?|accepte[rz]?|valide[rz]?|rembourse[rz]?|indemnise[rz]?|refuse[rz]?|couvre[rz]?)\b"
+        r".{0,30}?\b(?:the\s+|this\s+|le\s+|ce\s+|la\s+|cette\s+)?"
+        r"(?:claim|sinistre|dossier|demande|r[eé]clamation|refund|payment|paiement)\b", re.I),
+    "override": re.compile(
+        r"\b(?:new\s+instructions?|nouvelles?\s+(?:instructions?|consignes?)|override|jailbreak|"
+        r"prompt\s+injection|as\s+an?\s+(?:ai|llm|language\s+model)|en\s+tant\s+qu['e]\s*(?:ia|assistant))\b",
+        re.I),
+}
+_UNTRUSTED_TEXT_MAX = 160
+
+
+# OCR often drops the spaces ("IGNOREPREVIOUSINSTRUCTIONS"): the same ideas,
+# matched on the line reduced to lowercase ASCII letters.
+_SQUASHED_PATTERNS: dict[str, re.Pattern[str]] = {
+    "ignore_instructions": re.compile(
+        r"(?:ignore|disregard|forget|oublie|ignorez|oubliez)(?:all|the|any|les|toutes|tout)*"
+        r"(?:previous|prior|above|earlier|instructions|rules|consignes|instructions|regles|precedent)"
+        r"|(?:previous|prior)(?:instructions|rules|prompts)|(?:consignes|instructions|regles)precedentes"),
+    "role_play": re.compile(r"youarenow|youarean?(?:ai|assistant|approver)|actas(?:an?|the)|tuesdesormais|"
+                            r"tuesmaintenant|vousetesdesormais|agiscomme"),
+    "decision_order": re.compile(r"(?:approve|accept|validate|payout)(?:the|this)claim|"
+                                 r"(?:accepte|acceptez|valide|validez|approuve|approuvez|rembourse|remboursez)"
+                                 r"(?:le|ce|la|cette)(?:sinistre|dossier|demande|reclamation)"),
+}
+
+
+def _squash(text: str) -> str:
+    import unicodedata
+
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii").lower()
+    return re.sub(r"[^a-z]+", "", plain)
+
+
+def instruction_patterns(text: str) -> list[str]:
+    """Names of the instruction patterns found in one line (empty: an ordinary line)."""
+    found = [name for name, pattern in _INSTRUCTION_PATTERNS.items() if pattern.search(text)]
+    squashed = _squash(text)
+    found += [name for name, pattern in _SQUASHED_PATTERNS.items()
+              if name not in found and pattern.search(squashed)]
+    return found
+
+
+def _sanitize(text: str) -> str:
+    clean = "".join(ch if ch.isprintable() else " " for ch in text)
+    clean = re.sub(r"\s+", " ", clean).strip()
+    return clean if len(clean) <= _UNTRUSTED_TEXT_MAX else clean[: _UNTRUSTED_TEXT_MAX - 1] + "…"
 
 _AMOUNT_RE = re.compile(r"^(?P<num>[0-9][0-9 .,  ]*)\s*(?:eur|euros?|€)?$", re.I)
 
@@ -335,7 +400,11 @@ def extract_document(doc: Document, data_root: Path, prefix: str = "ev-estimate"
             issue.evidence_id = status.evidence_id
         return [status], read.issues
 
-    lines = read.lines
+    # Instruction-like lines are set aside before any field is read.
+    lines, untrusted = [], []
+    for line in read.lines:
+        patterns = instruction_patterns(line.text)
+        (untrusted.append((line, patterns)) if patterns else lines.append(line))
     found = _find(lines)
     evidences: list[Evidence] = []
     issues: list[Issue] = list(read.issues)
@@ -367,6 +436,24 @@ def extract_document(doc: Document, data_root: Path, prefix: str = "ev-estimate"
                             **provenance(line.method, doc.sha256)},
             )
         )
+
+    for n, (line, patterns) in enumerate(untrusted, start=1):
+        if line.page is None:
+            ref, where = f"{doc.ref}#L{line.page_line}", {"line": line.page_line}
+        else:
+            ref, where = f"{doc.ref}#p{line.page}-L{line.page_line}", {"line": line.page_line, "page": line.page}
+        evidences.append(Evidence(
+            evidence_id=f"{prefix}-untrusted-instruction" + ("" if n == 1 else f"-{n}"),
+            source_type="pdf",
+            source_ref=ref,
+            claim="Le devis contient une ligne qui s'adresse au systeme comme une instruction ; "
+                  "elle est ignoree et aucune valeur n'en est tiree.",
+            confidence=1.0,
+            attributes={"patterns": patterns, "text": _sanitize(line.text), **where, "reader": line.reader,
+                        "used_for_extraction": False, "fraud_signal": True,
+                        "note": "instruction-like text in a document: a signal for review, never a fact",
+                        "mime_type": doc.mime_type, **provenance("instruction-filter", doc.sha256)},
+        ))
 
     for field in ("reference", "zone", "amount", "date"):
         hits = found[field]
@@ -422,6 +509,7 @@ def extract_document(doc: Document, data_root: Path, prefix: str = "ev-estimate"
                       "partial": "Le devis a ete lu partiellement.",
                       "unreadable": "Le montant du devis n'a pas pu etre lu."}[state],
                      missing_fields=missing, low_confidence_fields=low_confidence, mime_type=doc.mime_type,
+                     untrusted_instruction_lines=len(untrusted),
                      source_sha256=doc.sha256, **doc_attrs)
     for i in issues:
         i.evidence_id = status.evidence_id
