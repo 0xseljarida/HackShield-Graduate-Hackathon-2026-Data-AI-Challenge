@@ -1,0 +1,6 @@
+{
+  "_note": "Hand annotation of the damage area in the official SVGs, in SVG user units [x0, y0, x1, y1]. Read from the drawing (red marked panel incl. its 10px stroke), not from the SVG text. null = no visible damage.",
+  "damage-left-side.svg": [460, 275, 625, 400],
+  "damage-front-bumper.svg": null,
+  "damage-rear-view.svg": null
+}
