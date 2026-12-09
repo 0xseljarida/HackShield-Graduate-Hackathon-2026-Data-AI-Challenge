@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-TST-004
+Vehicule: modele fictif VC-30
+Zone: portiere avant gauche
+Montant total TTC: 2350.00 EUR
+Date du devis: 2026-11-25

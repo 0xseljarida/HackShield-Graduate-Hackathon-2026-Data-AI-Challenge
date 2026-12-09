@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-TST-003
+Vehicule: modele fictif VC-35
+Zone: aile avant gauche
+Montant total TTC: 900,00 EUR
+Date du devis: 2026-09-20

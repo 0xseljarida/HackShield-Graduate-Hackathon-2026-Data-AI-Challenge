@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-VAL-002
+Vehicule: modele fictif VC-26
+Zone: pare-chocs avant
+Montant total TTC: 1.000,00 EUR
+Date du devis: 2026-09-22

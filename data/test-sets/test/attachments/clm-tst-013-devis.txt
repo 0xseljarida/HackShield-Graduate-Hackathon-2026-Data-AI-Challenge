@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-TST-013
+Vehicule: modele fictif VC-53
+Zone: portiere arriere gauche
+Montant total TTC: 5400.00 EUR
+Date du devis: 2026-10-14

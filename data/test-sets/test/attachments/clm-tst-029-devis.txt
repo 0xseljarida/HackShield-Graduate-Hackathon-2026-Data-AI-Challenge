@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-TST-029
+Vehicule: modele fictif VC-22
+Zone: portiere avant gauche
+Montant total TTC: 5700.00 EUR
+Date du devis: 09/11/2026
