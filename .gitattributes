@@ -1,2 +1,6 @@
+# Input files are hashed (SHA-256 in every evidence, exact-match reuse detection):
+# keep them byte for byte, with no line-ending conversion on checkout.
+data/sample-claim/** -text
+data/synthetic-dataset/** -text
 # Generated test sets are compared byte for byte (MANIFEST.sha256): no line-ending conversion.
 data/test-sets/** -text
