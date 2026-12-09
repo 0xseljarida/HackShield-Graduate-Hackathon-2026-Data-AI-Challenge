@@ -34,7 +34,9 @@ Tests live in `tests/evidence/` (unittest; pytest also runs them).
 | `estimate_agent.py` | EF-04: repair estimate facts (`ev-estimate-*`) from text, a PDF text layer, or OCR of a scan (scanned PDF, PNG, JPEG); `ev-estimate-status` records `extracted`, `partial`, `missing` or `unreadable` |
 | `ocr.py` | Pluggable OCR backend (default RapidOCR, offline), deskew, grouping of OCR boxes into lines |
 | `estimate_fixtures.py` | Deterministic estimate documents (text PDF, 2-page PDF, injection, scanned PDF/PNG/JPEG, degraded scan, blank scan, corrupted PDF) and the `bench-estimates` benchmark |
-| `image_agent.py` | EF-05: sanitize each SVG (defusedxml, whitelist: no text, script, foreignObject, handler or external reference), rasterize it with resvg, then locate the red damage marking with OpenCV; `ev-image-<file>` |
+| `image_agent.py` | EF-05: sanitize each SVG (defusedxml, whitelist: no text, script, foreignObject, handler or external reference), rasterize it with resvg, then locate the red damage marking with OpenCV; real photos (PNG/JPEG) go to the YOLO11n VehiDE detector; `ev-image-<file>` |
+| `vision_model.py` | Optional YOLO11n damage detector (Ultralytics, AGPL-3.0): lazy loading, weights hash, explicit reason when unavailable |
+| `vehide.py` | VehiDE: VIA polygons to YOLO boxes, fixed train/val/test split, training, one-shot test evaluation, baseline, examples |
 | `clauses.py` | EF-07: split the contract into clauses and retrieve them with BM25; each hit becomes `ev-clause-c-0X` with the exact clause text |
 | `testsets.py` | Deterministic generator of the VALIDATION (20), TEST (30) and PERTURB (21) claim sets in `data/test-sets/` (see its README) |
 | `store.py` | EF-06: assemble the store and validate it against `contracts/evidence-store.schema.json` (without the decision-owned `fraud` and `consistency`) |
@@ -97,7 +99,7 @@ Every evidence also carries `extraction_method` and `extractor_version` in `attr
 
 ## Image agent limits
 
-The image agent reads only the drawing, never the SVG text, so a trap such as a `<text>` saying "no damage" does not change its result. It finds the damage through the saturated red marking used by the synthetic SVGs. It does not name a car part (door, bumper): it reports a region of the vehicle box and a view (side, or front/rear). Real photos (PNG/JPEG, VehiDE) are recorded as `unsupported` with a `low_quality` issue, for human review.
+The image agent reads only the drawing, never the SVG text, so a trap such as a `<text>` saying "no damage" does not change its result. It finds the damage through the saturated red marking used by the synthetic SVGs. It does not name a car part (door, bumper): it reports a region of the vehicle box and a view (side, or front/rear). Real photos (PNG/JPEG) are analysed by the VehiDE detector below; without it they are recorded as `unsupported` with a `low_quality` issue (`vision_unavailable`), for human review.
 
 ## Estimates: PDF and OCR
 
@@ -115,3 +117,44 @@ The image agent reads only the drawing, never the SVG text, so a trap such as a 
 - **Failures are explicit:** no OCR engine gives `extraction_failed` with `ocr_unavailable`; a blank scan gives `low_quality`; a field read with OCR confidence below 0.8 is kept but the status becomes `partial` with a `low_quality` issue (`low_confidence_fields`); a corrupted PDF gives `extraction_failed`. At most 5 pages of a PDF are OCR'd. When OCR is off, the text pages of a mixed PDF are still read, the scanned pages are `skipped` and the status is at most `partial`, because an unread page could hold another value.
 - **Measured** (`bench-estimates`, 14 generated documents, CPU): field exact match 100 % (16/16 on text PDFs, 20/20 on scans, 8/8 on mixed PDFs), status 14/14; median latency about 2 ms per text PDF, about 1.4 s per scanned page and about 1 s per mixed PDF with one scanned page, plus 0.4 to 0.6 s to load the OCR models once. On an extra sweep with heavy noise and 8 to 14 degree rotation, the amount and date were never misread: they were missing (status `unreadable`), while the reference or zone were sometimes wrong.
 - **Limits:** the OCR models are mainly trained on Chinese and English, so accents may be lost; handwritten estimates and tables with columns are not handled; the fixtures are printed text, so real scans will score lower.
+
+## Vision on real photos (VehiDE)
+
+**Dataset.** VehiDE (Kaggle, `hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection`, Apache-2.0): 13 945 photos, polygon annotations in VIA JSON, 7 damage classes: `tray_son` (paint scratch), `mop_lom` (dent), `rach` (tear), `mat_bo_phan` (missing part), `be_den` (broken lamp), `thung` (puncture), `vo_kinh` (broken glass). Extract it into `data/vehide/` (git-ignored except its README). Every photo is damaged: there are no negative images.
+
+**Split.** The official `validation/` folder is `val` (early stopping). `test` is 10 % of the official training images, drawn by image with a fixed seed (20261212) and used once, after training. Train 10 459 images / 27 116 boxes, val 2 324 / 6 034, test 1 162 / 2 926. Polygons become their bounding boxes (detection, not segmentation).
+
+**Model.** YOLO11n (COCO-pretrained, 2.6 M parameters) fine-tuned with Ultralytics, 40 epochs, imgsz 640, batch 32, seed 0, on photos pre-shrunk to 640 px. Training took 1.03 h on an RTX 5060 Laptop GPU. Weights: `models/yolo11n-vehide.pt` (5.5 MB); the SHA-256 is stored in each image evidence. **Licence: Ultralytics is AGPL-3.0**; it is an optional dependency (`requirements-vision.txt`), the rest of the module runs without it.
+
+```powershell
+.venv\Scripts\python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+.venv\Scripts\python -m pip install -r requirements-vision.txt
+.venv\Scripts\python -m vericlaim.evidence vision prepare    # VIA -> YOLO, split, 640 px copy
+.venv\Scripts\python -m vericlaim.evidence vision baseline   # red-zone agent on the test split
+.venv\Scripts\python -m vericlaim.evidence vision train      # about 1 h on an 8 GB laptop GPU
+.venv\Scripts\python -m vericlaim.evidence vision evaluate   # once: results/vision/test-metrics.json
+```
+
+**Results on TEST** (1 158 readable photos, 2 920 boxes; 4 VehiDE JPEGs are truncated):
+
+| Class | P | R | AP50 | AP50-95 |
+| --- | --: | --: | --: | --: |
+| tray_son (scratch) | 0.447 | 0.224 | 0.233 | 0.121 |
+| mop_lom (dent) | 0.547 | 0.224 | 0.263 | 0.125 |
+| rach (tear) | 0.423 | 0.257 | 0.257 | 0.139 |
+| mat_bo_phan (missing part) | 0.685 | 0.647 | 0.677 | 0.495 |
+| be_den (broken lamp) | 0.583 | 0.429 | 0.452 | 0.236 |
+| thung (puncture) | 0.506 | 0.490 | 0.449 | 0.252 |
+| vo_kinh (broken glass) | 0.794 | 0.719 | 0.797 | 0.584 |
+| **all** | **0.570** | **0.427** | **0.447** (mAP50) | **0.279** (mAP50-95) |
+
+- Image level: 84.8 % of the test photos get at least one detection (confidence >= 0.25). Precision cannot be measured: VehiDE has no undamaged photos.
+- Confusions (confusion matrix in `results/vision/`): dents are often read as scratches (105 of 459), punctures as tears (34 of 202); scratches are the most missed class (198 of 1 154 never detected).
+- Latency per photo (full-size JPEG, decoding excluded): GPU mean 37 ms, p95 44 ms; CPU (i7-13620H) mean 134 ms, p95 151 ms.
+- Baseline: the SVG red-zone agent on the same photos finds a "damage" in 33 % of them, but only 1.4 % of the boxes (precision 10.7 % at IoU 0.5): it only works on the synthetic drawings.
+
+**Evidence.** `ev-image-<file>` gets `status: analyzed`, `damage_detected`, `detections` (class, English label, confidence, box in pixels), `damage_classes`, `severity` (share of the photo covered by boxes; a missing part or broken glass is at least `moderate`), `image_size`, `model`, `model_weights_sha256`. Its confidence is the best detection's confidence, and 0.5 when nothing is detected (absence is weak evidence with a 43 % box recall). Without Ultralytics or weights, or with `VERICLAIM_VISION=none`, the photo is `unsupported` with a `vision_unavailable` issue; an inference error gives `extraction_failed`.
+
+**Privacy.** Many VehiDE photos carry a stamp with an inspector e-mail and the licence plate, and plates are visible in some photos. The annotated examples in `results/vision/examples/` (correct, class error, false positive, missed) have the stamp blurred but stay out of git.
+
+**Limits.** Small, thin damage (scratches, dents) is hard at 640 px with a nano model; the labels themselves overlap (a broken lamp is often also annotated as scratches); no undamaged photos, so the false-alarm rate on intact cars is unknown; a bigger model (YOLO11s/m), a larger image size or more epochs would likely help.

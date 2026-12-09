@@ -1,0 +1,9 @@
+{
+  "images": 1162,
+  "ground_truth_boxes": 2926,
+  "images_with_a_detection": 384,
+  "image_level_recall": 0.3305,
+  "box_precision_iou50": 0.1068,
+  "box_recall_iou50": 0.014,
+  "latency_ms_mean": 1.91
+}
