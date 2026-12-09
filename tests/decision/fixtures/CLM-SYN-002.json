@@ -1,0 +1,39 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "domain": "auto",
+  "processing_status": "completed",
+  "evidences": [
+    {
+      "evidence_id": "ev-estimate-status",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-002/attachments",
+      "claim": "Aucun devis de reparation n'est joint au dossier.",
+      "confidence": 1.0,
+      "attributes": {
+        "status": "missing",
+        "document": "repair_estimate"
+      }
+    },
+    {
+      "evidence_id": "ev-clause-c-03",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/contracts/auto-policy-synthetic.md#C-03",
+      "claim": "Clause C-03 - Evidence requirement : The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-03",
+        "text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review."
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": [
+      "repair estimate is missing; human review required (C-03), not a fraud signal"
+    ]
+  }
+}
