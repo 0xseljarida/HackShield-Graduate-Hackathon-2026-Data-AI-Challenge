@@ -1,0 +1,176 @@
+{
+  "model": "yolo11n fine-tuned on VehiDE (Ultralytics, AGPL-3.0)",
+  "weights_size_mb": 5.5,
+  "weights_sha256": "91213404a82b7b2e8658a310afae1f2a60f9a2cfcf76e98d638052b9ecb791fe",
+  "test_images": 1162,
+  "test_images_evaluated": null,
+  "overall": {
+    "precision": 0.5696,
+    "recall": 0.4271,
+    "map50": 0.4469,
+    "map50_95": 0.279
+  },
+  "per_class": {
+    "tray_son": {
+      "label": "scratch (paint)",
+      "precision": 0.4466,
+      "recall": 0.2236,
+      "ap50": 0.2333,
+      "ap50_95": 0.1209
+    },
+    "mop_lom": {
+      "label": "dent",
+      "precision": 0.5474,
+      "recall": 0.224,
+      "ap50": 0.263,
+      "ap50_95": 0.1254
+    },
+    "rach": {
+      "label": "tear",
+      "precision": 0.4235,
+      "recall": 0.2573,
+      "ap50": 0.2565,
+      "ap50_95": 0.139
+    },
+    "mat_bo_phan": {
+      "label": "missing part",
+      "precision": 0.6855,
+      "recall": 0.6471,
+      "ap50": 0.6773,
+      "ap50_95": 0.4953
+    },
+    "be_den": {
+      "label": "broken lamp",
+      "precision": 0.5832,
+      "recall": 0.4291,
+      "ap50": 0.4522,
+      "ap50_95": 0.2359
+    },
+    "thung": {
+      "label": "puncture",
+      "precision": 0.5062,
+      "recall": 0.4901,
+      "ap50": 0.4493,
+      "ap50_95": 0.2524
+    },
+    "vo_kinh": {
+      "label": "broken glass",
+      "precision": 0.7944,
+      "recall": 0.7185,
+      "ap50": 0.7969,
+      "ap50_95": 0.5844
+    }
+  },
+  "confusion_matrix": {
+    "classes": [
+      "tray_son",
+      "mop_lom",
+      "rach",
+      "mat_bo_phan",
+      "be_den",
+      "thung",
+      "vo_kinh",
+      "background"
+    ],
+    "rows": "predicted",
+    "cols": "true",
+    "matrix": [
+      [
+        839,
+        105,
+        48,
+        3,
+        13,
+        9,
+        2,
+        99998
+      ],
+      [
+        41,
+        269,
+        18,
+        5,
+        0,
+        1,
+        2,
+        36353
+      ],
+      [
+        43,
+        19,
+        268,
+        13,
+        9,
+        34,
+        1,
+        29807
+      ],
+      [
+        4,
+        4,
+        13,
+        192,
+        1,
+        4,
+        8,
+        6322
+      ],
+      [
+        7,
+        2,
+        8,
+        5,
+        173,
+        3,
+        1,
+        13885
+      ],
+      [
+        19,
+        4,
+        21,
+        4,
+        6,
+        132,
+        0,
+        7454
+      ],
+      [
+        3,
+        1,
+        0,
+        3,
+        0,
+        2,
+        174,
+        3694
+      ],
+      [
+        198,
+        55,
+        67,
+        13,
+        23,
+        17,
+        11,
+        0
+      ]
+    ]
+  },
+  "image_level": {
+    "note": "every VehiDE test image is damaged: only recall can be measured",
+    "images_read": 1160,
+    "images_with_a_detection_conf25": 984,
+    "recall": 0.8483
+  },
+  "latency_gpu": {
+    "images": 195,
+    "mean_ms": 37.1,
+    "p95_ms": 44.0
+  },
+  "latency_cpu": {
+    "images": 95,
+    "mean_ms": 134.3,
+    "p95_ms": 151.2
+  }
+}
