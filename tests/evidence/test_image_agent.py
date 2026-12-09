@@ -156,7 +156,11 @@ class DegradedImageTests(DataCopyTestCase):
         self.assertEqual(evs[0].confidence, 0.0)
         self.assertEqual(issues[0].code, "invalid_input")
 
-    def test_raster_photo_is_unsupported(self) -> None:
+    def test_raster_photo_without_vision_model_is_unsupported(self) -> None:
+        from vericlaim.evidence import vision_model
+
+        vision_model.set_detector(None, "vision model disabled (test)")
+        self.addCleanup(vision_model.reset_detector)
         ok, png = cv2.imencode(".png", np.full((20, 20, 3), 255, np.uint8))
         self.assertTrue(ok)
         (self.data_copy / "sample-claim" / "photo.png").write_bytes(png.tobytes())
@@ -165,6 +169,7 @@ class DegradedImageTests(DataCopyTestCase):
         evs, issues = extract_images(package, self.data_copy)
         self.assertEqual(evs[0].attributes["status"], "unsupported")
         self.assertEqual(issues[0].code, "low_quality")
+        self.assertIn("vision_unavailable", issues[0].message)
 
 
 if __name__ == "__main__":
