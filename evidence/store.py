@@ -19,6 +19,7 @@ from . import EXTRACTOR_VERSION
 from .clauses import extract_clauses
 from .estimate_agent import extract_estimates
 from .form_agent import extract_form, extract_policy
+from .image_agent import extract_images
 from .intake import receive_claim
 from .models import EvidenceError
 
@@ -57,6 +58,9 @@ def build_evidence_store(
         evidences = extract_form(package, data_root) + extract_policy(package, data_root)
         estimate_evs, issues = extract_estimates(package, data_root)
         evidences += estimate_evs
+        image_evs, image_issues = extract_images(package, data_root)
+        evidences += image_evs
+        issues += image_issues
         evidences += extract_clauses(package, contract_path, data_root)
     except EvidenceError as err:
         return {
