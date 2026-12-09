@@ -1,0 +1,1926 @@
+{
+  "evaluated_commit": "dc1af7496a1bf2765b487d9fbfcc2652d31a7f62",
+  "evaluated_at_utc": "2026-12-09T22:09:54.570061+00:00",
+  "dataset": "data/test-sets/final",
+  "manifest_sha256": "6650623c191649c9ce64f7d47b51df112727cd5a4b847f283a1e2093aaa9f949",
+  "reference_date": "2026-12-09",
+  "environment": {
+    "platform": "Linux-6.1.0-52-amd64-x86_64-with-glibc2.36",
+    "python": "3.11.2"
+  },
+  "claim_count": 40,
+  "counts": {
+    "coverage": 40,
+    "route": 40,
+    "citations": 40,
+    "required_clauses": 40,
+    "fraud_risk": 34,
+    "eligible_amount_eur": 40,
+    "fully_correct": 34,
+    "decisions_emitted": 40,
+    "cited_evidence_ids": 236,
+    "valid_evidence_ids": 236,
+    "fraud_true_positives": 9,
+    "fraud_false_positives": 0,
+    "fraud_false_negatives": 0
+  },
+  "coverage_accuracy": 1.0,
+  "route_accuracy": 1.0,
+  "fully_correct_rate": 0.85,
+  "review_rate": 0.45,
+  "route_counts": {
+    "automatic": 22,
+    "human_review": 9,
+    "fraud_review": 9
+  },
+  "route_confusion_expected_by_actual": {
+    "automatic": {
+      "automatic": 22
+    },
+    "human_review": {
+      "human_review": 9
+    },
+    "fraud_review": {
+      "fraud_review": 9
+    }
+  },
+  "fraud_review": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "latency_ms": {
+    "mean": 44.627,
+    "p50": 45.129,
+    "p95": 51.11
+  },
+  "external_api_cost_eur": 0,
+  "cases": [
+    {
+      "claim_id": "CLM-FIN-001",
+      "expected": {
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 0,
+        "required_citations": [
+          "C-01"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-001",
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "eligible_amount_eur": 0,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-clause-c-01",
+          "ev-validation-incident-before-policy-start"
+        ],
+        "clause_ids": [
+          "C-01"
+        ],
+        "explanation": "The incident (2026-10-07) occurred before the policy start (2026-11-12 to 2026-12-31). Clause C-01 covers only incidents between the policy effective dates.",
+        "confidence": 1.0,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 108.813
+    },
+    {
+      "claim_id": "CLM-FIN-002",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-002",
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-image-clm-fin-002-photo",
+          "ev-clause-c-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "explanation": "No photo shows a visible damage (photos rejected, unsupported or without damage). Clause C-03 requires human review.",
+        "confidence": 0.8,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 37.609
+    },
+    {
+      "claim_id": "CLM-FIN-003",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-003",
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.5,
+        "fraud_signals": [
+          "The repair estimate (2026-08-27) predates the declared incident (2026-09-03)."
+        ],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-clause-c-01",
+          "ev-clause-c-04",
+          "ev-estimate-date",
+          "ev-form-incident-date"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "explanation": "Material contradictions require fraud review under clause C-04: The repair estimate (2026-08-27) predates the declared incident (2026-09-03).",
+        "confidence": 0.99,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": false,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 38.324
+    },
+    {
+      "claim_id": "CLM-FIN-004",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-004",
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-image-clm-fin-004-photo",
+          "ev-clause-c-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "explanation": "No photo shows a visible damage (photos rejected, unsupported or without damage). Clause C-03 requires human review.",
+        "confidence": 0.8,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 37.67
+    },
+    {
+      "claim_id": "CLM-FIN-005",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1150,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-005",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 1150.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 39.3
+    },
+    {
+      "claim_id": "CLM-FIN-006",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1950,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-006",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 1950.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 39.249
+    },
+    {
+      "claim_id": "CLM-FIN-007",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-007",
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-validation-missing-photo",
+          "ev-clause-c-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "explanation": "No photo of the damage was provided. Clause C-03 requires human review.",
+        "confidence": 1.0,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 7.688
+    },
+    {
+      "claim_id": "CLM-FIN-008",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 350,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-008",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 350.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.95,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 125.519
+    },
+    {
+      "claim_id": "CLM-FIN-009",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 6050,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-009",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 6050.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 40.43
+    },
+    {
+      "claim_id": "CLM-FIN-010",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-010",
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.5,
+        "fraud_signals": [
+          "The declared amount (15,000.00 EUR) differs from the repair estimate (3,000.00 EUR)."
+        ],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-clause-c-01",
+          "ev-clause-c-04",
+          "ev-form-declared-amount",
+          "ev-estimate-amount"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "explanation": "Material contradictions require fraud review under clause C-04: The declared amount (15,000.00 EUR) differs from the repair estimate (3,000.00 EUR).",
+        "confidence": 0.99,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": false,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 42.432
+    },
+    {
+      "claim_id": "CLM-FIN-011",
+      "expected": {
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 0,
+        "required_citations": [
+          "C-02"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-011",
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "eligible_amount_eur": 0,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-policy-id",
+          "ev-policy-coverage",
+          "ev-clause-c-02"
+        ],
+        "clause_ids": [
+          "C-02"
+        ],
+        "explanation": "Clause C-02 excludes a mechanical failure without an insured collision. The policy provides no breakdown coverage.",
+        "confidence": 1.0,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 8.298
+    },
+    {
+      "claim_id": "CLM-FIN-012",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 0,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-012",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 0.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 43.729
+    },
+    {
+      "claim_id": "CLM-FIN-013",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 2550,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-013",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 2550.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 46.928
+    },
+    {
+      "claim_id": "CLM-FIN-014",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-014",
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-image-clm-fin-014-photo",
+          "ev-clause-c-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "explanation": "No photo shows a visible damage (photos rejected, unsupported or without damage). Clause C-03 requires human review.",
+        "confidence": 0.8,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 41.797
+    },
+    {
+      "claim_id": "CLM-FIN-015",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 3450,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-015",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 3450.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.95,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 44.176
+    },
+    {
+      "claim_id": "CLM-FIN-016",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 750,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-016",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 750.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 42.497
+    },
+    {
+      "claim_id": "CLM-FIN-017",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1400,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-017",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 1400.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 46.93
+    },
+    {
+      "claim_id": "CLM-FIN-018",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-018",
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-validation-missing-photo",
+          "ev-clause-c-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "explanation": "No photo of the damage was provided. Clause C-03 requires human review.",
+        "confidence": 1.0,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 16.201
+    },
+    {
+      "claim_id": "CLM-FIN-019",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-019",
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.5,
+        "fraud_signals": [
+          "The declared amount (11,000.00 EUR) differs from the repair estimate (2,200.00 EUR)."
+        ],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-clause-c-01",
+          "ev-clause-c-04",
+          "ev-form-declared-amount",
+          "ev-estimate-amount"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "explanation": "Material contradictions require fraud review under clause C-04: The declared amount (11,000.00 EUR) differs from the repair estimate (2,200.00 EUR).",
+        "confidence": 0.99,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": false,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 44.067
+    },
+    {
+      "claim_id": "CLM-FIN-020",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-020",
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "high",
+        "fraud_score": 1.0,
+        "fraud_signals": [
+          "A claim photo matches a photo of earlier claim CLM-FIN-017 (exact match)."
+        ],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-clause-c-01",
+          "ev-clause-c-04",
+          "ev-image-reuse-clm-fin-017-photo"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "explanation": "Material contradictions require fraud review under clause C-04: A claim photo matches a photo of earlier claim CLM-FIN-017 (exact match).",
+        "confidence": 1.0,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 45.157
+    },
+    {
+      "claim_id": "CLM-FIN-021",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-021",
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "high",
+        "fraud_score": 1.0,
+        "fraud_signals": [
+          "A claim photo matches a photo of earlier claim CLM-FIN-008 (exact match)."
+        ],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-clause-c-01",
+          "ev-clause-c-04",
+          "ev-image-reuse-clm-fin-008-photo"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "explanation": "Material contradictions require fraud review under clause C-04: A claim photo matches a photo of earlier claim CLM-FIN-008 (exact match).",
+        "confidence": 1.0,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 47.465
+    },
+    {
+      "claim_id": "CLM-FIN-022",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-022",
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.5,
+        "fraud_signals": [
+          "The repair estimate (2026-11-10) predates the declared incident (2026-11-18)."
+        ],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-clause-c-01",
+          "ev-clause-c-04",
+          "ev-estimate-date",
+          "ev-form-incident-date"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "explanation": "Material contradictions require fraud review under clause C-04: The repair estimate (2026-11-10) predates the declared incident (2026-11-18).",
+        "confidence": 0.99,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": false,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 48.076
+    },
+    {
+      "claim_id": "CLM-FIN-023",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 4500,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-023",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 4500.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 45.178
+    },
+    {
+      "claim_id": "CLM-FIN-024",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1500,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-024",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 1500.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 44.813
+    },
+    {
+      "claim_id": "CLM-FIN-025",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-025",
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-estimate-status",
+          "ev-clause-c-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "explanation": "The repair estimate is missing. Clause C-03 requires human review.",
+        "confidence": 1.0,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 43.848
+    },
+    {
+      "claim_id": "CLM-FIN-026",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-026",
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.5,
+        "fraud_signals": [
+          "The repair estimate (2026-11-03) predates the declared incident (2026-11-06)."
+        ],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-clause-c-01",
+          "ev-clause-c-04",
+          "ev-estimate-date",
+          "ev-form-incident-date"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "explanation": "Material contradictions require fraud review under clause C-04: The repair estimate (2026-11-03) predates the declared incident (2026-11-06).",
+        "confidence": 0.99,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": false,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 45.942
+    },
+    {
+      "claim_id": "CLM-FIN-027",
+      "expected": {
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 0,
+        "required_citations": [
+          "C-02"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-027",
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "eligible_amount_eur": 0,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-policy-id",
+          "ev-policy-coverage",
+          "ev-clause-c-02"
+        ],
+        "clause_ids": [
+          "C-02"
+        ],
+        "explanation": "Clause C-02 excludes a mechanical failure without an insured collision. The policy provides no breakdown coverage.",
+        "confidence": 1.0,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 14.606
+    },
+    {
+      "claim_id": "CLM-FIN-028",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 650,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-028",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 650.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 45.1
+    },
+    {
+      "claim_id": "CLM-FIN-029",
+      "expected": {
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 0,
+        "required_citations": [
+          "C-01"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-029",
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "eligible_amount_eur": 0,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-clause-c-01",
+          "ev-validation-incident-after-policy-end"
+        ],
+        "clause_ids": [
+          "C-01"
+        ],
+        "explanation": "The incident (2026-11-02) occurred after the policy end (2026-01-01 to 2026-06-30). Clause C-01 covers only incidents between the policy effective dates.",
+        "confidence": 1.0,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 48.194
+    },
+    {
+      "claim_id": "CLM-FIN-030",
+      "expected": {
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 0,
+        "required_citations": [
+          "C-02"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-030",
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "eligible_amount_eur": 0,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-policy-id",
+          "ev-policy-coverage",
+          "ev-clause-c-02"
+        ],
+        "clause_ids": [
+          "C-02"
+        ],
+        "explanation": "Clause C-02 excludes a mechanical failure without an insured collision. The policy provides no breakdown coverage.",
+        "confidence": 1.0,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 14.251
+    },
+    {
+      "claim_id": "CLM-FIN-031",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 3350,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-031",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 3350.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 47.789
+    },
+    {
+      "claim_id": "CLM-FIN-032",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 0,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-032",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 0.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 47.36
+    },
+    {
+      "claim_id": "CLM-FIN-033",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-033",
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-estimate-status",
+          "ev-clause-c-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "explanation": "The repair estimate is missing. Clause C-03 requires human review.",
+        "confidence": 1.0,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 49.273
+    },
+    {
+      "claim_id": "CLM-FIN-034",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 3750,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-034",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 3750.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 47.012
+    },
+    {
+      "claim_id": "CLM-FIN-035",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 3500,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-035",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 3500.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.95,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 50.878
+    },
+    {
+      "claim_id": "CLM-FIN-036",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-036",
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.5,
+        "fraud_signals": [
+          "The declared amount (3,000.00 EUR) differs from the repair estimate (750.00 EUR)."
+        ],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-clause-c-01",
+          "ev-clause-c-04",
+          "ev-form-declared-amount",
+          "ev-estimate-amount"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "explanation": "Material contradictions require fraud review under clause C-04: The declared amount (3,000.00 EUR) differs from the repair estimate (750.00 EUR).",
+        "confidence": 0.99,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": false,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 49.687
+    },
+    {
+      "claim_id": "CLM-FIN-037",
+      "expected": {
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 3350,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-037",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "eligible_amount_eur": 3350.0,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-form-incident-date",
+          "ev-form-policy-id",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-policy-deductible",
+          "ev-estimate-amount",
+          "ev-clause-c-01",
+          "ev-clause-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+        "confidence": 0.99,
+        "needs_human_review": false
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 48.454
+    },
+    {
+      "claim_id": "CLM-FIN-038",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-038",
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-form-incident-date",
+          "ev-validation-incident-in-future",
+          "ev-clause-c-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "explanation": "The declared incident date is in the future. Clause C-03 requires human review.",
+        "confidence": 1.0,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 50.952
+    },
+    {
+      "claim_id": "CLM-FIN-039",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-039",
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "citations": [
+          "ev-estimate-status",
+          "ev-clause-c-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "explanation": "The repair estimate is missing. Clause C-03 requires human review.",
+        "confidence": 1.0,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 48.266
+    },
+    {
+      "claim_id": "CLM-FIN-040",
+      "expected": {
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "decision": {
+        "claim_id": "CLM-FIN-040",
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "eligible_amount_eur": null,
+        "fraud_risk": "high",
+        "fraud_score": 1.0,
+        "fraud_signals": [
+          "A claim photo matches a photo of earlier claim CLM-FIN-038 (exact match)."
+        ],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-clause-c-01",
+          "ev-clause-c-04",
+          "ev-image-reuse-clm-fin-038-photo"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "explanation": "Material contradictions require fraud review under clause C-04: A claim photo matches a photo of earlier claim CLM-FIN-038 (exact match).",
+        "confidence": 1.0,
+        "needs_human_review": true
+      },
+      "processing_status": "completed",
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "citations": true,
+        "required_clauses": true,
+        "fraud_risk": true,
+        "eligible_amount_eur": true
+      },
+      "latency_ms": 51.11
+    }
+  ]
+}
