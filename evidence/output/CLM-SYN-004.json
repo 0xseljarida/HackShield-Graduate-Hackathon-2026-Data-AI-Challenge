@@ -1,0 +1,325 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-004/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-28.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-28",
+        "extraction_method": "json-field",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "abf0fbf41e38f6eba860abaaf157424973486b9ff0c406152d469b4ccfaeac28"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-004/incident/type",
+      "claim": "Le type d'incident declare est 'mechanical_failure'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "mechanical_failure",
+        "extraction_method": "json-field",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "abf0fbf41e38f6eba860abaaf157424973486b9ff0c406152d469b4ccfaeac28"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-004/incident/description",
+      "claim": "Le formulaire contient une description de l'incident.",
+      "confidence": 1.0,
+      "attributes": {
+        "description": "Engine failure without a collision.",
+        "extraction_method": "json-field",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "abf0fbf41e38f6eba860abaaf157424973486b9ff0c406152d469b4ccfaeac28"
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-004/estimated_amount_eur",
+      "claim": "Le montant declare par l'assure est de 3100 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 3100,
+        "extraction_method": "json-field",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "abf0fbf41e38f6eba860abaaf157424973486b9ff0c406152d469b4ccfaeac28"
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-id",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-004/policy_id",
+      "claim": "Le dossier est rattache a la police POL-SYN-AUTO-004.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-SYN-AUTO-004",
+        "extraction_method": "json-field",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "abf0fbf41e38f6eba860abaaf157424973486b9ff0c406152d469b4ccfaeac28"
+      }
+    },
+    {
+      "evidence_id": "ev-form-attachments",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-004/attachments",
+      "claim": "Le dossier contient 1 piece(s) jointe(s).",
+      "confidence": 1.0,
+      "attributes": {
+        "documents": [
+          {
+            "ref": "sample-claim/repair-estimate.txt",
+            "kind": "estimate",
+            "mime_type": "text/plain",
+            "sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191"
+          }
+        ],
+        "extraction_method": "json-field",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "abf0fbf41e38f6eba860abaaf157424973486b9ff0c406152d469b4ccfaeac28"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/policies.json#POL-SYN-AUTO-004/effective_from",
+      "claim": "La police est valable du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-SYN-AUTO-004",
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "extraction_method": "json-field",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "4736d865aeca8514da997436f7613849780348d4d497a7ea11f43578da4efac1"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/policies.json#POL-SYN-AUTO-004/coverage",
+      "claim": "Garanties de la police : third_party_liability.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-SYN-AUTO-004",
+        "coverage": [
+          "third_party_liability"
+        ],
+        "product": "auto-basic",
+        "extraction_method": "json-field",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "4736d865aeca8514da997436f7613849780348d4d497a7ea11f43578da4efac1"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/policies.json#POL-SYN-AUTO-004/deductible_eur",
+      "claim": "La franchise de la police est de 0 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-SYN-AUTO-004",
+        "deductible_eur": 0,
+        "extraction_method": "json-field",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "4736d865aeca8514da997436f7613849780348d4d497a7ea11f43578da4efac1"
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-reference",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#L2",
+      "claim": "La reference du devis est DEV-001.",
+      "confidence": 0.99,
+      "attributes": {
+        "reference": "DEV-001",
+        "line": 2,
+        "mime_type": "text/plain",
+        "extraction_method": "regex-text",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191"
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#L4",
+      "claim": "Le devis porte sur : aile avant gauche et portiere avant gauche.",
+      "confidence": 0.99,
+      "attributes": {
+        "zone": "aile avant gauche et portiere avant gauche",
+        "zones": [
+          "aile avant gauche",
+          "portiere avant gauche"
+        ],
+        "line": 4,
+        "mime_type": "text/plain",
+        "extraction_method": "regex-text",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191"
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#L5",
+      "claim": "Le devis de reparation indique un montant de 1850 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 1850,
+        "raw": "1850 EUR",
+        "line": 5,
+        "mime_type": "text/plain",
+        "extraction_method": "regex-text",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191"
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#L6",
+      "claim": "Le devis est date du 2026-11-18.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-11-18",
+        "line": 6,
+        "mime_type": "text/plain",
+        "extraction_method": "regex-text",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191"
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-status",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt",
+      "claim": "Le devis a ete lu entierement.",
+      "confidence": 1.0,
+      "attributes": {
+        "status": "extracted",
+        "missing_fields": [],
+        "mime_type": "text/plain",
+        "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191",
+        "extraction_method": "document-check",
+        "extractor_version": "evidence-0.1.0"
+      }
+    },
+    {
+      "evidence_id": "ev-clause-c-02",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/contracts/auto-policy-synthetic.md#C-02",
+      "claim": "Clause C-02 - Mechanical failure : Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-02",
+        "title": "Mechanical failure",
+        "text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "line": 7,
+        "retrieval": [
+          {
+            "query_name": "coverage",
+            "query": "mechanical_failure Engine failure without a collision. damage coverage incident within policy effective dates",
+            "rank": 1,
+            "bm25_score": 7.361
+          }
+        ],
+        "extraction_method": "bm25",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed"
+      }
+    },
+    {
+      "evidence_id": "ev-clause-c-03",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/contracts/auto-policy-synthetic.md#C-03",
+      "claim": "Clause C-03 - Evidence requirement : The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-03",
+        "title": "Evidence requirement",
+        "text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "line": 11,
+        "retrieval": [
+          {
+            "query_name": "evidence",
+            "query": "evidence of the damage repair estimate description required missing",
+            "rank": 1,
+            "bm25_score": 4.3206
+          }
+        ],
+        "extraction_method": "bm25",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed"
+      }
+    },
+    {
+      "evidence_id": "ev-clause-c-04",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/contracts/auto-policy-synthetic.md#C-04",
+      "claim": "Clause C-04 - Fraud review : Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-04",
+        "title": "Fraud review",
+        "text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "line": 15,
+        "retrieval": [
+          {
+            "query_name": "fraud",
+            "query": "material contradiction declared date damage repair estimate history fraud review",
+            "rank": 1,
+            "bm25_score": 5.9646
+          }
+        ],
+        "extraction_method": "bm25",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed"
+      }
+    },
+    {
+      "evidence_id": "ev-clause-c-05",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/contracts/auto-policy-synthetic.md#C-05",
+      "claim": "Clause C-05 - Deductible : When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "title": "Deductible",
+        "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "line": 19,
+        "retrieval": [
+          {
+            "query_name": "deductible",
+            "query": "deductible subtracted from eligible repair amount accepted claim",
+            "rank": 1,
+            "bm25_score": 8.2616
+          }
+        ],
+        "extraction_method": "bm25",
+        "extractor_version": "evidence-0.1.0",
+        "source_sha256": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed"
+      }
+    }
+  ],
+  "processing_status": "completed",
+  "issues": [],
+  "documents": [
+    {
+      "ref": "sample-claim/repair-estimate.txt",
+      "kind": "estimate",
+      "mime_type": "text/plain",
+      "sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191",
+      "size_bytes": 194
+    }
+  ],
+  "extractor_version": "evidence-0.1.0"
+}
