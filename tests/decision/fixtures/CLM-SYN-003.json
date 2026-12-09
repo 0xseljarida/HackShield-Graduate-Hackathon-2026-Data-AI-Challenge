@@ -1,0 +1,89 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "domain": "auto",
+  "processing_status": "completed",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-003/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-25.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-25"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-003/incident/type",
+      "claim": "Le type d'incident declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-003/estimated_amount_eur",
+      "claim": "Le montant declare par l'assure est de 9800 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 9800
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#L5",
+      "claim": "Le devis de reparation indique un montant de 1850 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 1850
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#L6",
+      "claim": "Le devis est date du 2026-11-18.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-clause-c-01",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/contracts/auto-policy-synthetic.md#C-01",
+      "claim": "Clause C-01 - Collision damage : Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+      }
+    },
+    {
+      "evidence_id": "ev-clause-c-04",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/contracts/auto-policy-synthetic.md#C-04",
+      "claim": "Clause C-04 - Fraud review : Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-04",
+        "text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud."
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "inconsistent",
+    "issues": [
+      "The dates and repair amounts disagree."
+    ]
+  }
+}

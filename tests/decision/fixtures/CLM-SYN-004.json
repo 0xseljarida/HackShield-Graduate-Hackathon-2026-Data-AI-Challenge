@@ -1,0 +1,99 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "domain": "auto",
+  "processing_status": "completed",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-004/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-28.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-28"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-004/incident/type",
+      "claim": "Le type d'incident declare est 'mechanical_failure'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "mechanical_failure"
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-004/estimated_amount_eur",
+      "claim": "Le montant declare par l'assure est de 3100 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 3100
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-id",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-004/policy_id",
+      "claim": "Le dossier est rattache a la police POL-SYN-AUTO-004.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-SYN-AUTO-004"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/policies.json#POL-SYN-AUTO-004/coverage",
+      "claim": "Garanties de la police : third_party_liability.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-SYN-AUTO-004",
+        "coverage": [
+          "third_party_liability"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#L5",
+      "claim": "Le devis de reparation indique un montant de 1850 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 1850
+      }
+    },
+    {
+      "evidence_id": "ev-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "sample-claim/repair-estimate.txt#L6",
+      "claim": "Le devis est date du 2026-11-18.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-clause-c-02",
+      "source_type": "contract",
+      "source_ref": "synthetic-dataset/contracts/auto-policy-synthetic.md#C-02",
+      "claim": "Clause C-02 - Mechanical failure : Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-02",
+        "text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage."
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  }
+}
