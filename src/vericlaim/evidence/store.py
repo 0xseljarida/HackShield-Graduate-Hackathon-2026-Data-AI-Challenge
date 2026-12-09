@@ -9,6 +9,7 @@ official schema, loaded from contracts/evidence-store.schema.json).
 from __future__ import annotations
 
 import copy
+import datetime as dt
 import json
 from pathlib import Path
 from typing import Any
@@ -20,8 +21,8 @@ from .clauses import extract_clauses
 from .estimate_agent import extract_estimates
 from .form_agent import extract_form, extract_policy
 from .image_agent import extract_images
-from .intake import receive_claim
 from .models import EvidenceError
+from .validation import validate_claim
 
 DECISION_OWNED_KEYS = ("fraud", "consistency")
 
@@ -51,10 +52,26 @@ def build_evidence_store(
     contract_path: Path,
     schema_path: Path,
     data_root: Path,
+    reference_date: dt.date | None = None,
 ) -> dict[str, Any]:
-    """Return the evidence store for one claim, or an error result without evidences."""
+    """Return the evidence store for one claim, or an error result without evidences.
+
+    The `validation` key always holds the ValidationReport (errors, warnings, checks).
+    """
+    report, package = validate_claim(claim_id, claims_path, policies_path, data_root, reference_date)
+    validation = report.model_dump(mode="json")
+    if package is None:
+        first = report.errors[0]
+        return {
+            "claim_id": claim_id,
+            "domain": "auto",
+            "processing_status": report.status,
+            "error_code": report.status,
+            "error_message": first.message,
+            "validation": validation,
+            "extractor_version": EXTRACTOR_VERSION,
+        }
     try:
-        package = receive_claim(claim_id, claims_path, policies_path, data_root)
         evidences = extract_form(package, data_root) + extract_policy(package, data_root)
         estimate_evs, issues = extract_estimates(package, data_root)
         evidences += estimate_evs
@@ -69,6 +86,7 @@ def build_evidence_store(
             "processing_status": err.code.value,
             "error_code": err.code.value,
             "error_message": err.message,
+            "validation": validation,
             "extractor_version": EXTRACTOR_VERSION,
         }
 
@@ -78,6 +96,7 @@ def build_evidence_store(
         "evidences": [e.model_dump(mode="json") for e in evidences],
         "processing_status": "completed",
         "issues": [i.model_dump(mode="json") for i in issues],
+        "validation": validation,
         "documents": [d.model_dump(mode="json") for d in package.documents],
         "extractor_version": EXTRACTOR_VERSION,
     }

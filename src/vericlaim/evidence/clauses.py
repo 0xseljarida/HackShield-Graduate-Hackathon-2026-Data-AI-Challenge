@@ -12,7 +12,7 @@ from pathlib import Path
 
 from rank_bm25 import BM25Okapi
 
-from .intake import rel_ref, sha256_bytes
+from .intake import _ensure_inside, rel_ref, sha256_bytes
 from .models import ClaimPackage, ErrorCode, Evidence, EvidenceError
 from .provenance import provenance
 
@@ -114,6 +114,9 @@ def claim_queries(package: ClaimPackage) -> dict[str, str]:
 
 
 def extract_clauses(package: ClaimPackage, contract_path: Path, data_root: Path) -> list[Evidence]:
+    _ensure_inside(contract_path, data_root)
+    if not contract_path.is_file():
+        raise EvidenceError(ErrorCode.INVALID_INPUT, f"contract not found: {contract_path.name}", contract_path.name)
     raw = contract_path.read_bytes()
     clauses = parse_contract(raw.decode("utf-8"))
     index = ClauseIndex(clauses)
