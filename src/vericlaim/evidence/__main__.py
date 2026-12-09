@@ -2,6 +2,8 @@
 
     python -m vericlaim.evidence build               # all claims -> results/evidence/
     python -m vericlaim.evidence build CLM-SYN-001   # one claim
+    python -m vericlaim.evidence build --split perturb   # data/test-sets/perturb -> results/evidence/perturb/
+    python -m vericlaim.evidence generate-sets        # regenerate data/test-sets/ (deterministic)
 
 Default paths are relative to the current directory (run it from the repository root).
 """
@@ -19,7 +21,6 @@ from .models import EvidenceError
 from .store import build_evidence_store
 
 
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m vericlaim.evidence")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -32,11 +33,28 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--schema", type=Path, default=Path("contracts") / "evidence-store.schema.json")
     build.add_argument("--reference-date", type=dt.date.fromisoformat, default=None,
                        help="date used to flag incidents in the future (default: today), YYYY-MM-DD")
-    build.add_argument("--out", type=Path, default=Path("results") / "evidence")
+    build.add_argument("--split", choices=["validation", "test", "perturb"], default=None,
+                       help="build a generated split from data/test-sets/<split>/")
+    build.add_argument("--out", type=Path, default=None, help="default: results/evidence[/<split>]")
+    gen = sub.add_parser("generate-sets", help="write the validation, test and perturb splits")
+    gen.add_argument("--data-root", type=Path, default=Path("data"))
+    gen.add_argument("--out", type=Path, default=None, help="default: <data-root>/test-sets")
     args = parser.parse_args(argv)
 
     data_root: Path = args.data_root
+    if args.command == "generate-sets":
+        from .testsets import generate
+
+        counts = generate(args.out or data_root / "test-sets", data_root / "synthetic-dataset")
+        print(", ".join(f"{k}: {v} claims" for k, v in counts.items()))
+        return 0
+
     dataset = data_root / "synthetic-dataset"
+    if args.split:
+        split_dir = data_root / "test-sets" / args.split
+        args.claims = args.claims or split_dir / "claims.json"
+        args.policies = args.policies or split_dir / "policies.json"
+    args.out = args.out or (Path("results") / "evidence" / args.split if args.split else Path("results") / "evidence")
     claims = args.claims or dataset / "claims.json"
     policies = args.policies or dataset / "policies.json"
     contract = args.contract or dataset / "contracts" / "auto-policy-synthetic.md"
