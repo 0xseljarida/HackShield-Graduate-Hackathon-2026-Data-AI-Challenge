@@ -1,7 +1,9 @@
 """CLI: build the evidence stores of the synthetic claims.
 
-    python -m evidence build                 # all claims -> evidence/output/
-    python -m evidence build CLM-SYN-001     # one claim
+    python -m vericlaim.evidence build               # all claims -> results/evidence/
+    python -m vericlaim.evidence build CLM-SYN-001   # one claim
+
+Default paths are relative to the current directory (run it from the repository root).
 """
 
 from __future__ import annotations
@@ -15,20 +17,19 @@ from .intake import load_claim_ids
 from .models import EvidenceError
 from .store import build_evidence_store
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m evidence")
+    parser = argparse.ArgumentParser(prog="python -m vericlaim.evidence")
     sub = parser.add_subparsers(dest="command", required=True)
     build = sub.add_parser("build", help="write <claim_id>.json evidence stores")
     build.add_argument("claim_ids", nargs="*", help="claims to build (default: all)")
-    build.add_argument("--data-root", type=Path, default=REPO_ROOT / "data")
+    build.add_argument("--data-root", type=Path, default=Path("data"))
     build.add_argument("--claims", type=Path, default=None)
     build.add_argument("--policies", type=Path, default=None)
     build.add_argument("--contract", type=Path, default=None)
-    build.add_argument("--schema", type=Path, default=REPO_ROOT / "contracts" / "evidence-store.schema.json")
-    build.add_argument("--out", type=Path, default=REPO_ROOT / "evidence" / "output")
+    build.add_argument("--schema", type=Path, default=Path("contracts") / "evidence-store.schema.json")
+    build.add_argument("--out", type=Path, default=Path("results") / "evidence")
     args = parser.parse_args(argv)
 
     data_root: Path = args.data_root
