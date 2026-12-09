@@ -6,6 +6,16 @@ Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre re
 
 ## Demarrage rapide
 
+Depuis la racine du dépôt, installez les dépendances dans votre environnement virtuel et lancez le prototype :
+
+```text
+python -m pip install -r requirements.txt
+python -m pip install --no-deps -e .
+vericlaim run
+```
+
+Cette commande traite les quatre dossiers officiels et écrit les preuves dans `results/run/evidence/` et les décisions dans `results/run/decisions/`. Pour traiter un seul dossier, utilisez `vericlaim run CLM-SYN-001`. L’option `--out` permet de choisir un autre dossier de sortie. Le [schéma du flux](PIPELINE.md) décrit les étapes.
+
 1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
 2. Prendre connaissance du contrat [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
 3. Executer la chaine sur [data/sample-claim](data/sample-claim/).

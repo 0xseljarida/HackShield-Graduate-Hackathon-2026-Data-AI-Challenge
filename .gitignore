@@ -19,3 +19,6 @@ data/vehide/*
 !data/vehide/README.md
 # Annotated VehiDE photos (may show licence plates): local only
 results/vision/examples/
+
+# Local outputs from the combined CLI
+/results/run/
