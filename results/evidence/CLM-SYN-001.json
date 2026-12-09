@@ -221,6 +221,7 @@
         "missing_fields": [],
         "low_confidence_fields": [],
         "mime_type": "text/plain",
+        "untrusted_instruction_lines": 0,
         "source_sha256": "92a028d4da969c13fe7f24b2880703983c80af3da35ef5ca4f0f78f84ccfa191",
         "reader": "text",
         "extraction_method": "document-check",

@@ -136,6 +136,24 @@
       }
     },
     {
+      "evidence_id": "ev-validation-missing-estimate",
+      "source_type": "form",
+      "source_ref": "synthetic-dataset/claims.json#CLM-SYN-002/attachments",
+      "claim": "Aucun devis de reparation n'est joint : revue humaine (C-03), pas un signal de fraude.",
+      "confidence": 1.0,
+      "attributes": {
+        "code": "missing_document",
+        "severity": "warning",
+        "message": "no repair estimate attached (C-03: human review, not fraud)",
+        "fraud_signal": false,
+        "field": "attachments",
+        "document": "repair_estimate",
+        "related_clause": "C-03",
+        "extraction_method": "claim-validation",
+        "extractor_version": "evidence-0.1.0"
+      }
+    },
+    {
       "evidence_id": "ev-estimate-status",
       "source_type": "form",
       "source_ref": "synthetic-dataset/claims.json#CLM-SYN-002/attachments",

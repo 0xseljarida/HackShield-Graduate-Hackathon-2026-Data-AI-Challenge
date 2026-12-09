@@ -22,6 +22,8 @@ py -3.11 -m venv .venv
 
 `python -m vericlaim.evidence bench-estimates` measures field exact match and latency of the estimate agent on the generated estimate documents and writes `results/evidence/estimate-bench.json`.
 
+`python -m vericlaim.evidence bench-reuse` measures duplicate-photo matching on the VehiDE test photos (after `vision prepare`) and writes `results/evidence/reuse-bench.json`.
+
 Tests live in `tests/evidence/` (unittest; pytest also runs them).
 
 ## Modules
@@ -31,12 +33,14 @@ Tests live in `tests/evidence/` (unittest; pytest also runs them).
 | `validation.py` | EF-01/02: `validate_claim()` returns a `ValidationReport` with every finding (errors that block the claim, warnings for the decision module, `checks` facts) |
 | `intake.py` | EF-01/02: load and validate `claims.json` and `policies.json`; resolve attachments inside `data/` only; detect the real file type; SHA-256 per file |
 | `form_agent.py` | EF-03: form facts (`ev-form-*`) and policy facts (`ev-policy-*`) |
-| `estimate_agent.py` | EF-04: repair estimate facts (`ev-estimate-*`) from text, a PDF text layer, or OCR of a scan (scanned PDF, PNG, JPEG); `ev-estimate-status` records `extracted`, `partial`, `missing` or `unreadable` |
+| `estimate_agent.py` | EF-04: repair estimate facts (`ev-estimate-*`) from text, a PDF text layer, or OCR of a scan (scanned PDF, PNG, JPEG); `ev-estimate-status` records `extracted`, `partial`, `missing` or `unreadable`; instruction-like lines are set aside before reading (`ev-estimate-untrusted-instruction`) |
 | `ocr.py` | Pluggable OCR backend (default RapidOCR, offline), deskew, grouping of OCR boxes into lines |
 | `estimate_fixtures.py` | Deterministic estimate documents (text PDF, 2-page PDF, injection, scanned PDF/PNG/JPEG, degraded scan, blank scan, corrupted PDF) and the `bench-estimates` benchmark |
 | `image_agent.py` | EF-05: sanitize each SVG (defusedxml, whitelist: no text, script, foreignObject, handler or external reference), rasterize it with resvg, then locate the red damage marking with OpenCV; real photos (PNG/JPEG) go to the YOLO11n VehiDE detector; `ev-image-<file>` |
 | `vision_model.py` | Optional YOLO11n damage detector (Ultralytics, AGPL-3.0): lazy loading, weights hash, explicit reason when unavailable |
 | `vehide.py` | VehiDE: VIA polygons to YOLO boxes, fixed train/val/test split, training, one-shot test evaluation, baseline, examples |
+| `validation_evidence.py` | Every validation warning becomes a citable `ev-validation-*` evidence |
+| `reuse.py` | Photos and estimates reused from an earlier claim (SHA-256, pHash, ORB); `ev-image-reuse-*`, `ev-estimate-reuse-*`; the `bench-reuse` measurement |
 | `clauses.py` | EF-07: split the contract into clauses and retrieve them with BM25; each hit becomes `ev-clause-c-0X` with the exact clause text |
 | `testsets.py` | Deterministic generator of the VALIDATION (20), TEST (30) and PERTURB (21) claim sets in `data/test-sets/` (see its README) |
 | `store.py` | EF-06: assemble the store and validate it against `contracts/evidence-store.schema.json` (without the decision-owned `fraud` and `consistency`) |
@@ -93,9 +97,41 @@ Each finding has `code`, `severity`, `message`, and when relevant `field`, `docu
 | `ev-estimate-date` | `estimate_date` |
 | `ev-estimate-status` | `status`, `missing_fields` |
 | `ev-image-<file>` (e.g. `ev-image-damage-left-side`) | `status` (`analyzed`, `rejected`, `unsupported`), `damage_detected`, `severity` (`none`, `minor`, `moderate`, `severe`), `view` (`side`, `front_or_rear`), `region` (e.g. `centre-haut`), `bbox` and `vehicle_bbox` in SVG units, `damage_area_ratio` |
+| `ev-estimate-untrusted-instruction[-n]` | `patterns`, `text` (sanitized, ≤ 160 chars), `line`, `page`, `used_for_extraction: false`, `fraud_signal: true` |
+| `ev-validation-<code>[-n]` (e.g. `ev-validation-missing-estimate`, `ev-validation-incident-after-policy-end`) | `code`, `severity`, `message`, `field` or `document`, `related_clause`, `fraud_signal: false` |
+| `ev-image-reuse-<file>`, `ev-estimate-reuse-<file>` | `earlier_claim_id`, `earlier_document`, `match_type` (`exact`, `perceptual`, `near_duplicate`), `hamming_distance`, `orb_inliers`, `same_policy`, `matches`, `fraud_signal: true` |
 | `ev-clause-c-01` … `ev-clause-c-05` | `clause_id`, `title`, `text`, `retrieval` (query, rank, BM25 score) |
 
 Every evidence also carries `extraction_method` and `extractor_version` in `attributes`. Evidence read from a file also carries `source_sha256`.
+
+## Validation anomalies, reuse and injections
+
+**Validation anomalies.** Each warning of the validation report is also an evidence, so the decision and the arbiter can cite it: `ev-validation-missing-estimate`, `ev-validation-missing-photo`, `ev-validation-duplicate-attachment`, `ev-validation-duplicate-content`, `ev-validation-incident-in-future`, `ev-validation-incident-before-policy-start`, `ev-validation-incident-after-policy-end`, `ev-validation-unknown-incident-type`, `ev-validation-description-too-short`. A repeated code gets `-2`, `-3`. `source_ref` points at the field (`claims.json#CLM-…/incident/date`). None is a fraud signal (`fraud_signal: false`); `related_clause` is a hint (C-03 for a missing document, C-01 for the policy period). Existing IDs do not change.
+
+**Documents reused from an earlier claim.** The history is the claims listed before this one in the same `claims.json` (file order is the order of reception), plus the official claims when the `perturb` split is built. Only the later claim is flagged: `CLM-SYN-003` gets `ev-image-reuse-damage-left-side` and `ev-estimate-reuse-repair-estimate` (same SHA-256 as `CLM-SYN-001`), and `CLM-SYN-001` gets nothing. `CLM-SYN-004` also gets `ev-estimate-reuse-repair-estimate`: the dataset attaches the same estimate file to it. A reuse is a signal (C-04), never a proof; `same_policy` says whether both claims share the policy.
+
+| Match | Documents | Rule |
+| --- | --- | --- |
+| `exact` | photos, drawings, estimates | same SHA-256 |
+| `perceptual` | camera photos (PNG/JPEG) | 64-bit DCT pHash, Hamming distance ≤ 10 |
+| `near_duplicate` | camera photos (PNG/JPEG) | ORB keypoints, ≥ 50 inliers of one similarity transform (scale 0.5–2), spread over ≥ 3 cells of a 4×4 grid in both pictures |
+
+SVG drawings only get the exact match: the synthetic drawings are rendered from one template, and the perceptual tiers matched most generated claims with each other.
+
+Measured on the 1,160 readable photos of the VehiDE test split (`python -m vericlaim.evidence bench-reuse`, results in `results/evidence/reuse-bench.json`):
+
+| | Result |
+| --- | --- |
+| pHash, all 672,220 pairs of photos | 1 match: the same photo stored twice (a thumbnail); 0 between different photos |
+| ORB, 5,000 random pairs | 0 matches (at most 5 consistent keypoints) |
+| ORB, the 40,564 pairs with pHash ≤ 24 | 3 matches, each the same damage on the same car shot 4–10 s apart |
+| Recompressed copy (JPEG quality 60) | 100 % found (pHash) |
+| Resized copy (50 %) | 100 % found (pHash) |
+| Cropped copy (~10 %) | 54.5 % with pHash alone, 99.0 % with ORB |
+
+Without the ORB checks on scale and spread, the stamp printed on VehiDE photos (date, inspector, plate) was enough to match two different cars.
+
+**Instructions inside an estimate.** Before any field is read, each line is checked against instruction patterns in French and English (`ignore_instructions`, `role_marker` such as `SYSTEM:`, `role_play` such as "you are now", `decision_order` such as "accept the claim", `override`), also on the line without spaces, as OCR often drops them. A matching line is removed from parsing, so an amount or a date on it is never used, wherever it is in the document; it becomes `ev-estimate-untrusted-instruction` with the sanitized text and its position. `ev-estimate-status` counts them in `untrusted_instruction_lines`. If the only amount was on such a line, the estimate is `unreadable`.
 
 ## Image agent limits
 
