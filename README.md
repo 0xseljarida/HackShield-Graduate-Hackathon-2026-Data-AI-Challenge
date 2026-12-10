@@ -25,6 +25,8 @@ Cette commande traite les quatre dossiers officiels et écrit les preuves dans `
 7. Pour le workflow des branches et les acces directs, suivre [COLLABORATION.md](COLLABORATION.md).
 8. Pour les resultats et metriques a fournir, suivre [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
 
+Pour déposer un nouveau sinistre, lancez `vericlaim web` et suivez le [guide de dépôt](docs/DEPOT.md).
+
 ## Travail demande aux equipes
 
 Construire un prototype qui transforme un dossier de sinistre automobile en decision exploitable et verifiable.

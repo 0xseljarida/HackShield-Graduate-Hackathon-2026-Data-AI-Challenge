@@ -77,7 +77,7 @@ function analysisFor(claimId, force = false) {
 function needsReview(claimId) {
   const decision = latestHumanDecision(claimId);
   if (decision) return decision.status === "pending";
-  const route = analysisById.get(claimId)?.decision.route;
+  const route = (analysisById.get(claimId)?.decision || claims.find(claim => claim.claim_id === claimId)?.summary)?.route;
   return route === "human_review" || route === "fraud_review";
 }
 
@@ -91,7 +91,7 @@ function renderCases() {
     icon.setAttribute("aria-hidden", "true");
     chevron.setAttribute("aria-hidden", "true");
     const label = element("span");
-    label.append(element("span", titles[claim.claim_id] || claim.claim_id, "case-name"));
+    label.append(element("span", titles[claim.claim_id] || claim.incident.description, "case-name"));
     const footer = element("span", undefined, "case-footer");
     footer.append(element("span", claim.claim_id, "case-id"), element("span", undefined, "case-status"));
     label.append(footer);
@@ -109,7 +109,7 @@ function updateCases() {
   let visibleCount = 0;
   for (const button of $("case-list").querySelectorAll("button")) {
     const id = button.dataset.claimId;
-    const decision = analysisById.get(id)?.decision;
+    const decision = analysisById.get(id)?.decision || claims.find(claim => claim.claim_id === id)?.summary;
     const humanDecision = latestHumanDecision(id);
     const status = button.querySelector(".case-status");
     status.dataset.route = decision?.route || "";
@@ -145,7 +145,7 @@ async function selectClaim(claim, force = false) {
   result = null;
   updateCases();
   $("claim-id").textContent = claim.claim_id;
-  $("claim-title").textContent = titles[claim.claim_id] || claim.claim_id;
+  $("claim-title").textContent = titles[claim.claim_id] || claim.incident.description;
   $("claim-meta").textContent = [dateLabel.format(new Date(claim.incident.date)), claim.policy_id].join(" · ");
   $("view-bar").hidden = true;
   $("run").disabled = true;
@@ -560,6 +560,18 @@ function showDecision() {
 function showEvidence(openId) {
   if (!result) return;
   const panel = switchView(true);
+  const files = current.files || [];
+  if (files.length) {
+    const originals = element("section", undefined, "originals");
+    originals.append(element("h3", "Pièces déposées", "section-title"));
+    for (const file of files) {
+      const link = element("a", file, "citation");
+      link.href = "/api/files/" + encodeURIComponent(current.claim_id) + "/" + encodeURIComponent(file);
+      link.download = file;
+      originals.append(link);
+    }
+    panel.append(originals);
+  }
   const entries = result.evidence.evidences || [];
   const issues = result.evidence.issues || [];
   if (issues.length) {
@@ -620,13 +632,26 @@ async function start() {
   $("export").addEventListener("click", exportJson);
   try {
     ({ claims } = await readJson("/api/claims"));
+    const params = new URLSearchParams(location.search);
+    const examples = params.get("examples") === "1";
+    claims = claims.filter(claim => claim.claim_id.startsWith("CLM-SYN-") === examples);
+    if (examples) {
+      document.querySelector(".intro h1").textContent = "Dossiers de démonstration";
+      document.querySelector(".workspace-nav .back").textContent = "Mes dossiers";
+      document.querySelector(".workspace-nav .back").href = "/";
+    }
     renderCases();
     if (claims.length) {
-      selectClaim(claims[0]);
-      await Promise.allSettled(claims.map((claim) => analysisFor(claim.claim_id)));
+      await selectClaim(claims.find(claim => claim.claim_id === params.get("claim")) || claims[0]);
+      if (examples) await Promise.allSettled(claims.map((claim) => analysisFor(claim.claim_id)));
       $("filter-review").disabled = false;
     } else {
-      $("claim-title").textContent = "Aucun dossier disponible";
+      $("claim-title").textContent = "Votre premier dossier";
+      $("run").hidden = true;
+      $("view-bar").hidden = true;
+      const link = element("a", "Déclarer un sinistre", "primary");
+      link.href = "/new";
+      $("result").append(element("p", "Rassemblez votre police, le devis et les photos disponibles.", "empty-inbox"), link);
     }
   } catch (error) {
     $("claim-title").textContent = "Impossible de charger les dossiers";

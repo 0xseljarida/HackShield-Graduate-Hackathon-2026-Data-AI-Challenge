@@ -22,3 +22,5 @@ results/vision/examples/
 
 # Local outputs from the combined CLI
 /results/run/
+
+/data/local-claims/
