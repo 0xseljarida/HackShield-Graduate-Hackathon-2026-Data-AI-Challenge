@@ -16,7 +16,10 @@ from pathlib import Path
 from typing import Any
 
 from .pipeline import run_claim
-from .views import percentile
+from .views import DECISION_LABELS, ROUTE_LABELS, SEVERITY_LABELS, ms, percentile
+
+CHECK_LABELS = {"coverage": "couverture", "fraud_risk": "niveau de risque", "eligible_amount_eur": "montant",
+                "citations": "citations", "route": "route", "required_clauses": "clauses"}
 from .workspace import Workspace
 
 REGRESSION_SETS = ("officiel", "validation", "test", "perturb")
@@ -32,12 +35,16 @@ def final_case_rows(final: dict[str, Any]) -> list[dict[str, Any]]:
     for case in final.get("cases", []):
         decision = case.get("decision") or {}
         failed = [k for k, ok in case.get("checks", {}).items() if not ok]
+        expected = case["expected"]
         rows.append({"Dossier": case["claim_id"],
-                     "Route attendue": case["expected"].get("route"), "Route obtenue": decision.get("route"),
-                     "Décision attendue": case["expected"].get("coverage_decision"),
-                     "Décision obtenue": decision.get("coverage_decision"),
-                     "Risque attendu": case["expected"].get("fraud_risk"), "Risque obtenu": decision.get("fraud_risk"),
-                     "Contrôles en échec": ", ".join(failed) or "—", "Latence (ms)": case.get("latency_ms")})
+                     "Route attendue": ROUTE_LABELS.get(expected.get("route"), expected.get("route")),
+                     "Route obtenue": ROUTE_LABELS.get(decision.get("route"), decision.get("route")),
+                     "Décision attendue": DECISION_LABELS.get(expected.get("coverage_decision")),
+                     "Décision obtenue": DECISION_LABELS.get(decision.get("coverage_decision")),
+                     "Risque attendu": SEVERITY_LABELS.get(expected.get("fraud_risk"), expected.get("fraud_risk")),
+                     "Risque obtenu": SEVERITY_LABELS.get(decision.get("fraud_risk"), decision.get("fraud_risk")),
+                     "Contrôles en échec": ", ".join(CHECK_LABELS.get(k, k) for k in failed) or "—",
+                     "Latence": ms(case.get("latency_ms"))})
     return rows
 
 

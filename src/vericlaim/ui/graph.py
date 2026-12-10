@@ -10,7 +10,7 @@ from typing import Any
 
 from .views import DECISION_LABELS, ROUTE_COLORS, ROUTE_LABELS, by_id, explanation_fr, signal_fr
 
-SOURCE_COLORS = {"form": "#E8EEF9", "contract": "#EAF4EC", "pdf": "#FFF6E5", "image": "#F3ECFA", "audio": "#EEEEEE"}
+SOURCE_COLORS = {"form": "#F1F3FF", "contract": "#E6F0E8", "pdf": "#FCF5E9", "image": "#FAFBFF", "audio": "#E9EBF5"}
 
 
 def _q(text: str) -> str:
@@ -46,10 +46,10 @@ def build_graph(case: dict[str, Any], cited_only: bool = False) -> str:
     signal_ids = {i for signal in case.get("conflicts", []) for i in signal["evidence_ids"]}
     shown = set(items) if not cited_only else cited | signal_ids  # signal evidence always stays visible
     out = ["digraph evidence {", 'rankdir=LR; bgcolor="transparent"; nodesep=0.18; ranksep=0.45;',
-           'node [fontname="Helvetica", fontsize=11, style="filled,rounded", shape=box, color="#9AA9BB", margin="0.12,0.06"];',
-           'edge [color="#9AA9BB", arrowsize=0.6];']
+           'node [fontname="Helvetica", fontsize=11, style="filled,rounded", shape=box, color="#ADB5D1", margin="0.12,0.06"];',
+           'edge [color="#ADB5D1", arrowsize=0.6];']
     out.append(f'claim [label={_q(_label(case["claim_id"], "dossier de sinistre"))}, '
-               'fillcolor="#12355B", fontcolor="white", color="#12355B"];')
+               'fillcolor="#00008F", fontcolor="white", color="#00008F"];')
 
     files: dict[str, str] = {}
     for evidence_id, item in items.items():
@@ -61,8 +61,8 @@ def build_graph(case: dict[str, Any], cited_only: bool = False) -> str:
             out.append(f'{files[ref]} [label={_q(ref.rsplit("/", 1)[-1])}, tooltip={_q(ref)}, shape=note, '
                        'fillcolor="white"];')
             out.append(f"claim -> {files[ref]};")
-        fill = SOURCE_COLORS.get(item["source_type"], "#EEEEEE")
-        pen = ', penwidth=2.2, color="#1F7A4D"' if evidence_id in cited else ""
+        fill = SOURCE_COLORS.get(item["source_type"], "#E9EBF5")
+        pen = ', penwidth=2.2, color="#245337"' if evidence_id in cited else ""
         out.append(f'{_q(evidence_id)} [label={_q(_label(evidence_id, item["claim"], width=30, lines=2))}, '
                    f'fillcolor="{fill}"{pen}];')
         out.append(f"{files[ref]} -> {_q(evidence_id)};")
@@ -74,19 +74,19 @@ def build_graph(case: dict[str, Any], cited_only: bool = False) -> str:
             node = f"clause_{clause.replace('-', '_')}"
             clause_nodes.add(clause)
             out.append(f'{node} [label={_q(clause + " · " + item["attributes"].get("title", ""))}, shape=hexagon, '
-                       'fillcolor="#DDE7F7", color="#1F4E9E"];')
+                       'fillcolor="#EEF1FF", color="#00008F"];')
             out.append(f'{_q(evidence_id)} -> {node} [style=dotted];')
 
     for index, signal in enumerate(case.get("conflicts", [])):
         node = f"signal{index}"
         out.append(f'{node} [label={_q(_label("Signal de risque", signal_fr(signal["reason"]), width=30))}, shape=octagon, '
-                   'fillcolor="#FBE3E0", color="#C0392B", fontcolor="#7B241C"];')
+                   'fillcolor="#F8DCE0", color="#89202C", fontcolor="#872E27"];')
         for evidence_id in signal["evidence_ids"]:
             if evidence_id in shown:
-                out.append(f'{_q(evidence_id)} -> {node} [color="#C0392B", style=dashed, penwidth=1.6, '
-                           'label="contradiction", fontcolor="#C0392B", fontsize=8];')
+                out.append(f'{_q(evidence_id)} -> {node} [color="#89202C", style=dashed, penwidth=1.6, '
+                           'label="contradiction", fontcolor="#89202C", fontsize=8];')
         if "C-04" in clause_nodes:
-            out.append(f'{node} -> clause_C_04 [color="#C0392B", style=dashed];')
+            out.append(f'{node} -> clause_C_04 [color="#89202C", style=dashed];')
 
     color = ROUTE_COLORS.get(decision.get("route"), ROUTE_COLORS[None])
     label = (f"{DECISION_LABELS[decision.get('coverage_decision')]}\\n{ROUTE_LABELS[decision.get('route')]}"
@@ -106,15 +106,15 @@ def build_graph(case: dict[str, Any], cited_only: bool = False) -> str:
 
 COLUMNS = ["Dossier", "Pièces", "Preuves", "Signaux de risque", "Clauses", "Décision"]
 KIND_STYLE = {
-    "claim": ("#171717", "#171717", "#FFFFFF"),
-    "file": ("#FFFFFF", "#AEB9CB", "#14213D"),
-    "form": ("#EEF3FF", "#C9D7FD", "#14213D"),
-    "contract": ("#ECF7F0", "#BFE3CD", "#14213D"),
-    "pdf": ("#FFF7E6", "#F0CF8E", "#14213D"),
-    "image": ("#F4EEFC", "#D9C6F5", "#14213D"),
-    "audio": ("#F1F2F4", "#CBD2DC", "#14213D"),
-    "signal": ("#FDECEA", "#E8A39B", "#7A1A12"),
-    "clause": ("#EEF1FB", "#2447C2", "#171717"),
+    "claim": ("#151833", "#151833", "#FFFFFF"),
+    "file": ("#FFFFFF", "#ADB5D1", "#151833"),
+    "form": ("#F1F3FF", "#C5CEF1", "#151833"),
+    "contract": ("#E6F0E8", "#DEE4E3", "#151833"),
+    "pdf": ("#FCF5E9", "#F5E7C8", "#151833"),
+    "image": ("#FAFBFF", "#DCE1FF", "#151833"),
+    "audio": ("#F7F8FB", "#ADB1C3", "#151833"),
+    "signal": ("#FFF0F1", "#EEBFC5", "#872E27"),
+    "clause": ("#EEF1FF", "#00008F", "#151833"),
 }
 SOURCE_LABELS = {"form": "Formulaire", "contract": "Contrat / police", "pdf": "Devis", "image": "Image", "audio": "Audio"}
 NODE_W, NODE_H, COL_GAP, ROW_GAP = 186, 56, 46, 12
@@ -235,9 +235,9 @@ def graph_html(case: dict[str, Any], cited_only: bool = False, height: int = 640
         if b["col"] <= a["col"]:  # same column (rare): route around
             x2 = b["x"] + NODE_W
         mid = (x1 + x2) / 2
-        style = {"plain": 'stroke="#C4C4C8" stroke-width="1.3"',
-                 "dotted": 'stroke="#8FA0D8" stroke-width="1.3" stroke-dasharray="2 4"',
-                 "contradiction": 'stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="6 4"',
+        style = {"plain": 'stroke="#ADB5D1" stroke-width="1.3"',
+                 "dotted": 'stroke="#C5CEF1" stroke-width="1.3" stroke-dasharray="2 4"',
+                 "contradiction": 'stroke="#89202C" stroke-width="1.8" stroke-dasharray="6 4"',
                  "decision": f'stroke="{model["decision_color"]}" stroke-width="2.6"'}[e["kind"]]
         marker = ' marker-end="url(#arr-red)"' if e["kind"] == "contradiction" else ' marker-end="url(#arr)"'
         svg.append(f'<path class="edge {e["kind"]}" data-a="{_esc(e["from"])}" data-b="{_esc(e["to"])}" '
@@ -245,16 +245,16 @@ def graph_html(case: dict[str, Any], cited_only: bool = False, height: int = 640
                    + ("<title>contradiction</title>" if e["kind"] == "contradiction" else "") + "</path>")
     for n in nodes:
         if n["kind"] == "decision":
-            fill = stroke = n.get("color") or "#5F6B7A"
+            fill = stroke = n.get("color") or "#53596C"
             ink = "#FFFFFF"
         else:
             fill, stroke, ink = KIND_STYLE.get(n["kind"], KIND_STYLE["audio"])
         if n.get("cited"):
-            stroke = "#15803D"
+            stroke = "#245337"
         width_px = 2.4 if n.get("cited") or n["kind"] in {"decision", "clause"} else 1.2
         dash = ' stroke-dasharray="5 3"' if n["kind"] == "signal" else ""
         rx = 4 if n["kind"] == "file" else 10
-        badge = ('<circle cx="{0}" cy="{1}" r="8" fill="#15803D"/><path d="M{2},{1} l3,3 l5,-6" stroke="#fff" '
+        badge = ('<circle cx="{0}" cy="{1}" r="8" fill="#245337"/><path d="M{2},{1} l3,3 l5,-6" stroke="#fff" '
                  'stroke-width="1.8" fill="none"/>').format(n["x"] + NODE_W - 2, n["y"] + 2, n["x"] + NODE_W - 6) \
             if n.get("cited") and n["kind"] != "clause" else ""
         svg.append(
@@ -272,29 +272,29 @@ def graph_html(case: dict[str, Any], cited_only: bool = False, height: int = 640
 
 
 _TEMPLATE = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#171717;background:#FFFFFF}
-#wrap{position:relative;height:%HEIGHT%px;border:1px solid rgba(23,23,23,.08);border-radius:12px;overflow:hidden;
-background:#FAFAFA}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#151833;background:#FFFFFF}
+#wrap{position:relative;height:%HEIGHT%px;border:1px solid rgba(21,24,51,.08);border-radius:12px;overflow:hidden;
+background:#F6F7FB}
 svg{width:100%;height:100%;cursor:grab;user-select:none}svg.drag{cursor:grabbing}
-.colhead{font-size:12px;font-weight:400;fill:#737373}
+.colhead{font-size:12px;font-weight:400;fill:#53596C}
 .lbl{font-size:11px;line-height:1.3;overflow:hidden;height:100%}.lbl b{display:block;font-size:11.5px;white-space:nowrap;
 overflow:hidden;text-overflow:ellipsis}.lbl span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
 overflow:hidden;opacity:.8}
 .node{cursor:pointer;transition:opacity .15s}.node:hover rect,.node.sel rect{filter:drop-shadow(0 2px 6px rgba(0,0,0,.10))}
-.node:focus{outline:none}.node:focus-visible rect{stroke:#2447C2;stroke-width:2.6}
-.edge{transition:opacity .15s}.dim{opacity:.13}.hit rect{stroke:#2447C2!important;stroke-width:2.6!important}
+.node:focus{outline:none}.node:focus-visible rect{stroke:#00008F;stroke-width:2.6}
+.edge{transition:opacity .15s}.dim{opacity:.13}.hit rect{stroke:#00008F!important;stroke-width:2.6!important}
 #tools{position:absolute;bottom:10px;right:10px;display:flex;gap:6px}
-#tools button,#tools input{font:inherit;font-size:12px;border:1px solid rgba(23,23,23,.14);background:#fff;border-radius:8px;padding:4px 8px;color:#171717}
-#tools button{cursor:pointer;font-weight:500;transition:background-color .15s}#tools button:hover{background:#F4F4F5}#tools input{width:170px}
+#tools button,#tools input{font:inherit;font-size:12px;border:1px solid rgba(21,24,51,.14);background:#fff;border-radius:8px;padding:4px 8px;color:#151833}
+#tools button{cursor:pointer;font-weight:500;transition:background-color .15s}#tools button:hover{background:#F7F8FC}#tools input{width:170px}
 #panel{position:absolute;top:10px;right:10px;width:300px;max-height:calc(100% - 64px);overflow:auto;background:#fff;
-border:1px solid rgba(23,23,23,.08);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:16px;display:none;font-size:12.5px}
-#panel h3{margin:0 0 2px 0;font-size:14px}#panel .k{font-size:12px;color:#737373;font-weight:400}
-#panel p{margin:8px 0;line-height:1.45;color:#525252}#panel dl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;margin:8px 0 0 0}
-#panel dt{color:#737373}#panel dd{margin:0;word-break:break-word}#close{float:right;border:none;background:none;font-size:16px;cursor:pointer;color:#737373}
-#hint{position:absolute;left:12px;bottom:12px;font-size:12px;color:#737373;background:rgba(255,255,255,.9);padding:4px 8px;border-radius:8px}
+border:1px solid rgba(21,24,51,.08);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:16px;display:none;font-size:12.5px}
+#panel h3{margin:0 0 2px 0;font-size:14px}#panel .k{font-size:12px;color:#53596C;font-weight:400}
+#panel p{margin:8px 0;line-height:1.45;color:#41465C}#panel dl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;margin:8px 0 0 0}
+#panel dt{color:#53596C}#panel dd{margin:0;word-break:break-word}#close{float:right;border:none;background:none;font-size:16px;cursor:pointer;color:#53596C}
+#hint{position:absolute;left:12px;bottom:12px;font-size:12px;color:#53596C;background:rgba(255,255,255,.9);padding:4px 8px;border-radius:8px}
 </style></head><body><div id="wrap"><svg id="g" viewBox="0 0 %W% %H%" preserveAspectRatio="xMidYMid meet"><defs>
-<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#A3A3A8"/></marker>
-<marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#B91C1C"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#ADB1C3"/></marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#89202C"/></marker>
 </defs><g id="vp">%SVG%</g></svg>
 <div id="tools"><input id="q" placeholder="Chercher" aria-label="Chercher une preuve"><button id="zin" title="Zoomer">+</button>
 <button id="zout" title="Dézoomer">−</button><button id="fit">Recentrer</button></div>

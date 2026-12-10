@@ -119,7 +119,7 @@ def frame(title: str, subtitle: str = "", crumbs: tuple[str, ...] = ()) -> None:
 
 def case_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
     frame_ = pd.DataFrame(rows)
-    for column in ("Risque /100", "Confiance", "Latence (ms)"):
+    for column in ("Risque /100",):
         if column in frame_:
             frame_[column] = pd.to_numeric(frame_[column], errors="coerce")
     return frame_
@@ -131,7 +131,7 @@ def chart(spec: alt.TopLevelMixin) -> alt.TopLevelMixin:
     return (spec.configure_view(strokeWidth=0)
             .configure_axis(grid=False, domainColor=theme.LINE, tickColor=theme.LINE, labelColor=theme.MUTED,
                             titleColor=theme.MUTED, labelFont=font, titleFont=font, titleFontWeight=400,
-                            labelFontSize=12, titleFontSize=12, gridColor="#EFEFEF")
+                            labelFontSize=12, titleFontSize=12, gridColor="#E9EBF5")
             .configure_legend(labelFont=font, titleFont=font, labelColor=theme.INK, titleColor=theme.MUTED,
                               symbolType="circle", labelFontSize=12)
             .configure_text(font=font))
@@ -219,9 +219,7 @@ def page_dashboard() -> None:
                 case_frame(rows).drop(columns=["key", "Décision", "Route"]), hide_index=True, width="stretch",
                 on_select="rerun", selection_mode="single-row", height=min(420, 38 + 35 * len(rows)),
                 column_config={
-                    "Risque /100": st.column_config.ProgressColumn("Risque /100", min_value=0, max_value=100, format="%d"),
-                    "Latence (ms)": st.column_config.NumberColumn("Latence", format="%.0f ms"),
-                    "Confiance": st.column_config.NumberColumn("Confiance", format="%.2f")})
+                    "Risque /100": st.column_config.ProgressColumn("Risque /100", min_value=0, max_value=100, format="%d")})
             if event.selection.rows:
                 open_case(rows[event.selection.rows[0]]["key"])
         else:
@@ -254,7 +252,7 @@ def _decisions_by_dataset(cases: list[dict[str, Any]]) -> None:
     bars = alt.Chart(data).mark_bar(height=28, stroke="#FFFFFF", strokeWidth=1.5).encode(
         y=alt.Y("Jeu:N", sort=order, title=None, axis=alt.Axis(labelLimit=220, labelPadding=12, ticks=False,
                                                                  domain=False)),
-        x=alt.X("Dossiers:Q", title=None, stack="zero", axis=alt.Axis(grid=True, gridColor="#EFEFEF",
+        x=alt.X("Dossiers:Q", title=None, stack="zero", axis=alt.Axis(grid=True, gridColor="#E9EBF5",
                                                                       tickMinStep=1, domain=False, ticks=False)),
         color=alt.Color("Statut:N", scale=status_scale(),
                         legend=alt.Legend(title=None, orient="bottom", direction="horizontal", columns=3, symbolSize=80,
@@ -273,7 +271,7 @@ def _stage_ranks(cases: list[dict[str, Any]]) -> None:
         return
     means = pd.DataFrame(rows).groupby("Étape")["ms"].mean().sort_values(ascending=False)
     html(theme.ranked_bars([(label, float(v), f"{v:.0f} ms") for label, v in means.items()]))
-    st.caption("Les images dominent : le premier passage charge YOLO")
+    st.caption("Les images dominent : le premier passage charge le détecteur YOLO.")
 
 
 # New claim ----------------------------------------------------------------------
@@ -309,7 +307,8 @@ def page_new_claim() -> None:
             estimate = st.file_uploader("Devis de réparation (TXT, PDF ou scan JPG/PNG)", type=list(ESTIMATE_TYPES),
                                         key="nc_estimate")
             selected = next((p for p in policies if p["policy_id"] == policy), {})
-            st.caption(f"Contrat valable du {selected.get('effective_from')} au {selected.get('effective_to')}")
+            st.caption(f"Contrat valable du {views.fr_date(selected.get('effective_from'))} "
+                       f"au {views.fr_date(selected.get('effective_to'))}")
         with side:
             with st.container(border=True):
                 checks = {
@@ -322,8 +321,8 @@ def page_new_claim() -> None:
                 ready = sum(checks.values())
                 html(theme.section("Contrôles avant envoi", f'<span class="vc-muted">{ready}/{len(checks)}</span>'))
                 html("".join(f'<div class="vc-model"><span class="vc-mdot {"on" if ok else "off"}"></span>'
-                             f'<span>{theme.esc(name)}</span><span class="vc-mstate">{"conforme" if ok else "à compléter"}'
-                             "</span></div>" for name, ok in checks.items()))
+                             f'<span>{theme.esc(name)}</span>{theme.pill("Conforme" if ok else "À compléter", "ok" if ok else "warn")}'
+                             "</div>" for name, ok in checks.items()))
                 st.caption("Une pièce manquante n'empêche pas l'envoi : le dossier part en revue humaine (clause C-03).")
                 send = st.button("Envoyer et analyser", type="primary", width="stretch", key="nc_send",
                                  disabled=not (description.strip() and amount > 0))
@@ -553,7 +552,8 @@ def _tab_fraud(case: dict[str, Any]) -> None:
         html('<div style="display:flex;justify-content:center">'
              + theme.ring(None if score is None else score / 100, theme.risk_color(score),
                           "—" if score is None else str(score), "sur 100", 150) + "</div>")
-        consistency = (case.get("consistency") or {}).get("status", "—")
+        status = (case.get("consistency") or {}).get("status")
+        consistency = views.CONSISTENCY_LABELS.get(status, status or "—")
         html(theme.key_values([("Cohérence", consistency), ("Signaux", len(case.get("conflicts", []))),
                                ("Route", views.ROUTE_LABELS[views.route(case)])]))
         st.caption("Poids : contradiction de date ou de montant 0,5 ; photo réutilisée à l'identique 1,0 ; "
@@ -763,8 +763,8 @@ def page_evaluation() -> None:
         with right, st.container(border=True):
             rows = evaluation.final_case_rows(final)
             errors = [r for r in rows if r["Contrôles en échec"] != "—"]
-            html(theme.section("Erreurs", f'<span class="vc-muted">{len(errors)} dossier(s)</span>'))
-            st.caption("Le niveau de risque affiché est « medium » alors que le label attend « high ». La route vers la "
+            html(theme.section("Erreurs", f'<span class="vc-muted">{len(errors)} dossier{"s" if len(errors) > 1 else ""}</span>'))
+            st.caption("Le moteur affiche un risque « Moyenne » là où le label attend « Élevée ». La route vers la "
                        "revue fraude est juste : c'est une erreur connue du moteur.")
             st.dataframe(pd.DataFrame(errors)[["Dossier", "Route obtenue", "Risque attendu", "Risque obtenu",
                                                "Contrôles en échec"]], hide_index=True, width="stretch")
@@ -785,8 +785,8 @@ def page_evaluation() -> None:
                                         "Corrects": f"{s['correct']}/{s['claims']}",
                                         "Taux de revue": f"{100 * s['review_rate']:.0f} %",
                                         "Citations valides": f"{s['citations_valid']}/{s['decisions']}",
-                                        "Latence moyenne (ms)": s["latency_mean_ms"],
-                                        "Latence p95 (ms)": s["latency_p95_ms"]}
+                                        "Latence moyenne": views.ms(s["latency_mean_ms"]),
+                                        "Latence p95": views.ms(s["latency_p95_ms"])}
                                        for s in regression["sets"].values()]), hide_index=True, width="stretch")
             if regression["errors"]:
                 st.dataframe(pd.DataFrame(regression["errors"]), hide_index=True, width="stretch")
@@ -802,11 +802,13 @@ def _confusion_chart(final: dict[str, Any]) -> None:
              for expected, row in final["route_confusion_expected_by_actual"].items() for actual, n in row.items()]
     data = pd.DataFrame(cells)
     order = [v for v in short.values() if v in set(data["Attendu"]) | set(data["Obtenu"])]
-    base = alt.Chart(data).encode(x=alt.X("Obtenu:N", sort=order, title="route obtenue", axis=alt.Axis(labelAngle=0)),
+    base = alt.Chart(data).encode(x=alt.X("Obtenu:N", sort=order, title="route obtenue", axis=alt.Axis(labelAngle=0, labelOverlap=False,
+                                                           labelExpr="datum.label == 'Automatique' ? 'Auto.' : datum.label")),
                                   y=alt.Y("Attendu:N", sort=order, title="route attendue"))
     heat = base.mark_rect(cornerRadius=6).encode(
         color=alt.Color("Dossiers:Q", scale=alt.Scale(domain=[0, int(data["Dossiers"].max())],
-                                                       range=["#DCE6FF", theme.ACCENT]), legend=None),
+                                                       range=["#DCE1FF", theme.ACCENT], interpolate="rgb"),
+                        legend=None),
         tooltip=["Attendu", "Obtenu", "Dossiers"])
     text = base.mark_text(fontSize=16, fontWeight=500).encode(
         text="Dossiers:Q", color=alt.condition(alt.datum.Dossiers >= 0.5 * int(data["Dossiers"].max()),
