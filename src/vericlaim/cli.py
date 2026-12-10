@@ -18,18 +18,23 @@ def main(argv: Sequence[str] | None = None) -> int:
     run.add_argument("claim_ids", nargs="*", help="claim IDs to process (default: all)")
     run.add_argument("--data-root", type=Path, default=Path("data"))
     run.add_argument("--out", type=Path, default=Path("results/run"))
+    web = commands.add_parser("web", help="open the local claim review interface")
+    web.add_argument("--port", type=int, default=8000)
     args = parser.parse_args(argv)
     if args.command == "run":
         return _run(args)
+    if args.command == "web":
+        from .web import serve
+
+        return serve(args.port)
     parser.print_help()
     return 0
 
 
 def _run(args: Namespace) -> int:
-    from .decision.adjudicate import decide_claim
     from .evidence.intake import load_claim_ids
     from .evidence.models import EvidenceError
-    from .evidence.store import build_evidence_store
+    from .pipeline import analyze_claim
 
     dataset = args.data_root / "synthetic-dataset"
     claims_path = dataset / "claims.json"
@@ -52,22 +57,8 @@ def _run(args: Namespace) -> int:
     exit_code = 0
 
     for claim_id in claim_ids:
-        handoff = build_evidence_store(
-            claim_id,
-            claims_path,
-            dataset / "policies.json",
-            dataset / "contracts" / "auto-policy-synthetic.md",
-            Path("contracts/evidence-store.schema.json"),
-            args.data_root,
-        )
-        decision = decide_claim(handoff)
-        if decision is None:
-            status = handoff.get("processing_status", "completed")
-            decision = {
-                "claim_id": claim_id,
-                "processing_status": status if status != "completed" else "no_decision",
-                "error_message": handoff.get("error_message", "No supported decision with valid citations."),
-            }
+        handoff, decision = analyze_claim(claim_id, args.data_root)
+        if "route" not in decision:
             exit_code = 2
 
         for directory, payload in ((evidence_dir, handoff), (decision_dir, decision)):
