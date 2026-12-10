@@ -10,7 +10,7 @@ from typing import Any
 DECISION_LABELS = {"covered": "Couvert", "not_covered": "Non couvert", "undetermined": "Indéterminé", None: "Sans décision"}
 ROUTE_LABELS = {"automatic": "Automatique", "human_review": "Revue humaine", "fraud_review": "Revue fraude",
                 None: "Traitement manuel"}
-ROUTE_COLORS = {"automatic": "#157F4C", "human_review": "#9A5B00", "fraud_review": "#B42318", None: "#5F6B7A"}
+ROUTE_COLORS = {"automatic": "#245337", "human_review": "#714F17", "fraud_review": "#89202C", None: "#53596C"}
 SEVERITY_LABELS = {"high": "Élevée", "medium": "Moyenne", "low": "Faible", "info": "Information"}
 STAGE_ICONS = {"ok": "✅", "warning": "⚠️", "error": "❌", "skipped": "⏭️"}
 DATASET_SHORT = {"officiel": "Officiel", "validation": "Validation", "test": "Test", "perturb": "Perturbation",
@@ -50,6 +50,28 @@ def euros(value: Any) -> str:
     return (text[:-3] if text.endswith(",00") else text) + " €"
 
 
+def decimal(value: Any, digits: int = 2) -> str:
+    """French decimal with a comma, a dash when the value is missing."""
+    return "—" if value is None else f"{float(value):.{digits}f}".replace(".", ",")
+
+
+def ms(value: Any) -> str:
+    """A duration in whole milliseconds with a thin space every three digits: 14 434 ms."""
+    return "—" if value is None else f"{float(value):,.0f}".replace(",", "\u202f") + " ms"
+
+
+ACTORS = {"pipeline": "Moteur"}
+
+
+def fr_date(value: Any) -> str:
+    """2026-01-01 → 01/01/2026; anything else is shown as it is."""
+    text = "" if value is None else str(value)
+    parts = text[:10].split("-")
+    return "/".join(reversed(parts)) if len(parts) == 3 and len(text) >= 10 else (text or "—")
+CONSISTENCY_LABELS = {"consistent": "Cohérent", "inconsistent": "Contradictions relevées",
+                      "ambiguous": "À vérifier"}
+
+
 def case_row(case: dict[str, Any], review: dict[str, Any] | None = None) -> dict[str, Any]:
     decision = case.get("decision") or {}
     return {
@@ -59,8 +81,8 @@ def case_row(case: dict[str, Any], review: dict[str, Any] | None = None) -> dict
         "Route": ROUTE_LABELS.get(decision.get("route")),
         "Risque /100": risk_score(case),
         "Montant éligible": euros(decision.get("eligible_amount_eur")) if decision else "—",
-        "Confiance": round(decision["confidence"], 2) if "confidence" in decision else None,
-        "Latence (ms)": case.get("total_ms"),
+        "Confiance": decimal(decision.get("confidence")),
+        "Latence": ms(case.get("total_ms")),
         "Revue": (review or {}).get("action_label", "—" if not needs_review(case) else "En attente"),
         "key": case["key"],
     }
@@ -288,12 +310,12 @@ def audit_rows(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
             score = e.get("fraud_score")
             detail = (f"{DECISION_LABELS.get(e.get('coverage_decision'))} · {ROUTE_LABELS.get(e.get('route'))}"
                       + (f" · risque {round(100 * score)}/100" if score is not None else "")
-                      + f" · {e.get('total_ms')} ms")
+                      + f" · {ms(e.get('total_ms'))}")
         elif e.get("event") == "submission":
             detail = f"{e.get('files')} pièce(s) jointe(s)"
         else:
             detail = e.get("raw", "")
         rows.append({"Horodatage (UTC)": e.get("timestamp", ""), "Événement": AUDIT_EVENTS.get(e.get("event"), e.get("event")),
-                     "Dossier": e.get("claim_id") or e.get("case"), "Acteur": e.get("actor", ""), "Détail": detail,
+                     "Dossier": e.get("claim_id") or e.get("case"), "Acteur": ACTORS.get(e.get("actor", ""), e.get("actor", "")), "Détail": detail,
                      "case": e.get("case")})
     return rows

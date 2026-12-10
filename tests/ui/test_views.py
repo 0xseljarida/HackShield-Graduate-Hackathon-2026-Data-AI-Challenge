@@ -75,5 +75,20 @@ class CaseViewTests(unittest.TestCase):
         self.assertIn("Approuvé", rows[0]["Détail"])
 
 
+class FrenchFormatTests(unittest.TestCase):
+    """Numbers on screen use the French format: comma decimals, spaced thousands, day-first dates."""
+
+    def test_formats(self) -> None:
+        self.assertEqual(views.decimal(0.987), "0,99")
+        self.assertEqual(views.decimal(None), "—")
+        self.assertEqual(views.ms(14433.6), "14 434 ms")
+        self.assertEqual(views.fr_date("2026-12-31"), "31/12/2026")
+
+    def test_case_row_has_no_decimal_point(self) -> None:
+        row = views.case_row(case("CLM-SYN-001"))
+        self.assertNotIn(".", row["Confiance"])
+        self.assertTrue(row["Latence"].endswith(" ms"))
+
+
 if __name__ == "__main__":
     unittest.main()

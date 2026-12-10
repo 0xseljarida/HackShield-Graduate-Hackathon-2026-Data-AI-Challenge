@@ -52,6 +52,15 @@ class ThemeTests(unittest.TestCase):
         self.assertIn("Rien en attente", theme.attention_list(cases, {c["key"]: {} for c in cases}))
 
 
+class ReadingTests(unittest.TestCase):
+    def test_clause_reference_never_breaks(self) -> None:
+        self.assertEqual(theme.nobreak_refs("franchise (C-05)"), "franchise (C‑05)")
+
+    def test_top_level_page_has_no_trail(self) -> None:
+        self.assertNotIn("vc-crumbs", theme.topbar("Tableau de bord"))
+        self.assertIn("vc-crumbs", theme.topbar("Évaluation", crumbs=("Analyse",)))
+
+
 class InteractiveGraphTests(unittest.TestCase):
     def test_graph_has_one_node_per_item_and_red_contradictions(self) -> None:
         model = graph.graph_model(case("CLM-SYN-003"))

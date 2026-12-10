@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="36" viewBox="0 0 200 36">
-  <rect x="2" y="4" width="28" height="28" rx="7" fill="#171717"/>
+  <rect x="2" y="4" width="28" height="28" rx="7" fill="#00008F"/>
   <path d="M16 9.5l6.5 2.6v4.8c0 4-2.6 7-6.5 8.4-3.9-1.4-6.5-4.4-6.5-8.4v-4.8z" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
   <path d="M12.8 17.4l2.3 2.3 4.2-4.6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="40" y="18" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600" fill="#171717">VeriClaim</text>
-  <text x="40" y="31" font-family="Segoe UI, system-ui, sans-serif" font-size="11" fill="#737373">Sinistres auto</text>
+  <text x="40" y="18" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600" fill="#00008F">VeriClaim</text>
+  <text x="40" y="31" font-family="Segoe UI, system-ui, sans-serif" font-size="11" fill="#53596C">Sinistres auto</text>
 </svg>
