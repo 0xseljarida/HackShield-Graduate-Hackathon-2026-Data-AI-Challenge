@@ -36,6 +36,30 @@ class MissingEstimateTest(TestCase):
         self.assertIsNone(decide_claim(self.store))
 
 
+class InventedCitationTest(TestCase):
+    """The arbiter output is rejected when it cites an evidence_id absent from the EvidenceStore."""
+
+    def setUp(self) -> None:
+        fixture = Path(__file__).parent / "fixtures" / "CLM-SYN-001.json"
+        self.store = json.loads(fixture.read_text(encoding="utf-8"))
+
+    def test_decision_citing_an_unknown_evidence_is_rejected(self) -> None:
+        from unittest.mock import patch
+
+        from vericlaim.decision import adjudicate
+
+        real = adjudicate._adjudicate
+
+        def invent(completed):
+            decision = real(completed)
+            decision["citations"].append("ev-invented-by-a-model")
+            return decision
+
+        self.assertIsNotNone(decide_claim(json.loads(json.dumps(self.store))))
+        with patch.object(adjudicate, "_adjudicate", invent):
+            self.assertIsNone(decide_claim(self.store))
+
+
 class MechanicalExclusionTest(TestCase):
     def setUp(self) -> None:
         fixture = Path(__file__).parent / "fixtures" / "CLM-SYN-004.json"
