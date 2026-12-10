@@ -5,12 +5,15 @@
 <script src="/intake.js" defer></script></head><body>
 <header class="topbar"><div class="shell nav"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>VeriClaim</a><a class="back" href="/">Mes dossiers</a></div></header>
 <main class="shell intake-layout">
-<aside class="intake-aside">
-<a class="back" href="/">← Mes dossiers</a>
+<header class="intake-heading">
 <h1>Déclarer un sinistre</h1>
-<p>Décrivez l’incident, renseignez votre police et joignez les pièces disponibles.</p>
-<nav aria-label="Sections de la déclaration"><a href="#incident">01 <b>Incident</b></a><a href="#police">02 <b>Police d’assurance</b></a><a href="#pieces">03 <b>Pièces justificatives</b></a></nav>
-</aside>
+<p>Renseignez votre déclaration, puis ajoutez vos justificatifs.</p>
+</header>
+<nav class="steps" aria-label="Étapes de la déclaration">
+<button data-step="0" type="button"><span>1</span> Incident</button>
+<button data-step="1" type="button"><span>2</span> Police</button>
+<button data-step="2" type="button"><span>3</span> Justificatifs</button>
+</nav>
 <form id="intake-form" class="intake-form" enctype="multipart/form-data">
 <section id="incident"><h2>Incident</h2>
 <details class="import-box"><summary>Importer une déclaration déjà remplie</summary>
@@ -31,5 +34,5 @@
 <section id="pieces"><h2>Pièces justificatives</h2><p>Joignez les fichiers disponibles. Une pièce manquante peut entraîner une demande de complément.</p>
 <div class="file-field"><label for="estimate">Devis de réparation</label><small id="estimate-help">PDF, texte ou scan JPEG / PNG · 5 Mio maximum</small><input id="estimate" name="estimate" type="file" accept=".pdf,.txt,.jpg,.jpeg,.png" aria-describedby="estimate-help"></div>
 <div class="file-field"><label for="photos">Photos des dommages</label><small id="photo-help">Jusqu’à quatre photos JPEG ou PNG · 5 Mio par photo</small><input id="photos" name="photos" type="file" multiple accept="image/jpeg,image/png" aria-describedby="photo-help"><div id="previews"></div></div>
-</section><div class="intake-submit"><p class="action-help">Les dossiers sont conservés sur cet ordinateur.</p><button class="primary" type="submit">Enregistrer et analyser</button></div>
+</section><div class="intake-submit"><button class="back step-back" type="button">Retour</button><button class="primary step-next" type="button">Continuer →</button><button class="primary" type="submit">Enregistrer et analyser</button></div>
 <p id="intake-status" role="status" aria-live="polite"></p></form></main></body></html>
