@@ -13,3 +13,6 @@ vericlaim = "vericlaim.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+vericlaim = ["frontend/*.html", "frontend/*.css", "frontend/*.js"]
