@@ -16,6 +16,17 @@ vericlaim run
 
 Cette commande traite les quatre dossiers officiels et écrit les preuves dans `results/run/evidence/` et les décisions dans `results/run/decisions/`. Pour traiter un seul dossier, utilisez `vericlaim run CLM-SYN-001`. L’option `--out` permet de choisir un autre dossier de sortie. Le [schéma du flux](PIPELINE.md) décrit les étapes.
 
+### Interface utilisateur
+
+Une interface Streamlit en français permet de suivre le même pipeline à l'écran. Elle tourne entièrement en local, sans API externe ni base de données :
+
+```text
+python -m pip install -r requirements-ui.txt
+vericlaim ui
+```
+
+L'interface s'ouvre sur http://localhost:8501. Le [guide de l'interface](src/vericlaim/ui/README.md) décrit les écrans et leurs limites.
+
 1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
 2. Prendre connaissance du contrat [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
 3. Executer la chaine sur [data/sample-claim](data/sample-claim/).

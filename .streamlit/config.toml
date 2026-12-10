@@ -1,0 +1,27 @@
+[theme]
+base = "light"
+primaryColor = "#2447C2"
+backgroundColor = "#FAFAFA"
+secondaryBackgroundColor = "#F4F4F5"
+textColor = "#171717"
+font = "sans-serif"
+baseRadius = "8px"
+borderColor = "#E5E5E5"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#F4F4F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#525252"
+borderColor = "#E5E5E5"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+maxUploadSize = 20
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = true
