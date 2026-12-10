@@ -1,0 +1,633 @@
+{
+  "generated_at_utc": "2026-12-10T11:23:41+00:00",
+  "sets": [
+    "officiel",
+    "validation",
+    "test",
+    "perturb"
+  ],
+  "final_set_used": false,
+  "reference_date": "2026-12-09",
+  "per_set": {
+    "officiel": {
+      "claims": 4,
+      "decisions": 4,
+      "supported": 4
+    },
+    "validation": {
+      "claims": 20,
+      "decisions": 20,
+      "supported": 20
+    },
+    "test": {
+      "claims": 30,
+      "decisions": 30,
+      "supported": 30
+    },
+    "perturb": {
+      "claims": 21,
+      "decisions": 16,
+      "supported": 16
+    }
+  },
+  "citation_support_rate": 1.0,
+  "stages": {
+    "validation": {
+      "label": "Validation du dossier et des pièces",
+      "runs": 75,
+      "ok": 56,
+      "warning": 14,
+      "error": 5,
+      "error_rate": 0.0667
+    },
+    "form": {
+      "label": "Formulaire et police",
+      "runs": 75,
+      "ok": 70,
+      "skipped": 5,
+      "error_rate": 0.0
+    },
+    "estimate": {
+      "label": "Devis (texte, PDF, OCR)",
+      "runs": 75,
+      "ok": 61,
+      "warning": 9,
+      "skipped": 5,
+      "error_rate": 0.0
+    },
+    "images": {
+      "label": "Images (SVG, YOLO VehiDE)",
+      "runs": 75,
+      "ok": 68,
+      "skipped": 5,
+      "warning": 2,
+      "error_rate": 0.0
+    },
+    "clauses": {
+      "label": "Clauses du contrat (BM25)",
+      "runs": 75,
+      "ok": 70,
+      "skipped": 5,
+      "error_rate": 0.0
+    },
+    "reuse": {
+      "label": "Réutilisation de pièces",
+      "runs": 75,
+      "ok": 70,
+      "skipped": 5,
+      "error_rate": 0.0
+    },
+    "store": {
+      "label": "EvidenceStore (schéma JSON)",
+      "runs": 75,
+      "ok": 70,
+      "skipped": 5,
+      "error_rate": 0.0
+    },
+    "fraud": {
+      "label": "Signaux de fraude et cohérence",
+      "runs": 75,
+      "ok": 53,
+      "warning": 17,
+      "skipped": 5,
+      "error_rate": 0.0
+    },
+    "decision": {
+      "label": "Décision (arbitre aveugle)",
+      "runs": 75,
+      "ok": 70,
+      "skipped": 5,
+      "error_rate": 0.0
+    },
+    "citations": {
+      "label": "Vérification des citations",
+      "runs": 75,
+      "ok": 70,
+      "skipped": 5,
+      "error_rate": 0.0
+    }
+  },
+  "unsupported": [],
+  "rows": [
+    {
+      "set": "officiel",
+      "claim_id": "CLM-SYN-001",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "officiel",
+      "claim_id": "CLM-SYN-002",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "officiel",
+      "claim_id": "CLM-SYN-003",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "officiel",
+      "claim_id": "CLM-SYN-004",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-001",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-002",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-003",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-004",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-005",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-006",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-007",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-008",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-009",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-010",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-011",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-012",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-013",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-014",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-015",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-016",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-017",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-018",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-019",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "validation",
+      "claim_id": "CLM-VAL-020",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-001",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-002",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-003",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-004",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-005",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-006",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-007",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-008",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-009",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-010",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-011",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-012",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-013",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-014",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-015",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-016",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-017",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-018",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-019",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-020",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-021",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-022",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-023",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-024",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-025",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-026",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-027",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-028",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-029",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "test",
+      "claim_id": "CLM-TST-030",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-01",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-02",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-03",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-04",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-05",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-06",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-07",
+      "route": null,
+      "processing_status": "invalid_input"
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-08",
+      "route": null,
+      "processing_status": "low_quality"
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-09",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-10",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-11",
+      "route": "fraud_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-12",
+      "route": null,
+      "processing_status": "invalid_input"
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-13",
+      "route": null,
+      "processing_status": "invalid_input"
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-14",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-15",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-16",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-17",
+      "route": "human_review",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-18",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-19",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-20",
+      "route": "automatic",
+      "supported": true,
+      "reason": null
+    },
+    {
+      "set": "perturb",
+      "claim_id": "CLM-PRT-21",
+      "route": null,
+      "processing_status": "invalid_input"
+    }
+  ]
+}

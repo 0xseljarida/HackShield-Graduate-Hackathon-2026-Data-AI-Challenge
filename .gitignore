@@ -26,3 +26,7 @@ results/vision/examples/
 /data/local-claims/
 
 /src/vericlaim/frontend/dist/
+
+# Streamlit back-office: local state (cases, audit log, screenshots) and claims typed in the form
+/results/ui/
+/data/ui-inbox/
