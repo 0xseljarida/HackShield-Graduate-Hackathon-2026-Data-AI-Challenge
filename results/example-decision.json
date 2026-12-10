@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "coverage_decision": "covered",
+  "route": "automatic",
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-form-incident-date",
+    "ev-form-policy-id",
+    "ev-policy-period",
+    "ev-policy-coverage",
+    "ev-policy-deductible",
+    "ev-estimate-amount",
+    "ev-clause-c-01",
+    "ev-clause-c-05"
+  ],
+  "clause_ids": [
+    "C-01",
+    "C-05"
+  ],
+  "fraud_risk": "low",
+  "fraud_score": 0.0,
+  "fraud_signals": [],
+  "explanation": "The active policy covers the collision. The repair estimate is reduced by the deductible.",
+  "confidence": 0.99,
+  "needs_human_review": false
+}
