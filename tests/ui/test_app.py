@@ -52,7 +52,7 @@ class AppSmokeTests(unittest.TestCase):
         at = self.run_page("page_case", "officiel__CLM-SYN-003")
         text = " ".join(m.value for m in at.markdown)
         self.assertIn("Revue fraude", text)
-        self.assertIn("jamais une preuve de fraude", text)
+        self.assertIn("ne constitue pas une preuve de fraude", text)
 
     def test_review_form_requires_a_comment(self) -> None:
         self.run_page("page_dashboard")

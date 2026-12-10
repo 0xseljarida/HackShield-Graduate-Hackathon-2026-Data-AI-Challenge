@@ -131,6 +131,16 @@ Ce qui a changé :
 5. **Contrôles avant envoi.** Chaque contrôle porte un statut aligné à droite (« Conforme » vert, « À compléter » ambre) au lieu d'un mot collé au libellé.
 6. **Détails.** « C‑05 » ne se coupe plus en fin de ligne ; un score de 0 n'affiche plus de point dans la jauge ; la matrice de confusion montre ses trois colonnes ; les filtres du journal sont en bleu clair et non en bleu plein ; « présentes dans le store » devient « retrouvées dans les preuves ».
 
+## Troisième passe : ton professionnel et ui-ux-pro-max
+
+Demande : réduire les formulations défavorables et adopter le ton d'un outil métier d'assureur. Référence : le skill ui-ux-pro-max (nextlevelbuilder/ui-ux-pro-max-skill), lu dans un dossier temporaire ; ses scripts n'ont pas été exécutés, seules ses règles et sa fiche « Insurance Platform » (sobriété, confiance, traçabilité) ont servi.
+
+- Textes : suppression des notes techniques brutes (chemins de fichiers, « EvidenceStore », BM25, SHA-256, variables d'environnement, « sans LLM »), des excuses (« erreur connue », « pas encore lancée sur ce poste ») et des répétitions. Sous-titres de page réécrits en phrases courtes au vocabulaire métier (dossier, gestionnaire, garantie, traçabilité).
+- Honnêteté conservée : revue humaine, revue fraude, avertissement sur le score de risque, écart de niveau de risque sur six dossiers, commentaire obligatoire et coût d'API nul restent affichés.
+- Formulaires : champ obligatoire signalé dans le libellé (« Gestionnaire (obligatoire) »), comme le recommande la règle « Required Indicators ».
+- Contraste : numéros de ligne du devis passés de #ADB1C3 (2,2:1) à l'encre tertiaire (≥ 4,5:1), règle « Contrast 4.5:1 ».
+- La note sur les jeux de régression passe du ton « avertissement » au ton informatif : ce n'est pas une alerte.
+
 ## Respect de la marque
 
 Pas de logo AXA, ni nom de marque déposée en élément graphique. La palette (#00008F, #FF1721) vient du front end de l'équipe ; elle reste proche de la charte d'un assureur réel, à vérifier avant tout rendu public. L'interface affiche « Prototype · hors production » et « Hackathon AXA HackShield 2026 » comme simple mention de contexte.

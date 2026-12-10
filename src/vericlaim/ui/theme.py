@@ -241,7 +241,7 @@ def hero(case: dict[str, Any]) -> str:
     check = case.get("citation_check", {})
     facts = [("Montant éligible", amount, "franchise déduite"),
              ("Risque", "—" if score is None else f"{score}/100", "indicateur, pas une preuve"),
-             ("Confiance", number(decision.get("confidence")), "preuve citée la plus faible"),
+             ("Confiance", number(decision.get("confidence")), "minimum des preuves citées"),
              ("Citations vérifiées", f"{check.get('existing', 0)}/{check.get('cited', 0)}", "retrouvées dans les preuves")]
     cells = "".join(f'<div class="vc-fact"><div class="vc-klabel">{esc(l)}</div><div class="vc-fact-v">{esc(v)}</div>'
                     f'<div class="vc-kctx">{esc(c)}</div></div>' for l, v, c in facts)
@@ -386,7 +386,7 @@ def model_list(status: dict[str, tuple[bool, str]]) -> str:
     rows = "".join(f'<div class="vc-model">{dot("ok" if ok else "warn")}<span>{esc(name)}</span>'
                    f'<span class="vc-meta">{esc(text)}</span></div>' for name, (ok, text) in status.items())
     return ('<div class="vc-models">' + rows + f'<div class="vc-model">{dot("ok")}<span>Stockage</span>'
-            '<span class="vc-meta">fichiers JSON locaux</span></div></div>')
+            '<span class="vc-meta">local, horodaté</span></div></div>')
 
 
 def key_values(pairs: list[tuple[str, Any]]) -> str:
@@ -513,7 +513,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]{background:var(--card);border-co
 .vc-paper-body{padding:16px 0;font-family:var(--mono);font-size:13px;color:#15183A;}
 .vc-pline{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;padding:2px 16px;align-items:baseline;}
 .vc-pline.hit{background:#FCF5E9;}
-.vc-pno{color:#ADB1C3;font-size:11px;text-align:right;}
+.vc-pno{color:var(--ink3);font-size:11px;text-align:right;}
 .vc-ptext{white-space:pre-wrap;word-break:break-word;}
 .vc-ptext mark{background:#F5E7C8;color:#151833;padding:0 2px;border-radius:2px;}
 .vc-pref{display:flex;gap:8px;align-items:center;}
