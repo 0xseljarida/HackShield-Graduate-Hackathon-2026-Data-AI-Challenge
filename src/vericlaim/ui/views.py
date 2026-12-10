@@ -125,8 +125,10 @@ _SIGNAL_PATTERNS = [
     (re.compile(r"The declared amount \((.+?) EUR\) differs from the repair estimate \((.+?) EUR\)\."),
      "Le montant déclaré ({0} €) s'écarte du devis ({1} €) de plus de 20 %."),
     (re.compile(r"A claim photo matches a photo of earlier claim (\S+) \((.+?) match\)\."),
-     "Une photo du dossier correspond à une photo du dossier antérieur {0} (correspondance {1})."),
+     "Une photo du dossier correspond à une photo du dossier antérieur {0} ({1})."),
 ]
+
+MATCH_TYPES = {"exact": "copie identique", "perceptual": "photo très proche", "near_duplicate": "quasi-doublon"}
 
 
 def signal_fr(reason: str) -> str:
@@ -134,7 +136,7 @@ def signal_fr(reason: str) -> str:
     for pattern, template in _SIGNAL_PATTERNS:
         match = pattern.fullmatch(reason)
         if match:
-            return template.format(*match.groups())
+            return _fill(template, match)
     return reason
 
 
@@ -168,8 +170,15 @@ def explanation_fr(text: str) -> str:
     for english, french in _EXPLANATIONS:
         out = out.replace(english, french)
     for pattern, template in _SIGNAL_PATTERNS:
-        out = pattern.sub(lambda m, t=template: t.format(*m.groups()), out)
+        out = pattern.sub(lambda m, t=template: _fill(t, m), out)
     return out
+
+
+def _fill(template: str, match: re.Match) -> str:
+    groups = list(match.groups())
+    if template.startswith("Une photo"):
+        groups[1] = MATCH_TYPES.get(groups[1], f"correspondance {groups[1]}")
+    return template.format(*groups)
 
 
 def _signal_severity(weight: float) -> str:

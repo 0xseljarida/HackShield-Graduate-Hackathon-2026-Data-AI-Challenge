@@ -78,6 +78,11 @@ class CaseViewTests(unittest.TestCase):
 class FrenchFormatTests(unittest.TestCase):
     """Numbers on screen use the French format: comma decimals, spaced thousands, day-first dates."""
 
+    def test_reused_photo_signal_names_the_match_in_french(self) -> None:
+        reason = "A claim photo matches a photo of earlier claim CLM-SYN-001 (exact match)."
+        self.assertEqual(views.signal_fr(reason), "Une photo du dossier correspond à une photo du dossier "
+                                                  "antérieur CLM-SYN-001 (copie identique).")
+
     def test_formats(self) -> None:
         self.assertEqual(views.decimal(0.987), "0,99")
         self.assertEqual(views.decimal(None), "—")
