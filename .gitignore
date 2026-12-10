@@ -24,3 +24,5 @@ results/vision/examples/
 /results/run/
 
 /data/local-claims/
+
+/src/vericlaim/frontend/dist/

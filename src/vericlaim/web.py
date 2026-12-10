@@ -16,13 +16,8 @@ from .pipeline import analyze_claim, analyze_dataset
 
 DATA_ROOT = Path("data")
 CLAIMS = DATA_ROOT / "synthetic-dataset" / "claims.json"
-ASSETS = {
-    "/": ("index.html", "text/html"),
-    "/new": ("new.html", "text/html"),
-    "/intake.js": ("intake.js", "text/javascript"),
-    "/style.css": ("style.css", "text/css"),
-    "/app.js": ("app.js", "text/javascript"),
-}
+FRONTEND = files("vericlaim").joinpath("frontend", "dist")
+ASSET_TYPES = {"js": "text/javascript", "css": "text/css"}
 
 
 class ClaimReviewHandler(BaseHTTPRequestHandler):
@@ -37,11 +32,24 @@ class ClaimReviewHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = urlsplit(self.path).path
-        if path in ASSETS:
-            name, content_type = ASSETS[path]
-            asset = files("vericlaim").joinpath("frontend", name).read_bytes()
-            self._respond(HTTPStatus.OK, content_type, asset)
+        if path in ("/", "/new"):
+            index = FRONTEND.joinpath("index.html")
+            if not index.is_file():
+                self._respond(
+                    HTTPStatus.SERVICE_UNAVAILABLE, "text/plain",
+                    b"Build VeriClaim first: npm --prefix src/vericlaim/frontend ci && "
+                    b"npm --prefix src/vericlaim/frontend run build",
+                )
+                return
+            self._respond(HTTPStatus.OK, "text/html", index.read_bytes())
             return
+
+        asset = re.fullmatch(r"/assets/([A-Za-z0-9_-]+\.(js|css))", path)
+        if asset:
+            resource = FRONTEND.joinpath("assets", asset[1])
+            if resource.is_file():
+                self._respond(HTTPStatus.OK, ASSET_TYPES[asset[2]], resource.read_bytes())
+                return
 
         download = re.fullmatch(r"/api/files/([^/]+)/([a-z0-9.-]+)", path)
         if download and submissions.ID.fullmatch(download[1]):

@@ -4,54 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#00008f">
-  <title>VeriClaim — Revue des sinistres</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+  <title>VeriClaim — Sinistres automobiles</title>
 </head>
 <body>
-  <header class="topbar">
-    <div class="shell nav">
-      <a class="brand" href="/" aria-label="VeriClaim, accueil"><span class="brand-mark" aria-hidden="true"></span>VeriClaim</a>
-      <nav class="workspace-nav" aria-label="Navigation principale"><a class="back" href="/?examples=1">Exemples</a><a class="primary" href="/new">Déclarer un sinistre</a></nav>
-    </div>
-  </header>
-  <main class="shell">
-    <header class="intro">
-      <h1>Mes dossiers</h1>
-      <p>Sélectionnez un dossier pour vérifier la décision et les preuves qui la justifient.</p>
-    </header>
-    <div class="workspace">
-      <aside class="sidebar" aria-labelledby="cases-heading">
-        <div class="sidebar-heading">
-          <h2 id="cases-heading">Dossiers</h2>
-          <span id="case-count"></span>
-        </div>
-        <div class="filters" role="group" aria-label="Filtrer les dossiers">
-          <button type="button" id="filter-all" aria-pressed="true">Tous</button>
-          <button type="button" id="filter-review" aria-pressed="false" disabled>À examiner</button>
-        </div>
-        <ul class="cases" id="case-list"></ul>
-        <p class="status-message" id="case-empty" hidden>Aucun dossier à examiner.</p>
-      </aside>
-      <article class="panel" aria-labelledby="claim-title">
-        <header class="claim-header">
-          <div>
-            <p class="claim-id" id="claim-id"></p>
-            <h2 id="claim-title">Chargement des dossiers…</h2>
-            <p class="claim-meta" id="claim-meta"></p>
-          </div>
-          <button type="button" id="run" class="primary" disabled>Relancer l’analyse <span aria-hidden="true">↻</span></button>
-        </header>
-        <div class="view-bar" id="view-bar" hidden>
-          <div class="views" role="group" aria-label="Vue du dossier">
-            <button type="button" id="decision-view" aria-pressed="true" aria-controls="result">Décision</button>
-            <button type="button" id="evidence-view" aria-pressed="false" aria-controls="result">Preuves</button>
-          </div>
-          <button type="button" class="export" id="export">Exporter le JSON <span aria-hidden="true">↓</span></button>
-        </div>
-        <div class="result" id="result" aria-live="polite" aria-atomic="false"></div>
-      </article>
-    </div>
-  </main>
+  <div id="root"></div>
+  <script type="module" src="/main.jsx"></script>
 </body>
 </html>

@@ -15,4 +15,4 @@ vericlaim = "vericlaim.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-vericlaim = ["frontend/*.html", "frontend/*.css", "frontend/*.js"]
+vericlaim = ["frontend/dist/index.html", "frontend/dist/assets/*.css", "frontend/dist/assets/*.js"]
