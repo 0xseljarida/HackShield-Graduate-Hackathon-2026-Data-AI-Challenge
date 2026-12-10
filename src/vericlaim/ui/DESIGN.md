@@ -59,10 +59,11 @@ Chaque ligne donne un signe relevé et l'endroit où il apparaît.
    - Les rangées de navigation font 36 px, les cartes ont 20 px de marge intérieure, les colonnes 24 px d'écart.
    - Les colonnes passent à la ligne sous 1180 px au lieu d'écraser le contenu.
 2. **Couleur.**
-   - Les surfaces suivent une rampe graphite claire : fond #FAFAFA, cartes blanches, filets à 8 % du texte.
-   - Le texte a trois rôles.
-   - Un seul accent, l'encre cobalt #2447C2, réservé à l'action principale, à la sélection et aux cotes de preuve.
-   - Les couleurs d'état (vert, ardoise, ambre, rouge, gris) ne portent qu'un sens.
+   - La palette reprend celle du front end React de l'équipe (`src/vericlaim/frontend/style.css`).
+   - Les surfaces suivent une rampe gris-bleu claire : fond #F6F7FB, cartes blanches, filets à 8 % du texte #151833.
+   - Le texte a trois rôles : #151833, #41465C, #53596C.
+   - Un seul accent, le bleu marine #00008F, réservé à l'action principale, à la sélection et aux cotes de preuve. Le rouge #FF1721 ne marque que l'onglet actif.
+   - Les couleurs d'état ne portent qu'un sens : vert #245337, ardoise #394B49, ambre #714F17, rouge #89202C, chacune sur son fond clair.
 3. **Icônes.**
    - Un seul jeu, Material Symbols, déjà livré avec Streamlit et donc disponible hors ligne.
    - Les icônes font 16 à 18 px et prennent la couleur du texte.
@@ -110,14 +111,30 @@ Vérifiée sur les captures à 1440 et 1024 px (`results/ui/screenshots/v2/`) :
   - aucune animation en boucle ;
   - un graphique principal par écran.
 - **Restent :**
-  - les tableaux Streamlit (`st.dataframe`) affichent les décimales avec un point (0.99), car le composant ne se localise pas ;
   - à 1024 px, la légende du graphique principal passe sur deux lignes ;
   - les libellés du contrat synthétique restent en anglais, ce sont les données.
 
+## Deuxième passe : impeccable-style, taste-skill et awesome-design-md
+
+Les trois sources ont été lues comme références (texte seulement, aucun script exécuté, rien ajouté au dépôt). La palette et les sept pages ne changent pas ; les règles qui la contredisaient sont ignorées.
+
+- **impeccable-style** (audit, polish, typeset) : contraste du texte, chiffres alignés, libellés cohérents, pas d'information répétée, états vides qui expliquent.
+- **taste-skill** : pensé pour des sites vitrines (photos, scènes, effets), il n'apporte ici que ses règles générales : un seul système de boutons et de cartes, des boutons « verbe + objet », un fait dit une seule fois.
+- **awesome-design-md** (fiches IBM/Carbon et Mercury, choisies comme outils métier sobres) : profondeur par filets et non par ombres, un seul bouton plein par vue, libellés en casse de phrase, graisses modérées. Aucune couleur ni typographie de ces marques n'est reprise.
+
+Ce qui a changé :
+
+1. **Chiffres en français partout.** Confiance « 0,99 » et non « 0.99 », latence « 14 434 ms » (espace fine) et non « 14434 » ou « 203.6 ms », dates du contrat au format 01/01/2026, plus de « None » dans les tableaux.
+2. **Libellés en français.** Évaluation : routes, niveaux de risque et contrôles traduits (« Revue fraude », « Élevée », « niveau de risque ») ; cohérence « Cohérent » au lieu de « consistent » ; acteur « Moteur » au lieu de « pipeline » ; « 6 dossiers » au lieu de « 6 dossier(s) » ; bouton d'envoi de fichiers « Choisir des fichiers » et « 20 Mo maximum par fichier ».
+3. **Lisibilité des notes.** Les légendes Streamlit étaient à 60 % d'opacité (contraste ≈ 3:1) ; elles passent au gris de texte secondaire, 13 px, contraste 6,5:1.
+4. **Pas d'information répétée.** Une page de premier niveau n'affiche plus de fil d'Ariane qui redit son titre.
+5. **Contrôles avant envoi.** Chaque contrôle porte un statut aligné à droite (« Conforme » vert, « À compléter » ambre) au lieu d'un mot collé au libellé.
+6. **Détails.** « C‑05 » ne se coupe plus en fin de ligne ; un score de 0 n'affiche plus de point dans la jauge ; la matrice de confusion montre ses trois colonnes ; les filtres du journal sont en bleu clair et non en bleu plein ; « présentes dans le store » devient « retrouvées dans les preuves ».
+
 ## Respect de la marque
 
-Pas de logo AXA, ni nom de marque déposée en élément graphique, ni charte d'un assureur réel. L'interface affiche « Prototype · hors production » et « Hackathon AXA HackShield 2026 » comme simple mention de contexte.
+Pas de logo AXA, ni nom de marque déposée en élément graphique. La palette (#00008F, #FF1721) vient du front end de l'équipe ; elle reste proche de la charte d'un assureur réel, à vérifier avant tout rendu public. L'interface affiche « Prototype · hors production » et « Hackathon AXA HackShield 2026 » comme simple mention de contexte.
 
 ---
 
-Méthode : unslop par Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.
+Méthode : unslop par Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Deuxième passe : [impeccable-style](https://github.com/bestmark1/impeccable-style) (Apache 2.0), [taste-skill](https://github.com/Leonxlnx/taste-skill) et [awesome-design-md](https://github.com/VoltAgent/awesome-design-md), utilisés comme références de lecture.
