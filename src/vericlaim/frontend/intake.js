@@ -94,3 +94,51 @@ declaration.addEventListener("change", async () => {
     form.querySelector("button[type=submit]").disabled = false;
   }
 });
+
+const sections = Array.from(form.querySelectorAll(":scope > section"));
+const steps = Array.from(document.querySelectorAll("[data-step]"));
+const previous = form.querySelector(".step-back");
+const next = form.querySelector(".step-next");
+const send = form.querySelector("button[type=submit]");
+let activeStep = 0;
+
+function displayStep(index, focus = true) {
+  activeStep = index;
+  sections.forEach((section, i) => { section.hidden = i !== index; });
+  steps.forEach((button, i) => {
+    if (i === index) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+    button.classList.toggle("complete", i < index);
+  });
+  previous.hidden = index === 0;
+  next.hidden = index === sections.length - 1;
+  send.hidden = !next.hidden;
+  if (focus) {
+    const heading = sections[index].querySelector("h2");
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+}
+
+function navigateStep(index) {
+  if (reading || send.disabled) return;
+  for (let i = activeStep; i < index; i++) {
+    const invalid = sections[i].querySelector(":invalid");
+    if (invalid) {
+      displayStep(i, false);
+      invalid.reportValidity();
+      return;
+    }
+  }
+  displayStep(index);
+}
+steps.forEach((button, index) => button.addEventListener("click", () => navigateStep(index)));
+previous.addEventListener("click", () => navigateStep(activeStep - 1));
+next.addEventListener("click", () => navigateStep(activeStep + 1));
+form.addEventListener("keydown", event => {
+  if (event.key === "Enter" && activeStep < sections.length - 1 && event.target.matches("input:not([type=file])")) {
+    event.preventDefault();
+    navigateStep(activeStep + 1);
+  }
+});
+displayStep(0, false);
