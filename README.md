@@ -4,6 +4,68 @@ VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le sy
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
 
+## Rendu de l'équipe EL_JARIDA_ALIOUALI
+
+| Élément | Valeur |
+|---|---|
+| Équipe | **EL_JARIDA_ALIOUALI** |
+| Membre 1 | **[À COMPLÉTER : nom]** · **[À COMPLÉTER : e-mail]** |
+| Membre 2 | **[À COMPLÉTER : nom]** · **[À COMPLÉTER : e-mail]** |
+| Rapport | [docs/rapport/rapport-vericlaim.pdf](docs/rapport/rapport-vericlaim.pdf) (source : [rapport-vericlaim.md](docs/rapport/rapport-vericlaim.md)) |
+| Démonstration | [docs/demo-script.md](docs/demo-script.md) |
+| Checklist de rendu | [SUBMISSION.md](SUBMISSION.md) |
+
+Tout tourne en local (OCR ONNX, détecteur YOLO11n, arbitre à règles) : aucune clé d'API n'est nécessaire, et le coût par dossier est nul.
+
+### Installation (Windows, Python 3.11)
+
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt -r requirements-ui.txt
+.venv\Scripts\python -m pip install --no-deps -e .
+```
+
+Le détecteur de dommages sur photos réelles est optionnel : `requirements-vision.txt` (PyTorch et Ultralytics, voir le fichier). Les poids `models/yolo11n-vehide.pt` sont dans le dépôt. Sans eux, les photos SVG des jeux synthétiques restent analysées, et une photo réelle produit un signalement explicite.
+
+### Lancement
+
+| Commande | Effet |
+|---|---|
+| `vericlaim run` | Traite les 4 cas officiels : preuves dans `results/run/evidence/`, décisions dans `results/run/decisions/` |
+| `vericlaim run CLM-SYN-003` | Traite un seul dossier |
+| `vericlaim ui` | Back-office Streamlit (7 pages) sur http://localhost:8501 — [guide](src/vericlaim/ui/README.md) |
+| `vericlaim web` | Front end React de dépôt d'un sinistre sur http://127.0.0.1:8000 — [guide](docs/DEPOT.md) (compiler d'abord l'interface avec Node.js 22) |
+
+### Tests
+
+```powershell
+.venv\Scripts\python -m pytest -q
+```
+
+Résultat : **240 tests réussis, 2 ignorés** (les deux tests E2E sur photos réelles demandent le jeu VehiDE en local).
+
+### Résultats sur les quatre cas synthétiques
+
+| Cas | Attendu | Obtenu | Clauses citées | Montant éligible |
+|---|---|---|---|---|
+| `CLM-SYN-001` | couvert, automatique, risque faible | couvert, automatique, faible | C-01, C-05 | 1 550 € (1 850 − 300) |
+| `CLM-SYN-002` | revue humaine, pièce manquante | indéterminé, revue humaine | C-03 | — |
+| `CLM-SYN-003` | revue fraude, contradictions | indéterminé, revue fraude, risque élevé (3 signaux) | C-01, C-04 | — |
+| `CLM-SYN-004` | non couvert, exclusion | non couvert, automatique, faible | C-02 | 0 € |
+
+**4/4 correct**, et toutes les citations existent dans l'EvidenceStore. Le détail est dans [results/synthetic-results.json](results/synthetic-results.json), et un exemple de sortie dans [results/example-decision.json](results/example-decision.json).
+
+Sur le jeu de test final gelé (40 dossiers, évalué une seule fois, [results/final-evaluation.json](results/final-evaluation.json)) :
+
+- décision et routage exacts à 100 % ;
+- 236/236 citations valides ;
+- revue fraude : précision, rappel et F1 de 1,0 ;
+- taux de revue : 45 % ;
+- latence : 44,6 ms en moyenne, 51,1 ms au p95 ;
+- coût : 0 €.
+
+Les limites et les erreurs sont détaillées dans le rapport.
+
 ## Demarrage rapide
 
 Depuis la racine du dépôt, installez les dépendances dans votre environnement virtuel et lancez le prototype :
