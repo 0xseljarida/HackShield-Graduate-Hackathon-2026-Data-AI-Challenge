@@ -8,13 +8,18 @@ from .evidence.store import build_evidence_store
 
 def analyze_claim(claim_id: str, data_root: Path) -> tuple[dict, dict]:
     dataset = data_root / "synthetic-dataset"
+    return analyze_dataset(claim_id, dataset, dataset / "contracts" / "auto-policy-synthetic.md", data_root)
+
+
+def analyze_dataset(claim_id: str, dataset: Path, contract: Path, data_root: Path, history=()) -> tuple[dict, dict]:
     handoff = build_evidence_store(
         claim_id,
         dataset / "claims.json",
         dataset / "policies.json",
-        dataset / "contracts" / "auto-policy-synthetic.md",
+        contract,
         Path("contracts/evidence-store.schema.json"),
         data_root,
+        history=history,
     )
     decision = decide_claim(handoff)
     if decision is None:
