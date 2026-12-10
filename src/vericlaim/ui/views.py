@@ -15,7 +15,7 @@ SEVERITY_LABELS = {"high": "Élevée", "medium": "Moyenne", "low": "Faible", "in
 STAGE_ICONS = {"ok": "✅", "warning": "⚠️", "error": "❌", "skipped": "⏭️"}
 DATASET_SHORT = {"officiel": "Officiel", "validation": "Validation", "test": "Test", "perturb": "Perturbation",
                  "nouveaux": "Nouveau"}
-DISCLAIMER = "Un score de risque n'est jamais une preuve de fraude : il oriente le dossier vers un examen humain."
+DISCLAIMER = "Le score de risque oriente le dossier vers un examen ; il ne constitue pas une preuve de fraude."
 
 
 def by_id(case: dict[str, Any]) -> dict[str, dict[str, Any]]:

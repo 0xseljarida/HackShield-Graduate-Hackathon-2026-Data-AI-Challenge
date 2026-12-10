@@ -53,15 +53,15 @@ def model_status() -> dict[str, tuple[bool, str]]:
     status = {}
     try:
         backend = ocr.get_backend()
-        status["OCR RapidOCR (ONNX)"] = (backend is not None, "chargé" if backend else "absent")
+        status["OCR RapidOCR (ONNX)"] = (backend is not None, "opérationnel" if backend else "indisponible")
     except Exception as exc:  # never block the interface on a model
         status["OCR RapidOCR (ONNX)"] = (False, f"erreur : {exc}")
     if os.environ.get("VERICLAIM_UI_SKIP_VISION"):
-        status["YOLO11n VehiDE"] = (False, "non chargé (VERICLAIM_UI_SKIP_VISION)")
+        status["YOLO11n VehiDE"] = (False, "désactivé")
     else:
         detector, reason = vision_model.get_detector()
-        status["YOLO11n VehiDE"] = (detector is not None, "chargé" if detector else f"absent — {reason}")
-    status["Arbitre à règles"] = (True, "actif, sans LLM")
+        status["YOLO11n VehiDE"] = (detector is not None, "opérationnel" if detector else "indisponible")
+    status["Arbitre à règles"] = (True, "opérationnel")
     return status
 
 
@@ -159,7 +159,7 @@ def live_processing(slot: Any, dataset_key: str, claim_id: str) -> dict[str, Any
 # Dashboard ----------------------------------------------------------------------
 
 def page_dashboard() -> None:
-    frame("Tableau de bord", "Les sinistres analysés sur ce poste et ceux qui attendent un gestionnaire")
+    frame("Tableau de bord", "Vue d'ensemble des sinistres traités et des dossiers en attente de décision")
     ensure_demo_cases()
     ws = workspace()
     cases = ws.cases()
@@ -175,7 +175,7 @@ def page_dashboard() -> None:
     html(theme.kpi_grid([
         theme.kpi("Dossiers analysés", str(k["claims"]),
                   f"{len({c['dataset'] for c in cases})} jeux · "
-                  f"{sum(c['dataset'] == 'nouveaux' for c in cases)} déclarés à l'écran"),
+                  f"{sum(c['dataset'] == 'nouveaux' for c in cases)} déclarés via le formulaire"),
         theme.kpi("Décision automatique", pct(k["automatic"] / count if k["claims"] else None),
                   f"{n['covered']} couverts et {n['not_covered']} non couverts sur {k['claims']}"),
         theme.kpi("En attente d'un gestionnaire", str(pending),
@@ -199,7 +199,7 @@ def page_dashboard() -> None:
             html(theme.section("À traiter en priorité", theme.meta(f"{pending} en attente")))
             html(theme.attention_list(cases, reviews, limit=5))
         with st.container(border=True):
-            html(theme.section("Moteurs locaux"))
+            html(theme.section("Moteurs d'analyse"))
             html(theme.model_list(model_status()))
 
     with st.container(border=True):
@@ -225,7 +225,7 @@ def page_dashboard() -> None:
         else:
             html(theme.empty_state("Aucun dossier", "Aucun dossier ne correspond à ce filtre", "doc"))
 
-    with st.expander("Analyser un jeu complet (dossiers déjà examinés pendant le développement)"):
+    with st.expander("Analyser un jeu de dossiers"):
         datasets = {key: ds for key, ds in ws.datasets().items() if key != "nouveaux"}
         choice = st.selectbox("Jeu", list(datasets), format_func=lambda key: datasets[key].label)
         if st.button("Analyser tout le jeu", type="secondary"):
@@ -271,13 +271,12 @@ def _stage_ranks(cases: list[dict[str, Any]]) -> None:
         return
     means = pd.DataFrame(rows).groupby("Étape")["ms"].mean().sort_values(ascending=False)
     html(theme.ranked_bars([(label, float(v), f"{v:.0f} ms") for label, v in means.items()]))
-    st.caption("Les images dominent : le premier passage charge le détecteur YOLO.")
 
 
 # New claim ----------------------------------------------------------------------
 
 def page_new_claim() -> None:
-    frame("Nouveau dossier", "Déclarez un sinistre et suivez chaque agent pendant l'analyse", ("Dossiers",))
+    frame("Nouveau dossier", "Déclaration d'un sinistre et suivi de l'analyse en temps réel", ("Dossiers",))
     ws = workspace()
     tab_new, tab_existing = st.tabs(["Déclarer un sinistre", "Rejouer un dossier existant"])
     labels = list(STAGES.values())
@@ -323,11 +322,11 @@ def page_new_claim() -> None:
                 html("".join(f'<div class="vc-model"><span class="vc-mdot {"on" if ok else "off"}"></span>'
                              f'<span>{theme.esc(name)}</span>{theme.pill("Conforme" if ok else "À compléter", "ok" if ok else "warn")}'
                              "</div>" for name, ok in checks.items()))
-                st.caption("Une pièce manquante n'empêche pas l'envoi : le dossier part en revue humaine (clause C-03).")
+                st.caption("Une pièce manquante n'empêche pas l'envoi : le dossier est alors orienté vers un gestionnaire (clause C-03).")
                 send = st.button("Envoyer et analyser", type="primary", width="stretch", key="nc_send",
                                  disabled=not (description.strip() and amount > 0))
             with st.container(border=True):
-                html(theme.section("Analyse en direct"))
+                html(theme.section("Suivi de l'analyse"))
                 slot = st.empty()
                 slot.markdown(theme.stepper([], labels), unsafe_allow_html=True)
         if send:
@@ -353,11 +352,10 @@ def page_new_claim() -> None:
                                key="ex_set")
             ids = ws.claim_ids(datasets[key])
             claim_id = c2.selectbox("Dossier", ids, key="ex_claim") if ids else None
-            st.caption("Le jeu final gelé (40 dossiers) n'est pas proposé : il a été exécuté une seule fois pour le "
-                       "rapport, voir la page Évaluation.")
+            st.caption("Les résultats du jeu de test final sont présentés dans la page Évaluation.")
             run = st.button("Analyser ce dossier", type="primary", key="ex_run", disabled=not claim_id)
         with side, st.container(border=True):
-            html(theme.section("Analyse en direct"))
+            html(theme.section("Suivi de l'analyse"))
             slot2 = st.empty()
             slot2.markdown(theme.stepper([], labels), unsafe_allow_html=True)
         if run and claim_id:
@@ -496,7 +494,7 @@ def _tab_documents(case: dict[str, Any], ws: Workspace) -> None:
         reader = read["reader"] + (f" · OCR {read['ocr_engine']}" if read["ocr_engine"] else "")
         meta = f"{doc.mime_type} · {doc.size_bytes} octets · {reader} · SHA-256 {doc.sha256[:12]}…"
         html(theme.paper_estimate(doc.ref, meta, read["lines"], docs.highlight, case["key"]))
-        st.caption("Surligné : valeur extraite dans l'EvidenceStore. La cote à droite ouvre la preuve.")
+        st.caption("Les valeurs surlignées sont extraites du devis ; la référence à droite ouvre la preuve correspondante.")
         for issue in read["issues"]:
             st.warning(issue)
     reuse = docs.reuse_matches(case)
@@ -513,7 +511,7 @@ def _tab_images(case: dict[str, Any], ws: Workspace) -> None:
         return
     html('<div class="vc-legend">' + theme.pill("Cadre rouge : dommage détecté", "fraud")
          + theme.pill("Cadre bleu : véhicule", "accent")
-         + theme.meta("photos YOLO11n VehiDE · SVG rendu resvg et OpenCV") + "</div>")
+         + theme.meta("Détection des dommages : modèle YOLO11n entraîné sur VehiDE") + "</div>")
     cols = st.columns(2, gap="medium")
     for i, doc in enumerate(images):
         with cols[i % 2], st.container(border=True):
@@ -535,7 +533,7 @@ def _tab_images(case: dict[str, Any], ws: Workspace) -> None:
 
 def _tab_clauses(case: dict[str, Any]) -> None:
     clauses = sorted(views.clause_evidences(case), key=lambda c: (not c["cited"], c["clause_id"]))
-    st.caption("Clauses retrouvées par BM25 dans le contrat synthétique, citées en premier")
+    st.caption("Clauses du contrat applicables au dossier ; celles citées par la décision apparaissent en premier.")
     if not clauses:
         html(theme.empty_state("Aucune clause", "Aucune clause retrouvée pour ce dossier", "doc"))
     cols = st.columns(2, gap="medium")
@@ -556,11 +554,11 @@ def _tab_fraud(case: dict[str, Any]) -> None:
         consistency = views.CONSISTENCY_LABELS.get(status, status or "—")
         html(theme.key_values([("Cohérence", consistency), ("Signaux", len(case.get("conflicts", []))),
                                ("Route", views.ROUTE_LABELS[views.route(case)])]))
-        st.caption("Poids : contradiction de date ou de montant 0,5 ; photo réutilisée à l'identique 1,0 ; "
-                   "réutilisation perceptuelle 0,75. Le score est la somme plafonnée à 1. Un devis déjà vu seul "
-                   "n'est pas un signal.")
+        st.caption("Pondération : contradiction de date ou de montant 0,5 · photo identique à un dossier antérieur "
+                   "1,0 · photo très proche 0,75 · score plafonné à 1. Un devis déjà présenté ne constitue pas un "
+                   "signal à lui seul.")
     with right:
-        html(theme.note(views.DISCLAIMER + " Un signal envoie le dossier en revue fraude (clause C-04) : il n'y a "
+        html(theme.note(views.DISCLAIMER + " Un signal oriente le dossier vers une revue fraude (clause C-04) ; "
                         "jamais de refus automatique pour suspicion.", "warn", "alert"))
         signals = [r for r in views.risk_indicators(case) if r["kind"] == "Signal de fraude"]
         with st.container(border=True):
@@ -574,7 +572,7 @@ def _tab_fraud(case: dict[str, Any]) -> None:
 def _tab_evidence(case: dict[str, Any]) -> None:
     rows = views.evidence_rows(case)
     if not rows:
-        st.warning("Pas d'EvidenceStore : " + str(case["store"].get("error_message")))
+        st.warning("Dossier non exploitable automatiquement : " + str(case["store"].get("error_message")))
         st.json(case["store"].get("validation", {}), expanded=False)
         return
     c1, c2, c3 = st.columns([2, 3, 1], vertical_alignment="center")
@@ -606,7 +604,7 @@ def _tab_evidence(case: dict[str, Any]) -> None:
         else:
             st.caption("Sélectionnez une ligne pour voir le détail")
     d1, d2, _ = st.columns([1, 1, 2])
-    d1.download_button("EvidenceStore (JSON)", json.dumps(case["store"], indent=2, ensure_ascii=False).encode("utf-8"),
+    d1.download_button("Exporter les preuves (JSON)", json.dumps(case["store"], indent=2, ensure_ascii=False).encode("utf-8"),
                        file_name=f"evidence-{case['claim_id']}.json", mime="application/json",
                        icon=":material/download:", width="stretch")
     d2.download_button("Décision (JSON)", json.dumps(case.get("decision"), indent=2, ensure_ascii=False).encode("utf-8"),
@@ -616,8 +614,8 @@ def _tab_evidence(case: dict[str, Any]) -> None:
 
 def _tab_letter(case: dict[str, Any]) -> None:
     text = letter.draft_letter(case)
-    html(theme.note("Projet rédigé à partir de la décision et des preuves citées (modèles de texte, sans LLM). "
-                    "Un dossier en revue ne reçoit jamais de refus ni d'accusation.", "accent", "doc"))
+    html(theme.note("Projet de courrier établi à partir de la décision et des preuves citées, à relire avant envoi.",
+                    "accent", "doc"))
     html(theme.letter_paper(text))
     st.download_button("Télécharger le projet (.txt)", text.encode("utf-8"), file_name=f"lettre-{case['claim_id']}.txt",
                        mime="text/plain", icon=":material/download:")
@@ -626,8 +624,8 @@ def _tab_letter(case: dict[str, Any]) -> None:
 # Human review -------------------------------------------------------------------
 
 def page_review() -> None:
-    frame("Revue humaine", "La décision finale appartient au gestionnaire. Le commentaire est obligatoire et "
-          "chaque décision est inscrite au journal d'audit.")
+    frame("Revue humaine", "La décision finale revient au gestionnaire : chaque décision est motivée et tracée "
+          "dans le journal d'audit.")
     if message := st.session_state.pop("review_saved", None):
         st.toast(message, icon=":material/task_alt:")
     ws = workspace()
@@ -684,13 +682,13 @@ def page_review() -> None:
     with right:
         with st.container(border=True), st.form("review_form", clear_on_submit=True, border=False):
             html(theme.section("Décision du gestionnaire"))
-            reviewer = st.text_input("Gestionnaire", value=st.session_state.get("reviewer", ""),
+            reviewer = st.text_input("Gestionnaire (obligatoire)", value=st.session_state.get("reviewer", ""),
                                      placeholder="Nom du gestionnaire")
             action = st.radio("Action", list(ACTIONS), format_func=ACTION_LABELS.get, horizontal=True)
             comment = st.text_area("Commentaire (obligatoire, 10 caractères minimum)", height=120,
                                    placeholder="Motif, pièces vérifiées, échanges avec l'assuré…")
-            st.caption(f"Le système proposait : {views.ROUTE_LABELS[views.route(case)]}. Votre décision est "
-                       "enregistrée à côté, sans l'effacer.")
+            st.caption(f"Proposition du moteur : {views.ROUTE_LABELS[views.route(case)]}. Votre décision est "
+                       "conservée avec elle dans l'historique du dossier.")
             if st.form_submit_button("Enregistrer la décision", type="primary", width="stretch"):
                 try:
                     log.record_review(case, action, reviewer, comment)
@@ -716,8 +714,8 @@ def page_graph() -> None:
     with c1:
         case = selected_case()
     with top.container():
-        frame("Graphe des preuves", "Du dossier à la décision : chaque preuve, sa pièce source, les signaux et les "
-              "clauses", ("Analyse",))
+        frame("Graphe des preuves", "Traçabilité de la décision : pièces, preuves, signaux et clauses",
+              ("Analyse",))
     if case is None:
         html(theme.empty_state("Aucun dossier analysé", "Déclarez un sinistre dans « Nouveau dossier »", "doc"))
         return
@@ -735,14 +733,14 @@ def page_graph() -> None:
 # Evaluation ---------------------------------------------------------------------
 
 def page_evaluation() -> None:
-    frame("Évaluation", "Résultats du jeu final gelé, et régression sur les jeux de développement", ("Analyse",))
+    frame("Évaluation", "Performance mesurée sur le jeu de test final et contrôle de non-régression", ("Analyse",))
     ws = workspace()
     final = evaluation.load_final(ws)
     if final is None:
-        st.warning("results/final-evaluation.json est absent.")
+        st.warning("Le rapport d'évaluation n'est pas disponible.")
     else:
         fr = final["fraud_review"]
-        html(theme.section("Jeu final gelé · 40 dossiers · exécuté une seule fois après le gel du code"))
+        html(theme.section("Jeu de test final · 40 dossiers · évalué une seule fois sur une version figée"))
         html(theme.kpi_grid([
             theme.kpi("Décision et route justes", f"{final['counts'].get('route', 0)}/{final['claim_count']}",
                       f"{100 * final['fully_correct_rate']:.0f} % de dossiers corrects sur tous les champs", tone="covered"),
@@ -750,12 +748,11 @@ def page_evaluation() -> None:
             theme.kpi("Fraude · précision / rappel", f"{theme.number(fr['precision'])} / {theme.number(fr['recall'])}", "route revue fraude",
                       tone="fraud"),
             theme.kpi("Latence p95", f"{final['latency_ms']['p95']:.0f} ms",
-                      f"coût API externe : {final['external_api_cost_eur']} €", tone="accent"),
+                      f"coût d'API externe : {final['external_api_cost_eur']} €", tone="accent"),
         ]))
-        st.caption(f"Commit évalué {final['evaluated_commit'][:7]} · manifeste SHA-256 {final['manifest_sha256'][:12]}… · "
-                   f"{final['environment']['platform']} · {final['counts']['valid_evidence_ids']}/"
-                   f"{final['counts']['cited_evidence_ids']} citations valides. La page lit le fichier de résultats, "
-                   "elle ne relance jamais le jeu final.")
+        st.caption(f"Version évaluée {final['evaluated_commit'][:7]} · {final['counts']['valid_evidence_ids']}/"
+                   f"{final['counts']['cited_evidence_ids']} citations vérifiées · résultats issus du rapport "
+                   "d'évaluation.")
         left, right = st.columns([2, 3], gap="medium")
         with left, st.container(border=True):
             html(theme.section("Matrice de confusion des routes"))
@@ -764,8 +761,8 @@ def page_evaluation() -> None:
             rows = evaluation.final_case_rows(final)
             errors = [r for r in rows if r["Contrôles en échec"] != "—"]
             html(theme.section("Erreurs", f'<span class="vc-muted">{len(errors)} dossier{"s" if len(errors) > 1 else ""}</span>'))
-            st.caption("Le moteur affiche un risque « Moyenne » là où le label attend « Élevée ». La route vers la "
-                       "revue fraude est juste : c'est une erreur connue du moteur.")
+            st.caption("Écart sur le niveau de risque affiché (« Moyenne » au lieu de « Élevée ») ; l'orientation "
+                       "vers la revue fraude est correcte pour ces six dossiers.")
             st.dataframe(pd.DataFrame(errors)[["Dossier", "Route obtenue", "Risque attendu", "Risque obtenu",
                                                "Contrôles en échec"]], hide_index=True, width="stretch")
             with st.expander("Les 40 dossiers"):
@@ -773,9 +770,8 @@ def page_evaluation() -> None:
 
     with st.container(border=True):
         html(theme.section("Jeux de régression"))
-        html(theme.note("Ces jeux ont été lus pendant l'écriture des règles : ils vérifient qu'aucune régression "
-                        "n'apparaît, ils ne mesurent pas la performance. Les chiffres à retenir sont ceux du jeu final.",
-                        "warn", "alert"))
+        html(theme.note("Contrôle de non-régression sur les jeux utilisés pendant le développement. Les indicateurs "
+                        "de performance sont ceux du jeu de test final.", "accent", "check"))
         regression = evaluation.load_regression(ws)
         if st.button("Lancer la régression (officiel, validation, test, perturbations)", icon=":material/play_arrow:"):
             bar = st.progress(0.0)
@@ -793,7 +789,7 @@ def page_evaluation() -> None:
             else:
                 st.success("Aucune erreur de décision ou de route sur les jeux de régression")
         else:
-            st.caption("Pas encore lancée sur ce poste")
+            st.caption("Aucun contrôle lancé pour le moment.")
 
 
 def _confusion_chart(final: dict[str, Any]) -> None:
@@ -819,7 +815,7 @@ def _confusion_chart(final: dict[str, Any]) -> None:
 # Audit log ----------------------------------------------------------------------
 
 def page_audit() -> None:
-    frame("Journal d'audit", "Chaque analyse, dépôt et décision du gestionnaire, en ajout seulement", ("Analyse",))
+    frame("Journal d'audit", "Historique horodaté et non modifiable des analyses, dépôts et décisions", ("Analyse",))
     entries = audit().entries()
     if not entries:
         html(theme.empty_state("Journal vide", "Les événements apparaissent après la première analyse", "clock"))
@@ -848,7 +844,6 @@ def page_audit() -> None:
                 r["Événement"] = f"{r['Événement']} · {r['Dossier']}"
             html(theme.timeline(rows))
             if len(view) > 60:
-                st.caption(f"60 événements affichés sur {len(view)} : passez en tableau pour tout voir.")
+                st.caption(f"60 derniers événements sur {len(view)} ; la vue Tableau affiche l'ensemble.")
     st.download_button("Télécharger le journal (JSONL)", audit().path.read_bytes(), file_name="audit.jsonl",
                        mime="application/json", icon=":material/download:")
-    st.caption("Fichier local, en ajout seulement : results/ui/audit.jsonl.")
