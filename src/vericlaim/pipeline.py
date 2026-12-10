@@ -28,5 +28,7 @@ def analyze_dataset(claim_id: str, dataset: Path, contract: Path, data_root: Pat
             "claim_id": claim_id,
             "processing_status": status if status != "completed" else "no_decision",
             "error_message": handoff.get("error_message", "No supported decision with valid citations."),
+            # No automatic decision: the claim stays observable and goes to a claims handler.
+            "needs_human_review": True,
         }
     return handoff, decision
