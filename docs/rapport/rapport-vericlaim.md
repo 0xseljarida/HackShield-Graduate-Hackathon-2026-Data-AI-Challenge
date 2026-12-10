@@ -108,7 +108,7 @@ Les jeux générés sont synthétiques : aucune donnée personnelle. Les photos 
 | Fraude | Signaux pondérés et plafonnés : contradiction 0,5 ; photo identique 1,0 ; photo très proche 0,75 | Score explicable, chaque signal cite ses preuves |
 | Décision | Arbitre à règles déterministe, sans LLM | Reproductible, auditable, coût nul |
 | Interfaces | Streamlit 1.68 (back-office), React + Vite + Tailwind (front end du coéquipier), CLI | Démonstration et revue humaine |
-| Tests | pytest / unittest, Streamlit AppTest | 240 tests |
+| Tests, CI | pytest / unittest, Streamlit AppTest, GitHub Actions | 245 tests, lancés à chaque push |
 
 ## 6. Modifications du kit de départ
 
@@ -123,11 +123,13 @@ Le kit fournissait le sujet, le schéma de l'EvidenceStore, le contrat synthéti
 - **Après le gel** (branche `-frontend`, signalé ici en toute transparence) :
     - le niveau de risque d'une revue fraude avec une seule contradiction passe de « moyen » à « élevé », comme l'attendent les labels (voir § 9) ;
     - une sortie sans décision porte `needs_human_review: true` ;
-    - un test vérifie qu'une décision citant une preuve inventée est rejetée par le module décision.
+    - un test vérifie qu'une décision citant une preuve inventée est rejetée par le module décision ;
+    - les messages d'erreur du moteur s'affichent en français dans l'interface ;
+    - intégration continue et script de mesure sur les jeux de développement.
 
 ## 7. Cas de test et protocole expérimental
 
-1. **Tests automatisés** : 240 tests réussis, 2 ignorés (les tests E2E sur les vraies photos VehiDE demandent le jeu de données local). Ils couvrent les extracteurs, la validation, la réutilisation, les règles d'arbitrage, le rejet des citations invalides, la CLI et chaque page de l'interface.
+1. **Tests automatisés** : 245 tests réussis, 2 ignorés (les tests E2E sur les vraies photos VehiDE demandent le jeu de données local). Ils couvrent les extracteurs, la validation, la réutilisation, les règles d'arbitrage, le rejet des citations invalides, la CLI et chaque page de l'interface. L'intégration continue (`.github/workflows/tests.yml`) les relance sur Ubuntu, sans GPU, à chaque push.
 2. **Quatre cas officiels** : exécutés avec `vericlaim run` et comparés à `expected-results.json` (`results/synthetic-results.json`).
 3. **Séparation des jeux** : les règles ont été écrites avec les jeux validation, TEST et perturbations. Le **jeu final** (40 dossiers, manifeste SHA-256) a été généré à part, puis **évalué une seule fois** sur le commit gelé `dc1af74`, le 9 décembre 2026 (`results/final-evaluation.json`). Il n'a jamais été relancé.
 4. **Perturbations** : devis remplacé par du binaire, fichier vide, mauvaise extension, chemin `../../`, police inconnue, date modifiée, photo réutilisée, devis piégé par une instruction, etc.
@@ -181,7 +183,38 @@ Matrice de routage (attendu en ligne, obtenu en colonne) :
 
 Niveau de risque de fraude : 75/75 conformes aux labels sur ces jeux après le correctif, contre 63/75 avant.
 
-### 8.4 Extraction et preuves
+### 8.4 Échecs par agent et citations qui soutiennent la conclusion
+
+Mesuré par `scripts/measure_dev.py` sur les 75 dossiers des jeux de développement (`results/dev-metrics.json`). Le jeu final gelé n'est pas relu.
+
+| Étape | Terminé | Avec réserve | En échec | Non exécutée |
+|---|---|---|---|---|
+| Validation du dossier et des pièces | 56 | 14 | 5 | — |
+| Formulaire et police | 70 | — | 0 | 5 |
+| Devis (texte, PDF, OCR) | 61 | 9 | 0 | 5 |
+| Images (SVG, YOLO) | 68 | 2 | 0 | 5 |
+| Clauses du contrat | 70 | — | 0 | 5 |
+| Réutilisation de pièces | 70 | — | 0 | 5 |
+| EvidenceStore (schéma) | 70 | — | 0 | 5 |
+| Fraude et cohérence | 53 | 17 | 0 | 5 |
+| Décision | 70 | — | 0 | 5 |
+| Vérification des citations | 70 | — | 0 | 5 |
+
+- Les 5 échecs de validation sont les dossiers piégés attendus : binaire, extension trompeuse, chemin `../`, police inconnue, et fichier vide (`low_quality`). Les étapes suivantes ne s'exécutent pas pour ces dossiers.
+- « Avec réserve » signale un problème lisible et cité, par exemple un devis absent, des champs manquants ou une photo sans dommage. Ce n'est pas une panne.
+- Aucun agent n'a planté (taux d'échec technique : 0 %).
+
+**Citations qui soutiennent la conclusion : 70/70 (100 %).** Pour chaque décision, le script recalcule la conclusion à partir des seules preuves citées, sans le code de l'arbitre :
+
+- montant éligible = devis cité − franchise citée ;
+- date citée dans la période citée ;
+- contradiction recalculable à partir des valeurs citées ;
+- motif de revue humaine présent dans une preuve citée ;
+- exclusion C-02 justifiée par le type d'incident et les garanties.
+
+Des tests vérifient que ce contrôle rejette une décision dont le montant est faux, dont la franchise n'est pas citée, ou dont les signaux de fraude ne sont pas cités.
+
+### 8.5 Extraction et preuves
 
 | Mesure | Valeur |
 |---|---|
@@ -190,7 +223,7 @@ Niveau de risque de fraude : 75/75 conformes aux labels sur ces jeux après le c
 | Réutilisation de photos réelles (1 160 photos VehiDE) | 0 fausse correspondance entre photos différentes (672 220 paires) ; copies recompressées et redimensionnées : rappel 100 % ; recadrées à 10 % : 99 % (pHash + ORB) |
 | Injection d'instructions dans un devis | Lignes filtrées, montant inchangé (tests dédiés) |
 
-### 8.5 Vision : YOLO11n sur VehiDE (split TEST, 1 162 images)
+### 8.6 Vision : YOLO11n sur VehiDE (split TEST, 1 162 images)
 
 | Mesure | Valeur |
 |---|---|
@@ -288,6 +321,6 @@ py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt -r requirements-ui.txt
 .venv\Scripts\python -m pip install --no-deps -e .
 .venv\Scripts\vericlaim run              # 4 cas officiels -> results/run/
-.venv\Scripts\python -m pytest -q        # 240 tests
+.venv\Scripts\python -m pytest -q        # 245 tests
 .venv\Scripts\vericlaim ui               # back-office sur http://localhost:8501
 ```
