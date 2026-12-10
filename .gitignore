@@ -22,3 +22,7 @@ results/vision/examples/
 
 # Local outputs from the combined CLI
 /results/run/
+
+# Streamlit back-office: local state (cases, audit log, screenshots) and claims typed in the form
+/results/ui/
+/data/ui-inbox/
