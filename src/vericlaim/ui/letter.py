@@ -12,7 +12,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Any
 
-from .views import amounts, attr, cited_clauses, euros, missing_documents
+from .views import amounts, attr, cited_clauses, euros, message_fr, missing_documents
 
 HEADER = "PROJET DE COURRIER — à relire et valider par un gestionnaire avant tout envoi"
 SIGNATURE = "Le service Sinistres automobile\n(prototype VeriClaim — données synthétiques)"
@@ -36,7 +36,7 @@ def draft_letter(case: dict[str, Any], today: dt.date | None = None) -> str:
     route = (decision or {}).get("route")
 
     if decision is None:
-        reason = case["store"].get("error_message", "une pièce n'a pas pu être lue")
+        reason = message_fr(case["store"].get("error_message")) or "une pièce n'a pas pu être lue"
         lines += [f"Nous avons bien reçu votre déclaration concernant le sinistre du {incident}.",
                   "Nous ne pouvons pas encore l'examiner, car une pièce jointe n'a pas pu être exploitée "
                   f"({reason}).",

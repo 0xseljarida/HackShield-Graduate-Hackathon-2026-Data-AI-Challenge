@@ -78,6 +78,13 @@ class CaseViewTests(unittest.TestCase):
 class FrenchFormatTests(unittest.TestCase):
     """Numbers on screen use the French format: comma decimals, spaced thousands, day-first dates."""
 
+    def test_engine_messages_are_shown_in_french(self) -> None:
+        self.assertEqual(views.message_fr("unsupported file type: attachments/prt-07-devis.txt"),
+                         "type de fichier non pris en charge (attachments/prt-07-devis.txt)")
+        self.assertIn("revue humaine (C-03)", views.message_fr(
+            "repair estimate is missing; human review required (C-03), not a fraud signal"))
+        self.assertEqual(views.message_fr("an unknown message"), "an unknown message")
+
     def test_reused_photo_signal_names_the_match_in_french(self) -> None:
         reason = "A claim photo matches a photo of earlier claim CLM-SYN-001 (exact match)."
         self.assertEqual(views.signal_fr(reason), "Une photo du dossier correspond à une photo du dossier "

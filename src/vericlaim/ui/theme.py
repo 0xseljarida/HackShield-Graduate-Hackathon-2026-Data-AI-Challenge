@@ -235,7 +235,8 @@ def hero(case: dict[str, Any]) -> str:
         amount = views.euros(decision.get("eligible_amount_eur"))
     else:
         title = "Aucune décision automatique · Traitement manuel"
-        text = case["store"].get("error_message", "Le dossier n'a pas pu être traité automatiquement.")
+        text = views.message_fr(case["store"].get("error_message", "Le dossier n'a pas pu être traité automatiquement."))
+        text = text[:1].upper() + text[1:] + ("" if text.endswith(".") else ".")
         amount = "—"
     score = views.risk_score(case)
     check = case.get("citation_check", {})

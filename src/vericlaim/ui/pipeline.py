@@ -29,7 +29,7 @@ from vericlaim.evidence.store import validate_store
 from vericlaim.evidence.validation import validate_claim
 from vericlaim.evidence.validation_evidence import validation_evidences
 
-from .views import DECISION_LABELS, ROUTE_LABELS
+from .views import CONSISTENCY_LABELS, DECISION_LABELS, ROUTE_LABELS, message_fr
 from .workspace import Dataset, Workspace, case_key
 
 STAGES = {
@@ -75,7 +75,7 @@ def run_claim(ws: Workspace, dataset: Dataset, claim_id: str, on_stage: StageCal
     validation = report.model_dump(mode="json")
     if package is None:
         first = report.errors[0]
-        emit(_stage("validation", "error", start, first.message, code=report.status))
+        emit(_stage("validation", "error", start, message_fr(first.message), code=report.status))
         for name in ("form", "estimate", "images", "clauses", "reuse", "store"):
             emit({"name": name, "label": STAGES[name], "status": "skipped", "duration_ms": 0.0,
                   "detail": "Non exécuté : le dossier n'a pas passé la validation."})
@@ -96,7 +96,7 @@ def run_claim(ws: Workspace, dataset: Dataset, claim_id: str, on_stage: StageCal
             n = len(completed.conflicts)
             emit(_stage("fraud", "warning" if n else "ok", start,
                         f"Score {completed.store['fraud']['score']:.2f}, {n} signal(aux), "
-                        f"cohérence : {completed.store['consistency']['status']}."))
+                        f"cohérence : {CONSISTENCY_LABELS.get(completed.store['consistency']['status'], completed.store['consistency']['status']).lower()}."))
         start = perf_counter()
         decision = decide_claim(store)  # only the EvidenceStore: the arbiter never sees the raw files
         if decision is None:
@@ -150,7 +150,7 @@ def _extract(ws: Workspace, dataset: Dataset, package: Any, report: Any, validat
             found, found_issues = run()
         except EvidenceError as err:
             errors.append((err.code.value, err.message))
-            emit(_stage(name, "error", start, err.message, code=err.code.value))
+            emit(_stage(name, "error", start, message_fr(err.message), code=err.code.value))
             return
         except Exception as exc:  # an agent bug must not stop the other agents
             errors.append((ErrorCode.EXTRACTION_FAILED.value, f"{type(exc).__name__}: {exc}"))
@@ -161,7 +161,7 @@ def _extract(ws: Workspace, dataset: Dataset, package: Any, report: Any, validat
         ids = [e.evidence_id for e in found]
         status = "warning" if found_issues else "ok"
         detail = f"{len(ids)} preuve(s)" + (f", {len(found_issues)} problème(s) : "
-                                            + "; ".join(i.message for i in found_issues) if found_issues else "")
+                                            + "; ".join(message_fr(i.message) for i in found_issues) if found_issues else "")
         emit(_stage(name, status, start, detail, evidence_ids=ids))
 
     agent("form", lambda: (extract_form(package, ws.data_root) + extract_policy(package, ws.data_root)
