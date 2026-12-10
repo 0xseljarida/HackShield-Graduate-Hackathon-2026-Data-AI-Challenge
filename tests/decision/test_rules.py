@@ -93,6 +93,18 @@ class ReusedPhotoTest(Base):
                 self.assertEqual(decision["fraud_score"], 0.75)
                 self.assertEqual(decision["fraud_risk"], "medium")
 
+    def test_one_contradiction_is_a_high_risk(self) -> None:
+        # Case 003 has two contradictions; remove one at a time to keep a single one.
+        for evidence_id, attributes in (("ev-estimate-date", {"estimate_date": "2026-11-26"}),
+                                        ("ev-form-declared-amount", {"amount_eur": 1850})):
+            with self.subTest(kept_contradiction="amount" if evidence_id == "ev-estimate-date" else "date"):
+                store = load("003")
+                set_attr(store, evidence_id, **attributes)
+                decision = decide_claim(store)
+                self.assertEqual(decision["route"], "fraud_review")
+                self.assertEqual(decision["fraud_score"], 0.5)
+                self.assertEqual(decision["fraud_risk"], "high")
+
     def test_reuse_with_unknown_match_type_is_ignored(self) -> None:
         store = self.with_clauses(self.covered, self.c04)
         store["evidences"].append(reuse("maybe"))
