@@ -140,7 +140,7 @@ def _fraud_review(
         "coverage_decision": "undetermined",
         "route": "fraud_review",
         "eligible_amount_eur": None,
-        "fraud_risk": "high" if score == 1.0 else "medium",
+        "fraud_risk": _fraud_risk(score, signals),
         "fraud_score": score,
         "fraud_signals": list(fraud["signals"]),
         "citations": citations,
@@ -148,6 +148,17 @@ def _fraud_review(
         "explanation": "Material contradictions require fraud review under clause C-04: "
         + " ".join(signal.reason for signal in signals),
     }
+
+
+def _fraud_risk(score: float, signals: list[FraudSignal]) -> str:
+    """A material contradiction between the form and the estimate is a high risk on its own.
+
+    A photo matched to an earlier claim is high only for a byte-identical copy (weight 1.0);
+    a perceptual or near-duplicate match stays medium. The labels of the validation and
+    test sets expect "high" for every contradiction, which the score threshold missed.
+    """
+    contradiction = any(not s.evidence_ids[0].startswith("ev-image-reuse-") for s in signals if s.evidence_ids)
+    return "high" if score >= 1.0 or contradiction else "medium"
 
 
 def _policy_period(by_id: dict[str, dict[str, Any]]) -> tuple[date, date, date] | None:

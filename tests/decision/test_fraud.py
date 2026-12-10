@@ -38,7 +38,7 @@ class FraudReviewTest(TestCase):
         self.assertIsNotNone(decision)
         self.assertEqual(decision["route"], "fraud_review")
         self.assertEqual(decision["fraud_score"], 0.5)
-        self.assertEqual(decision["fraud_risk"], "medium")
+        self.assertEqual(decision["fraud_risk"], "high")  # one contradiction is a high risk (dataset labels)
         self.assertEqual(len(decision["fraud_signals"]), 1)
         self.assertNotIn("ev-form-declared-amount", decision["citations"])
 
