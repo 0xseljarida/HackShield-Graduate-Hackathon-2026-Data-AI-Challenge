@@ -572,7 +572,7 @@ def _tab_fraud(case: dict[str, Any]) -> None:
 def _tab_evidence(case: dict[str, Any]) -> None:
     rows = views.evidence_rows(case)
     if not rows:
-        st.warning("Dossier non exploitable automatiquement : " + str(case["store"].get("error_message")))
+        st.warning("Dossier non exploitable automatiquement : " + views.message_fr(case["store"].get("error_message")))
         st.json(case["store"].get("validation", {}), expanded=False)
         return
     c1, c2, c3 = st.columns([2, 3, 1], vertical_alignment="center")
@@ -669,7 +669,7 @@ def page_review() -> None:
         title = (f"{views.DECISION_LABELS[decision['coverage_decision']]} · {views.ROUTE_LABELS[decision['route']]}"
                  if decision else "Aucune décision automatique · Traitement manuel")
         text = (views.explanation_fr(decision.get("explanation", "")) if decision
-                else case["store"].get("error_message", ""))
+                else views.message_fr(case["store"].get("error_message", "")))
         html(f'<h3 class="vc-hero-title">{theme.esc(title)}</h3><p class="vc-hero-text" style="margin-bottom:16px">{theme.esc(theme.fr_amounts(text))}</p>')
         html(theme.amount_strip(views.amounts(case)))
         html('<div style="height:16px"></div>' + theme.section("Indicateurs de risque"))

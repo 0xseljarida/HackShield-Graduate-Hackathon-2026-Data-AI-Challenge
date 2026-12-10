@@ -68,6 +68,41 @@ def fr_date(value: Any) -> str:
     text = "" if value is None else str(value)
     parts = text[:10].split("-")
     return "/".join(reversed(parts)) if len(parts) == 3 and len(text) >= 10 else (text or "—")
+_MESSAGES = [
+    (r"unsupported file type: (.+)", "type de fichier non pris en charge ({0})"),
+    (r"attachment not found: (.+)", "pièce jointe introuvable ({0})"),
+    (r"attachment is empty: (.+)", "pièce jointe vide ({0})"),
+    (r"attachment too large \((\d+) bytes\): (.+)", "pièce jointe trop volumineuse ({1})"),
+    (r"repair estimate is missing; human review required \(C-03\), not a fraud signal",
+     "devis absent : revue humaine (C-03), ce n'est pas un signal de fraude"),
+    (r"PDF has no readable text", "le PDF ne contient pas de texte lisible"),
+    (r"unreadable PDF: .+", "PDF illisible"),
+    (r"photo could not be decoded", "la photo n'a pas pu être décodée"),
+    (r"unreadable scanned image", "scan illisible"),
+    (r"scanned estimate: no text recognized \(blank or unreadable scan\)", "devis scanné : aucun texte reconnu"),
+    (r"amount unreadable or ambiguous: .+", "montant illisible ou ambigu"),
+    (r"date unreadable or ambiguous: .+", "date illisible ou ambiguë"),
+    (r"estimate field not found: (.+)", "champ du devis introuvable ({0})"),
+    (r"low OCR confidence .*", "confiance OCR faible sur certains champs"),
+    (r"unsupported estimate type (.+)", "type de devis non pris en charge ({0})"),
+    (r"unsupported image type (.+?); human review", "type d'image non pris en charge ({0}) : revue humaine"),
+    (r"vision_unavailable: .+", "détecteur de dommages indisponible : revue humaine"),
+    (r"ocr_unavailable: .+", "OCR indisponible"),
+    (r"(?:malformed SVG|SVG could not be rendered|SVG has no usable size): .+", "dessin SVG illisible"),
+    (r"No supported decision with valid citations\.", "aucune décision étayée par des citations valides"),
+]
+
+
+def message_fr(text: Any) -> str:
+    """French wording of an engine message for display (the stored JSON keeps the original)."""
+    text = str(text or "")
+    for pattern, template in _MESSAGES:
+        match = re.fullmatch(pattern, text.strip())
+        if match:
+            return template.format(*match.groups())
+    return text
+
+
 CONSISTENCY_LABELS = {"consistent": "Cohérent", "inconsistent": "Contradictions relevées",
                       "ambiguous": "À vérifier"}
 
@@ -232,7 +267,7 @@ def missing_documents(case: dict[str, Any]) -> list[str]:
                 and item["attributes"].get("status") in {"rejected", "unsupported"}:
             missing.append(f"Photo exploitable (la pièce {item['source_ref']} n'a pas pu être analysée)")
     if case["store"].get("processing_status") != "completed":
-        missing.append(f"Pièce lisible et conforme ({case['store'].get('error_message')})")
+        missing.append(f"Pièce lisible et conforme ({message_fr(case['store'].get('error_message'))})")
     return list(dict.fromkeys(missing))
 
 
