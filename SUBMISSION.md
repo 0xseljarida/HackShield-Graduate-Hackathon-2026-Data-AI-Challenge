@@ -2,7 +2,7 @@
 
 ## A remettre
 
-- [x] depot lisible avec instructions d'installation ; [README](README.md), section « Rendu de l'équipe »
+- [x] depot lisible avec instructions d'installation ; [README](README.md#utilisation)
 - [x] prototype executable sur au moins un dossier complet ; `vericlaim run`, `vericlaim ui`, `vericlaim web`
 - [x] schema ou contrat de l'EvidenceStore ; [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json), vérifié à chaque dossier
 - [x] au moins une decision avec citations verifiables ; [results/example-decision.json](results/example-decision.json), 236/236 citations valides sur le jeu final
@@ -30,8 +30,7 @@
 - Qu'avez-vous mesure, et quelles erreurs restent non mesurees ?
 ## Rendu de l'équipe EL_JARIDA_ALIOUALI
 
-- Branche : `BRANCH_EL_JARIDA_ALIOUALI-frontend` (moteur + back-office Streamlit), issue de `BRANCH_EL_JARIDA_ALIOUALI`.
+- Branche d’équipe `BRANCH_EL_JARIDA_ALIOUALI`.
 - Rapport PDF : [docs/rapport/rapport-vericlaim.pdf](docs/rapport/rapport-vericlaim.pdf).
 - Démonstration : [docs/demo-script.md](docs/demo-script.md).
 - Résultats des 4 cas synthétiques : [results/synthetic-results.json](results/synthetic-results.json) (4/4).
-- **À compléter avant l'envoi** : noms et e-mails des membres dans le rapport et le README.
