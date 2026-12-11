@@ -61,6 +61,8 @@ def submit(fields, files, root: Path):
         "collision_damage", "third_party_liability"
     ):
         raise ValueError("Type de sinistre ou garantie invalide.")
+    if fields["incident_type"] == "collision" and not any(kind == "photos" for kind, _, _ in files):
+        raise ValueError("Joignez au moins une photo des dommages pour déclarer une collision.")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")
     claim_id = f"VC-{stamp}-{uuid4().hex[:8].upper()}"
     prefixes = {"estimate": "repair-estimate", "photos": "damage", "declaration": "declaration"}

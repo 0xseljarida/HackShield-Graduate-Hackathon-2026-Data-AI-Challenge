@@ -30,3 +30,10 @@ results/vision/examples/
 # Streamlit back-office: local state (cases, audit log, screenshots) and claims typed in the form
 /results/ui/
 /data/ui-inbox/
+
+# Local archive and documentation drafts
+/archive.zip
+/docs/DEMONSTRATION.md
+/docs/rapport-vericlaim-court.pdf
+/docs/rapport-vericlaim.pdf
+/vericlaim-next-steps.pdf

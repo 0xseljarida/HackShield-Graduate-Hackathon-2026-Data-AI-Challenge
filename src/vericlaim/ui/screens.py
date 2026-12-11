@@ -301,7 +301,11 @@ def page_new_claim() -> None:
                                        placeholder="Ex. : choc latéral en manœuvre de stationnement, portière avant "
                                                    "gauche enfoncée.")
             html(theme.section("Pièces jointes"))
-            photos = st.file_uploader("Photos des dommages (JPG, PNG, SVG)", type=list(PHOTO_TYPES),
+            photo_required = incident_type == "collision"
+            photo_label = "Photos des dommages (JPG, PNG, SVG)"
+            if photo_required:
+                photo_label += " — obligatoire"
+            photos = st.file_uploader(photo_label, type=list(PHOTO_TYPES),
                                       accept_multiple_files=True, key="nc_photos")
             estimate = st.file_uploader("Devis de réparation (TXT, PDF ou scan JPG/PNG)", type=list(ESTIMATE_TYPES),
                                         key="nc_estimate")
@@ -313,18 +317,19 @@ def page_new_claim() -> None:
                 checks = {
                     "Description d'au moins 10 caractères": len(description.strip()) >= 10,
                     "Montant déclaré supérieur à 0": amount > 0,
-                    "Au moins une photo des dommages": bool(photos),
                     "Un devis de réparation": estimate is not None,
                     "Date du sinistre non future": incident_date <= dt.date.today(),
                 }
+                if photo_required:
+                    checks["Au moins une photo des dommages"] = bool(photos)
                 ready = sum(checks.values())
                 html(theme.section("Contrôles avant envoi", f'<span class="vc-muted">{ready}/{len(checks)}</span>'))
                 html("".join(f'<div class="vc-model"><span class="vc-mdot {"on" if ok else "off"}"></span>'
                              f'<span>{theme.esc(name)}</span>{theme.pill("Conforme" if ok else "À compléter", "ok" if ok else "warn")}'
                              "</div>" for name, ok in checks.items()))
-                st.caption("Une pièce manquante n'empêche pas l'envoi : le dossier est alors orienté vers un gestionnaire (clause C-03).")
+                st.caption("Une collision exige une photo des dommages. Un devis manquant peut entraîner une revue humaine (C-03).")
                 send = st.button("Envoyer et analyser", type="primary", width="stretch", key="nc_send",
-                                 disabled=not (description.strip() and amount > 0))
+                                 disabled=not (description.strip() and amount > 0 and (photos or not photo_required)))
             with st.container(border=True):
                 html(theme.section("Suivi de l'analyse"))
                 slot = st.empty()
