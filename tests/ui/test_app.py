@@ -53,6 +53,12 @@ class AppSmokeTests(unittest.TestCase):
         text = " ".join(m.value for m in at.markdown)
         self.assertIn("Revue fraude", text)
         self.assertIn("ne constitue pas une preuve de fraude", text)
+        self.assertIn("Comparer les photos", text)
+        self.assertIn("Fichiers identiques", text)
+        self.assertIn("fiche?case=officiel__CLM-SYN-001", text)
+        self.assertIn("**Photo du dossier**", text)
+        self.assertIn("**Photo antérieure**", text)
+        self.assertEqual(len(at.get("image")), 3)
 
     def test_collision_submission_requires_a_photo(self) -> None:
         at = self.run_page("page_new_claim")

@@ -12,7 +12,7 @@ Dans *Nouveau dossier* → *Rejouer un dossier existant*, comparer les trois dos
 |---|---|---|
 | `CLM-SYN-001` | Dossier de référence | 1 550 € couverts et les preuves du devis et de la franchise (C-01 et C-05). |
 | `CLM-PRT-02` | Photo retirée | Revue humaine avec la preuve `ev-validation-missing-photo` (C-03). |
-| `CLM-PRT-11` | Photo identique à celle de `CLM-SYN-001` | Revue fraude. Dans *Preuves*, ouvrir `ev-image-reuse-prt-11-left-reused` pour montrer le lien avec l’ancien dossier (C-04). |
+| `CLM-PRT-11` | Photo identique à celle de `CLM-SYN-001` | Revue fraude. Dans *Fraude*, ouvrir la comparaison des photos, puis le dossier antérieur ou la preuve citée (C-04). |
 
 Le test complémentaire utilise **24 photos VehiDE sélectionnées avant exécution** et des dossiers synthétiques. Sur 96 exécutions, les 24 photos manquantes ont déclenché une revue humaine et les 24 copies recadrées une revue fraude. Parmi ces copies, pHash en a retrouvé 17 et ORB a retrouvé les 7 restantes. Aucun des 24 fichiers de comparaison n’a déclenché de signal de réutilisation. Les 96 décisions ont passé le contrôle de justification par les preuves citées.
 

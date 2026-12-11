@@ -206,6 +206,7 @@ def reuse_evidences(package: ClaimPackage, claims_path: Path, data_root: Path,
         exact = [p for p in same_kind if p.document.sha256 == doc.sha256]
         for p in exact:
             matches.append({"claim_id": p.claim_id, "policy_id": p.policy_id, "document": p.document.ref,
+                            "sha256": p.document.sha256,
                             "match_type": "exact", "hamming_distance": 0})
         if doc.kind == "image" and not exact and doc.mime_type in RASTER:
             same_kind = [p for p in same_kind if p.document.mime_type in RASTER]
@@ -215,6 +216,7 @@ def reuse_evidences(package: ClaimPackage, claims_path: Path, data_root: Path,
                     theirs = image_phash(p.path, p.document.mime_type)
                     if theirs is not None and (d := hamming(mine, theirs)) <= PHASH_THRESHOLD:
                         matches.append({"claim_id": p.claim_id, "policy_id": p.policy_id, "document": p.document.ref,
+                                        "sha256": p.document.sha256,
                                         "match_type": "perceptual", "hamming_distance": d})
             if not matches:
                 mine_orb = image_orb(data_root / doc.ref, doc.mime_type)
@@ -224,6 +226,7 @@ def reuse_evidences(package: ClaimPackage, claims_path: Path, data_root: Path,
                     if n >= ORB_MIN_INLIERS:
                         theirs = image_phash(p.path, p.document.mime_type)
                         matches.append({"claim_id": p.claim_id, "policy_id": p.policy_id, "document": p.document.ref,
+                                        "sha256": p.document.sha256,
                                         "match_type": "near_duplicate", "orb_inliers": n,
                                         "hamming_distance": hamming(mine, theirs) if theirs is not None else 64})
         if not matches:

@@ -420,7 +420,7 @@ def page_case() -> None:
     with tabs[3]:
         _tab_clauses(case)
     with tabs[4]:
-        _tab_fraud(case)
+        _tab_fraud(case, ws)
     with tabs[5]:
         _tab_evidence(case)
     with tabs[6]:
@@ -547,7 +547,60 @@ def _tab_clauses(case: dict[str, Any]) -> None:
             html(theme.clause_card({**c, "source_ref": f"requête « {c['query']} »"}, case["key"]))
 
 
-def _tab_fraud(case: dict[str, Any]) -> None:
+def _photo_reuse_panel(case: dict[str, Any], ws: Workspace) -> None:
+    items = [item for key, item in views.by_id(case).items() if key.startswith("ev-image-reuse-")]
+    if not items:
+        return
+
+    saved_cases = ws.cases()
+    labels = {"exact": "Fichiers identiques", "perceptual": "Empreintes visuelles proches",
+              "near_duplicate": "Points ORB concordants"}
+    for item in items:
+        attrs = item["attributes"]
+        earlier_id = attrs.get("earlier_claim_id") or "Dossier antérieur"
+        earlier_ref = attrs.get("earlier_document") or ""
+        method = attrs.get("match_type")
+        match = next((m for m in attrs.get("matches", []) if m.get("claim_id") == earlier_id
+                      and m.get("document") == earlier_ref and m.get("match_type") == method), {})
+        current_sha = attrs.get("source_sha256")
+        earlier_sha = current_sha if method == "exact" else match.get("sha256")
+        earlier_key = None
+        for earlier in saved_cases:
+            if earlier["key"] == case["key"] or earlier["claim_id"] != earlier_id:
+                continue
+            doc = next((d for d in earlier["store"].get("documents", [])
+                        if d["ref"] == earlier_ref and (not earlier_sha or d.get("sha256") == earlier_sha)), None)
+            if doc:
+                earlier_key = earlier["key"]
+                earlier_sha = earlier_sha or doc.get("sha256")
+                break
+
+        with st.container(border=True):
+            html(theme.section("Comparer les photos", theme.pill(labels.get(method, "Correspondance"), "fraud")))
+            left, right = st.columns(2, gap="medium")
+            with left:
+                st.markdown("**Photo du dossier**")
+                image, message = docs.photo_preview(ws.data_root, item["source_ref"], current_sha)
+                if image is not None:
+                    st.image(image, width="stretch")
+                else:
+                    st.caption(message)
+            with right:
+                st.markdown("**Photo antérieure**")
+                image, message = docs.photo_preview(ws.data_root, earlier_ref, earlier_sha)
+                if image is not None:
+                    st.image(image, width="stretch")
+                else:
+                    st.caption(message)
+                html(theme.case_link(earlier_key, earlier_id) if earlier_key else theme.meta(earlier_id))
+            if method == "near_duplicate" and match.get("orb_inliers") is not None:
+                st.caption(f"{match['orb_inliers']} points ORB concordants")
+            elif method == "perceptual" and attrs.get("hamming_distance") is not None:
+                st.caption(f"Distance pHash {attrs['hamming_distance']}/64")
+            html(theme.evidence_chip(case["key"], item["evidence_id"]))
+
+
+def _tab_fraud(case: dict[str, Any], ws: Workspace) -> None:
     score = views.risk_score(case)
     left, right = st.columns([1, 2], gap="medium")
     with left, st.container(border=True):
@@ -572,6 +625,7 @@ def _tab_fraud(case: dict[str, Any]) -> None:
                 html(theme.risk_list(case, signals))
             else:
                 html(theme.empty_state("Aucun signal", "Les pièces et le formulaire sont cohérents", "check"))
+    _photo_reuse_panel(case, ws)
 
 
 def _tab_evidence(case: dict[str, Any]) -> None:
@@ -679,6 +733,7 @@ def page_review() -> None:
         html(theme.amount_strip(views.amounts(case)))
         html('<div style="height:16px"></div>' + theme.section("Indicateurs de risque"))
         html(theme.risk_list(case, views.risk_indicators(case)))
+        _photo_reuse_panel(case, ws)
         missing = views.missing_documents(case)
         if missing:
             html(theme.section("À demander à l'assuré") + theme.bullets(missing))

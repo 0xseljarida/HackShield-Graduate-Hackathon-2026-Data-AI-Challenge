@@ -7,6 +7,7 @@ decision never uses them: the arbiter only reads the EvidenceStore.
 from __future__ import annotations
 
 import html
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,7 @@ import numpy as np
 
 from vericlaim.evidence.estimate_agent import read_text
 from vericlaim.evidence.image_agent import ImageRejected, rasterize, sanitize_svg
+from vericlaim.evidence.intake import MAX_FILE_BYTES, sniff
 from vericlaim.evidence.models import Document
 
 from .views import by_id
@@ -127,3 +129,29 @@ def reuse_matches(case: dict[str, Any]) -> list[dict[str, Any]]:
                      "Correspondance": a.get("match_type"), "Distance pHash": a.get("hamming_distance"),
                      "Signal de fraude": "oui" if evidence_id.startswith("ev-image-reuse-") else "non (devis)"})
     return rows
+
+
+def photo_preview(data_root: Path, ref: str, expected_sha: str | None) -> tuple[np.ndarray | None, str]:
+    """Display a recorded photo without trusting paths or changed files in the workspace."""
+    try:
+        path = (data_root / ref).resolve()
+        if not ref or not path.is_relative_to(data_root.resolve()) or not path.is_file():
+            return None, "Photo indisponible."
+        with path.open("rb") as source:
+            data = source.read(MAX_FILE_BYTES + 1)
+        if not data or len(data) > MAX_FILE_BYTES:
+            return None, "Photo illisible."
+        if expected_sha and sha256(data).hexdigest() != expected_sha:
+            return None, "Le fichier a changé depuis l’analyse."
+        kind, mime = sniff(data)
+        if kind != "image":
+            return None, "Photo illisible."
+        if mime == "image/svg+xml":
+            pixels = rasterize(sanitize_svg(data))
+        else:
+            pixels = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+        if pixels is not None:
+            return cv2.cvtColor(pixels, cv2.COLOR_BGR2RGB), ""
+    except (OSError, ValueError, RuntimeError, ImageRejected, cv2.error):
+        pass
+    return None, "Photo illisible."
