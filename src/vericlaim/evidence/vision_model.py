@@ -1,7 +1,7 @@
 """Damage detector for real vehicle photos (PNG/JPEG).
 
 YOLO11n fine-tuned on VehiDE (7 damage classes), run with Ultralytics
-(AGPL-3.0, optional: requirements-vision.txt). Weights are looked up in
+(AGPL-3.0, installed by requirements.txt). Weights are looked up in
 `VERICLAIM_VISION_WEIGHTS`, then `models/yolo11n-vehide.pt` at the
 repository root. When Ultralytics or the weights are missing, `get_detector()`
 returns None with a reason and the image agent records an explicit issue
@@ -80,7 +80,7 @@ def get_detector() -> tuple[Detector | None, str | None]:
         try:
             _detector = Detector(path)
         except ImportError:
-            _reason = "ultralytics is not installed (pip install -r requirements-vision.txt)"
+            _reason = "ultralytics is not installed (pip install -r requirements.txt)"
         except Exception as exc:  # unreadable or incompatible weights
             _reason = f"vision model could not be loaded: {type(exc).__name__}: {exc}"
     return _detector, _reason

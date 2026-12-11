@@ -54,6 +54,13 @@ class AppSmokeTests(unittest.TestCase):
         self.assertIn("Revue fraude", text)
         self.assertIn("ne constitue pas une preuve de fraude", text)
 
+    def test_collision_submission_requires_a_photo(self) -> None:
+        at = self.run_page("page_new_claim")
+        at.text_area(key="nc_desc").input("Choc latéral en stationnement.").run()
+        self.assertTrue(at.button(key="nc_send").disabled)
+        at.selectbox(key="nc_type").set_value("mechanical_failure").run()
+        self.assertFalse(at.button(key="nc_send").disabled)
+
     def test_review_form_requires_a_comment(self) -> None:
         self.run_page("page_dashboard")
         at = self.run_page("page_review")

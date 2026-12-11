@@ -13,7 +13,7 @@
 From the hackathon repository root, using your Python environment:
 
 ```bash
-python3 -m pip install -r requirements-decision.txt
+python3 -m pip install -r requirements.txt
 PYTHONPATH=src python3 -m unittest discover -s tests/decision -v
 ```
 

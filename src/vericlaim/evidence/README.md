@@ -1,6 +1,6 @@
 # Evidence module
 
-Reads the raw claim files and writes the evidence part of the EvidenceStore (`claim_id`, `domain`, `evidences`). The decision module adds `fraud` and `consistency` and decides. See [PIPELINE.md](../../../PIPELINE.md) for the agreement between the two modules.
+Reads the raw claim files and writes the evidence part of the EvidenceStore (`claim_id`, `domain`, `evidences`). The decision module adds `fraud` and `consistency` and decides. See [PIPELINE.md](../../../docs/PIPELINE.md) for the agreement between the two modules.
 
 ## Install and run
 
@@ -160,11 +160,11 @@ The image agent reads only the drawing, never the SVG text, so a trap such as a 
 
 **Split.** The official `validation/` folder is `val` (early stopping). `test` is 10 % of the official training images, drawn by image with a fixed seed (20261212) and used once, after training. Train 10 459 images / 27 116 boxes, val 2 324 / 6 034, test 1 162 / 2 926. Polygons become their bounding boxes (detection, not segmentation).
 
-**Model.** YOLO11n (COCO-pretrained, 2.6 M parameters) fine-tuned with Ultralytics, 40 epochs, imgsz 640, batch 32, seed 0, on photos pre-shrunk to 640 px. Training took 1.03 h on an RTX 5060 Laptop GPU. Weights: `models/yolo11n-vehide.pt` (5.5 MB); the SHA-256 is stored in each image evidence. **Licence: Ultralytics is AGPL-3.0**; it is an optional dependency (`requirements-vision.txt`), the rest of the module runs without it.
+**Model.** YOLO11n (COCO-pretrained, 2.6 M parameters) fine-tuned with Ultralytics, 40 epochs, imgsz 640, batch 32, seed 0, on photos pre-shrunk to 640 px. Training took 1.03 h on an RTX 5060 Laptop GPU. Weights: `models/yolo11n-vehide.pt` (5.5 MB); the SHA-256 is stored in each image evidence. **Licence: Ultralytics is AGPL-3.0**; it is installed by `requirements.txt`. Install the PyTorch build for your machine first when you need a specific CPU or CUDA build.
 
 ```powershell
 .venv\Scripts\python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
-.venv\Scripts\python -m pip install -r requirements-vision.txt
+.venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m vericlaim.evidence vision prepare    # VIA -> YOLO, split, 640 px copy
 .venv\Scripts\python -m vericlaim.evidence vision baseline   # red-zone agent on the test split
 .venv\Scripts\python -m vericlaim.evidence vision train      # about 1 h on an 8 GB laptop GPU

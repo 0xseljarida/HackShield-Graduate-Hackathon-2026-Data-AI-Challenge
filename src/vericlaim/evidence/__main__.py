@@ -47,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     gen = sub.add_parser("generate-sets", help="write the validation, test and perturb splits")
     gen.add_argument("--data-root", type=Path, default=Path("data"))
     gen.add_argument("--out", type=Path, default=None, help="default: <data-root>/test-sets")
-    vision = sub.add_parser("vision", help="VehiDE damage detector: prepare, train, evaluate (needs requirements-vision.txt)")
+    vision = sub.add_parser("vision", help="VehiDE damage detector: prepare, train, evaluate")
     vision.add_argument("step", choices=["prepare", "baseline", "train", "evaluate"])
     vision.add_argument("--vehide", type=Path, default=Path("data") / "vehide")
     vision.add_argument("--epochs", type=int, default=40)

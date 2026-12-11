@@ -14,6 +14,7 @@ function checkFiles(input, maximum) {
 export function Intake() {
   const form = useRef(null);
   const [step, setStep] = useState(0);
+  const [incidentType, setIncidentType] = useState("collision");
   const [busy, setBusy] = useState(false);
   const [startDate, setStartDate] = useState("");
   const [status, setStatus] = useState("");
@@ -118,7 +119,7 @@ export function Intake() {
 <p role="status">{importStatus}</p>
 <details id="import-details" hidden={!importText}><summary>Texte extrait</summary><pre id="import-text">{importText}</pre></details>
 </details>
-<div className="input-grid"><label>Nature du sinistre<select name="incident_type"><option value="collision">Collision</option><option value="mechanical_failure">Panne mécanique</option></select></label>
+<div className="input-grid"><label>Nature du sinistre<select name="incident_type" value={incidentType} onChange={event => setIncidentType(event.target.value)}><option value="collision">Collision</option><option value="mechanical_failure">Panne mécanique</option></select></label>
 <label>Date du sinistre<input type="date" name="incident_date" required /></label>
 <label className="full">Description<textarea name="description" rows="3" maxLength="1600" placeholder="Décrivez les circonstances et les dommages observés." required></textarea></label>
 <label>Montant déclaré (€)<input name="amount" type="number" min="0.01" step="0.01" required /></label></div></section>
@@ -127,9 +128,17 @@ export function Intake() {
 <label>Garantie<select name="coverage"><option value="collision_damage">Dommages par collision</option><option value="third_party_liability">Responsabilité civile seule</option></select></label>
 <label>Début de couverture<input type="date" name="start" onChange={event => setStartDate(event.target.value)} required /></label><label>Fin de couverture<input type="date" name="end" min={startDate} required /></label>
 <label>Franchise (€)<input name="deductible" type="number" min="0" step="0.01" required /></label></div></section>
-<section id="pieces" hidden={step !== 2}><h2 tabIndex={-1}>Pièces justificatives</h2><p>Joignez les fichiers disponibles. Une pièce manquante peut entraîner une demande de complément.</p>
+<section id="pieces" hidden={step !== 2}><h2 tabIndex={-1}>Pièces justificatives</h2><p>Une collision exige au moins une photo des dommages. Un devis manquant peut entraîner une demande de complément.</p>
 <div className="file-field"><label htmlFor="estimate">Devis de réparation</label><small id="estimate-help">PDF, texte ou scan JPEG / PNG · 5 Mio maximum</small><input id="estimate" name="estimate" onChange={event => checkFiles(event.target, 1)} type="file" accept=".pdf,.txt,.jpg,.jpeg,.png" aria-describedby="estimate-help" /></div>
-<div className="file-field"><label htmlFor="photos">Photos des dommages</label><small id="photo-help">Jusqu’à quatre photos JPEG ou PNG · 5 Mio par photo</small><input id="photos" name="photos" onChange={changePhotos} type="file" multiple accept="image/jpeg,image/png" aria-describedby="photo-help" /><div className="mt-2 flex flex-wrap gap-2">{previews.map(({ url, name }) => <img key={url} src={url} alt={name} className="size-16 rounded object-cover" />)}</div></div>
+<div className="file-field">
+  <label htmlFor="photos">Photos des dommages {incidentType === "collision" && "(obligatoire)"}</label>
+  <small id="photo-help">Jusqu’à quatre photos JPEG ou PNG · 5 Mio par photo</small>
+  <input id="photos" name="photos" onChange={changePhotos} type="file" multiple required={incidentType === "collision"}
+    accept="image/jpeg,image/png" aria-describedby="photo-help" />
+  <div className="mt-2 flex flex-wrap gap-2">
+    {previews.map(({ url, name }) => <img key={url} src={url} alt={name} className="size-16 rounded object-cover" />)}
+  </div>
+</div>
 </section>
 <div className="intake-submit">
   {step > 0 && <button className="back step-back" type="button" onClick={() => navigate(step - 1)} disabled={busy}>Retour</button>}
