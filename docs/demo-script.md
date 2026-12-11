@@ -4,6 +4,24 @@
 
 Ce script a été répété en entier dans le navigateur, le 10/12/2026. Les 8 étapes passent sans erreur. Les actions à l'écran prennent environ 50 s au total ; le reste du temps sert au commentaire.
 
+## À montrer au jury
+
+Dans *Nouveau dossier* → *Rejouer un dossier existant*, comparer les trois dossiers suivants.
+
+| Dossier | Pièce qui change | Résultat à montrer |
+|---|---|---|
+| `CLM-SYN-001` | Dossier de référence | 1 550 € couverts et les preuves du devis et de la franchise (C-01 et C-05). |
+| `CLM-PRT-02` | Photo retirée | Revue humaine avec la preuve `ev-validation-missing-photo` (C-03). |
+| `CLM-PRT-11` | Photo identique à celle de `CLM-SYN-001` | Revue fraude. Dans *Preuves*, ouvrir `ev-image-reuse-prt-11-left-reused` pour montrer le lien avec l’ancien dossier (C-04). |
+
+Le test complémentaire utilise **24 photos VehiDE sélectionnées avant exécution** et des dossiers synthétiques. Sur 96 exécutions, les 24 photos manquantes ont déclenché une revue humaine et les 24 copies recadrées une revue fraude. Parmi ces copies, pHash en a retrouvé 17 et ORB a retrouvé les 7 restantes. Aucun des 24 fichiers de comparaison n’a déclenché de signal de réutilisation. Les 96 décisions ont passé le contrôle de justification par les preuves citées.
+
+Ce test mesure le routage sur des cas contrôlés. Le jeu final de 40 dossiers conserve ses résultats. Les [résultats détaillés](../results/photo-reuse-e2e.json) sont reproductibles avec [l’archive VehiDE](../data/vehide/README.md).
+
+```sh
+python scripts/check_photo_reuse.py archive.zip
+```
+
 ## Avant de commencer (5 minutes avant)
 
 ```powershell
