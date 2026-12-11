@@ -31,10 +31,8 @@ h1, h2, h3, p { margin: 0; }
 .shell { width: min(1152px, calc(100% - 88px)); margin: 0 auto; }
 .topbar { background: #fff; border-bottom: 1px solid var(--line); }
 .nav { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; font-weight: 700; font-size: 21px; letter-spacing: -.65px; }
-.brand-mark { position: relative; overflow: hidden; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--brand); }
-.brand-mark::before { content: ""; position: absolute; top: -3px; right: 5px; width: 4px; height: 15px; background: var(--accent); transform: skewX(-35deg); }
-.brand-mark::after { content: ""; width: 13px; height: 8px; border-left: 2px solid white; border-bottom: 2px solid white; transform: translateY(-1px) rotate(-45deg); }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 21px; letter-spacing: -.65px; }
+.brand-mark { display: block; width: 34px; height: 34px; flex: 0 0 auto; }
 .demo-label { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
 .demo-label span { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
 .intro { padding: 62px 0 38px; }

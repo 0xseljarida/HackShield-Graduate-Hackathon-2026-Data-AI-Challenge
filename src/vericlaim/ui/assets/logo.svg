@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="36" viewBox="0 0 200 36">
-  <rect x="2" y="4" width="28" height="28" rx="7" fill="#00008F"/>
-  <path d="M16 9.5l6.5 2.6v4.8c0 4-2.6 7-6.5 8.4-3.9-1.4-6.5-4.4-6.5-8.4v-4.8z" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M12.8 17.4l2.3 2.3 4.2-4.6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="40" y="18" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600" fill="#00008F">VeriClaim</text>
-  <text x="40" y="31" font-family="Segoe UI, system-ui, sans-serif" font-size="11" fill="#53596C">Sinistres auto</text>
+  <svg x="2" y="2" width="32" height="32" viewBox="100 115 800 800">
+    <path d="M 825.72 319.29 A 380.00 380.00 0 0 1 801.47 746.33 L 736.42 696.41 A 298.00 298.00 0 0 0 755.44 361.52 Z" fill="#00008F" stroke="none" />
+    <path d="M 803.48 743.69 A 380.00 380.00 0 1 1 695.71 189.28 L 653.48 259.56 A 298.00 298.00 0 1 0 737.99 694.34 Z" fill="#151833" stroke="none" />
+    <path d="M 233.04 306.07 L 500.00 726.48 L 743.40 343.17 L 650.88 343.17 L 500.00 580.77 L 289.50 249.28 Z" fill="#151833" stroke="none" />
+    <path d="M 677.10 301.87 L 769.63 301.87 L 875.59 135.00 L 783.07 135.00 Z" fill="#FF1721" stroke="none" />
+  </svg>
+  <text x="42" y="18" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600" fill="#00008F">VeriClaim</text>
+  <text x="42" y="31" font-family="Segoe UI, system-ui, sans-serif" font-size="11" fill="#53596C">Sinistres auto</text>
 </svg>

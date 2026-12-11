@@ -17,7 +17,7 @@ from .pipeline import analyze_claim, analyze_dataset
 DATA_ROOT = Path("data")
 CLAIMS = DATA_ROOT / "synthetic-dataset" / "claims.json"
 FRONTEND = files("vericlaim").joinpath("frontend", "dist")
-ASSET_TYPES = {"js": "text/javascript", "css": "text/css"}
+ASSET_TYPES = {"js": "text/javascript", "css": "text/css", "svg": "image/svg+xml"}
 
 
 class ClaimReviewHandler(BaseHTTPRequestHandler):
@@ -44,7 +44,13 @@ class ClaimReviewHandler(BaseHTTPRequestHandler):
             self._respond(HTTPStatus.OK, "text/html", index.read_bytes())
             return
 
-        asset = re.fullmatch(r"/assets/([A-Za-z0-9_-]+\.(js|css))", path)
+        if path == "/favicon.svg":
+            icon = FRONTEND.joinpath("favicon.svg")
+            if icon.is_file():
+                self._respond(HTTPStatus.OK, ASSET_TYPES["svg"], icon.read_bytes())
+                return
+
+        asset = re.fullmatch(r"/assets/([A-Za-z0-9_-]+\.(js|css|svg))", path)
         if asset:
             resource = FRONTEND.joinpath("assets", asset[1])
             if resource.is_file():
