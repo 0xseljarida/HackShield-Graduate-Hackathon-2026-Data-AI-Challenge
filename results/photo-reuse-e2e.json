@@ -1,0 +1,967 @@
+{
+  "protocol": "VehiDE validation archive, fixed JPEG sample, synthetic claims, 5% crop from each edge",
+  "sample_size": 24,
+  "seed": 20261211,
+  "reference_date": "2026-12-09",
+  "selection_sha256": "a5387034c2bc502d554470e81db486ffc147b5db21fe458ac67c5ade7143e5c5",
+  "model_weights_sha256": "91213404a82b7b2e8658a310afae1f2a60f9a2cfcf76e98d638052b9ecb791fe",
+  "routes": {
+    "original": {
+      "automatic": 21,
+      "human_review": 3
+    },
+    "missing_photo": {
+      "human_review": 24
+    },
+    "cropped_copy": {
+      "fraud_review": 24
+    },
+    "different_file": {
+      "automatic": 21,
+      "human_review": 3
+    }
+  },
+  "cited_reuse": {
+    "original": {},
+    "missing_photo": {},
+    "cropped_copy": {
+      "near_duplicate": 7,
+      "perceptual": 17
+    },
+    "different_file": {}
+  },
+  "unsupported_decisions": 0,
+  "decisions_checked": 96,
+  "cases": [
+    {
+      "original": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "near_duplicate"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "near_duplicate"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "near_duplicate"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "near_duplicate"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "near_duplicate"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "near_duplicate"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "near_duplicate"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    },
+    {
+      "original": {
+        "route": "automatic",
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "missing_photo": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      },
+      "cropped_copy": {
+        "route": "fraud_review",
+        "clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "photo_reuse_cited": [
+          "perceptual"
+        ],
+        "citation_support": true
+      },
+      "different_file": {
+        "route": "human_review",
+        "clauses": [
+          "C-03"
+        ],
+        "photo_reuse_cited": [],
+        "citation_support": true
+      }
+    }
+  ]
+}
