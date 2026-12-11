@@ -15,4 +15,13 @@ vericlaim = "vericlaim.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-vericlaim = ["frontend/dist/index.html", "frontend/dist/assets/*.css", "frontend/dist/assets/*.js"]
+vericlaim = [
+    "frontend/dist/index.html",
+    "frontend/dist/favicon.svg",
+    "frontend/dist/assets/*.css",
+    "frontend/dist/assets/*.js",
+    "ui/assets/*.svg",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
