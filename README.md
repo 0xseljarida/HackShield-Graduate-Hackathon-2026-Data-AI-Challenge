@@ -29,10 +29,10 @@ Les quatre cas de référence s’exécutent localement sur CPU sans clé API.
 
 ## Utilisation
 
-Cloner la branche de l’équipe.
+Définissez `VERICLAIM_REPO_URL` avec l’URL de clonage du dépôt, puis clonez la branche du projet.
 
 ```sh
-git clone --branch vericlaim <repository-url> vericlaim
+git clone --branch vericlaim "$VERICLAIM_REPO_URL" vericlaim
 cd vericlaim
 ```
 
